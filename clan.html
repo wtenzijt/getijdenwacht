@@ -74,6 +74,8 @@
   .forest svg { width:100%; }
   .forest .sway { transform-origin:bottom center; transform-box:fill-box; animation:sway 5s ease-in-out infinite; }
   @keyframes sway { 50% { transform:rotate(2.5deg); } }
+  .rune { opacity:.2; animation:rune 3s ease-in-out infinite; filter:drop-shadow(0 0 6px #9fd3ff); }
+  @keyframes rune { 50% { opacity:1; } }
   .ember { background:linear-gradient(#1b1210, #3b1e14); }
   .ember i { position:absolute; bottom:-6px; width:5px; height:5px; border-radius:50%; background:#ffb347; box-shadow:0 0 8px #ff8a2a; animation:rise 3.5s linear infinite; }
   @keyframes rise { to { transform:translateY(-110px); opacity:0; } }
@@ -161,7 +163,7 @@
   </svg>
   <h1>Clan Eikenhart</h1>
   <p class="motto">"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</p>
-  <p class="note">Eerste versie. Vincent, Lennart en Thirsa schrijven we erbij zodra hun quiz binnen is.</p>
+  <p class="note">Werkversie. Vincent en Lennart schrijven we erbij zodra hun quiz binnen is.</p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -182,7 +184,7 @@
   <p class="sub">Elk lid hoort bij een eigen moment van de dag. Samen bewaken ze het woud de klok rond.</p>
   <div class="cycle" aria-label="De vier wachten van de dag">
     <span class="orb" aria-hidden="true"></span>
-    <div><b>Dageraad</b><span>Liora (Chrystel)</span></div>
+    <div><b>Dageraad</b><span>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
     <div><b>Middag</b><span>Aeron (William)</span></div>
     <div><b>Schemering</b><span>Elowen (Lotte)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
@@ -191,7 +193,7 @@
 
 <section id="verhaal" style="background:var(--bg2)"><div class="wrap">
   <h2>Het verhaal</h2>
-  <p class="sub">Hoe een elf, twee pleegzussen en een smid uit de heuvels één clan werden.</p>
+  <p class="sub">Hoe een elf, twee pleegzussen, een smid uit de heuvels en een runenlezer één clan werden.</p>
 
   <article class="chapter">
     <div class="num">I<small>HET WOUD</small></div>
@@ -252,11 +254,28 @@
     </div>
   </article>
 
-  <article class="chapter open">
-    <div class="num">VI<small>WORDT VERVOLGD</small></div>
+  <article class="chapter">
+    <div class="num">VI<small>DE RUNEN</small></div>
     <div>
-      <h3>Nog drie reizigers</h3>
-      <p>Ergens onderweg naar Eikenhart zijn nog drie reizigers: het verloren derde kind uit Liora's visioen (Vincent), en een stel dat samen de weg naar het woud vindt (Lennart en Thirsa). Wie de mentor in de grijze mantel was en wat het teken op het mes betekent, ontdekken we misschien dan ook.</p>
+      <h3>De runenlezer en de ware naam</h3>
+      <div class="scene" aria-hidden="true" style="background:linear-gradient(#2a3530,#151c18);display:flex;align-items:center;justify-content:center;gap:18px;font-family:Cinzel,serif;font-size:30px;color:#c9d3da">
+        <svg class="rune" viewBox="0 0 20 30" width="22" height="34"><path d="M5 2V28M5 2L15 9L5 15L15 28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:.6s" viewBox="0 0 20 30" width="22" height="34"><path d="M5 28V2L15 10V28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:1.2s" viewBox="0 0 20 30" width="22" height="34"><path d="M10 2V28M4 10L16 18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:1.8s" viewBox="0 0 20 30" width="22" height="34"><path d="M4 28V2L10 10L16 2V28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:2.4s" viewBox="0 0 20 30" width="22" height="34"><path d="M15 2L5 12L15 18L5 28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      </div>
+      <p>Toen de clan een week oud was, liep er bij dageraad een lange, stille elf het woud in: <b>Maelis Zilverwilg</b>, leerling van het Runengilde en bewaarder van een boek vol vergeten verhalen. Ze kwam samen met haar partner, op zoek naar antwoorden.</p>
+      <p>In dat boek vond ze wat niemand wist. De Vloedheer is geen heer. Het is een oerwezen, een vergeten godheid die verdronk aan het begin van de tijd en nu de wereld met zich mee wil trekken. Maelis kent zijn <b>ware naam</b>. Wie die uitspreekt, kan het wezen binden, of juist helemaal wekken.</p>
+      <p>Sindsdien lezen Maelis en Liora elke dageraad samen de tekenen: Liora in de schaduwen, Maelis in de runen. Maelis is slim en sluw, maar bang voor diep water. En de vraag die niemand hardop stelt: durft ze de naam uit te spreken als het moment komt?</p>
+    </div>
+  </article>
+
+  <article class="chapter open">
+    <div class="num">VII<small>WORDT VERVOLGD</small></div>
+    <div>
+      <h3>Nog twee reizigers</h3>
+      <p>Het verloren derde kind uit Liora's visioen (Vincent) is nog onderweg, net als het verhaal van Maelis' partner (Lennart). Wie de mentor in de grijze mantel was en wat het teken op het mes betekent, ontdekken we misschien dan ook.</p>
       <p>Hun hoofdstuk wordt geschreven zodra zij de quiz hebben ingevuld.</p>
     </div>
   </article>
@@ -355,9 +374,31 @@
       </details>
     </article>
 
+    <article class="char" style="--acc:#6f7f86">
+      <div class="sigil" aria-hidden="true">M</div>
+      <div class="who">Thirsa</div>
+      <h3>Maelis Zilverwilg</h3>
+      <p class="tag">Woudelf, raadgever en wijze. Het mysterie van de runen.</p>
+      <ul><li>Leest runen, spreekt spreuken en schiet met de boog</li><li>Kent de ware naam van het oerwezen achter de Zwarte Vloed</li><li>Draagt altijd haar boek met vergeten kennis</li><li>Zwakte: lafheid op het verkeerde moment</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="thirsa">
+          <li>Lange jurk in mosgroen, van chiffon of iets dat op zijde lijkt, met wijde mouwen (zoek tweedehands op "chiffon maxi jurk")</li>
+          <li>Lichte zilvergrijze chiffon sjaal of cape over de schouders</li>
+          <li>Smalle zilveren riem of gevlochten koord om de taille</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Oud boek van de kringloop, kaft zelf beschilderen met zilveren runen</li>
+          <li>Leren riempje of tasje om het boek aan te dragen</li>
+          <li>Make-up: zilveren highlight en een paar kleine runen bij de slaap</li>
+          <li>Boog in lichtgrijs met zilveren runen, grijze suède greep</li>
+          <li>Dunne vlechtjes in het haar, eventueel met een zilveren haarsieraad</li>
+          <li>Comfortabele grijze of bruine laarsjes</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Thirsa schildert zelf: boek, boog en runen. Haar lange, slanke bouw past perfect bij een lange chiffon jurk.</p>
+      </details>
+    </article>
+
     <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Vincent</div><h3>Het derde kind</h3><p class="tag">Broer van Aeron en Liora. Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
     <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Lennart</div><h3>Reiziger</h3><p class="tag">Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
-    <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Thirsa</div><h3>Reiziger</h3><p class="tag">Wacht op haar quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
   </div>
 </div></section>
 
@@ -461,7 +502,7 @@
 
 <section id="bogen"><div class="wrap">
   <h2>Welke boog kies je?</h2>
-  <p class="sub">Drie van ons dragen een boog. Zo kies je er een die mooi is, betaalbaar, en de hele dag mee te sjouwen.</p>
+  <p class="sub">Vier van ons dragen een boog. Zo kies je er een die mooi is, betaalbaar, en de hele dag mee te sjouwen.</p>
   <div class="card bows">
     <h3>Lengte gaat om je lichaam, niet om man of vrouw</h3>
     <svg viewBox="0 0 500 220" role="img" aria-label="Vergelijking van boogtypes naast een persoon van 1,80 meter">
@@ -489,6 +530,7 @@
       <tr><td>Lotte</td><td>Korte recurve, paars met bladeren</td><td>Elegant en etherisch, en licht genoeg bij een lange jurk.</td></tr>
       <tr><td>Chrystel</td><td>Korte recurve, goud met zonnestralen</td><td>Snel en sierlijk, past bij het zusterpaar met Lotte.</td></tr>
       <tr><td>William</td><td>Iets langere boog (longbow-stijl), zilver met eikenbladeren</td><td>De schutter van de clan. Breed postuur, dus een langere boog staat goed.</td></tr>
+      <tr><td>Thirsa</td><td>Slanke longbow, lichtgrijs met zilveren runen</td><td>Lang en slank, en een elegante lange boog zoals Legolas. Lichter van kleur dan die van William, zodat ze verschillen.</td></tr>
     </table>
   </div>
 
@@ -509,7 +551,7 @@
       <div class="grip" aria-hidden="true"></div>
       <ol class="steps" style="flex:1;min-width:240px">
         <li><b>Schuren:</b> schuur de boog licht op, dan hecht de verf beter.</li>
-        <li><b>Kleur:</b> beits hem bruin, of verf hem in jouw kleur: paars voor Lotte, goud voor Chrystel, zilver voor William.</li>
+        <li><b>Kleur:</b> beits hem bruin, of verf hem in jouw kleur: paars voor Lotte, goud voor Chrystel, zilver voor William, lichtgrijs met runen voor Thirsa.</li>
         <li><b>Versieren:</b> schilder met acrylverf ranken, bladeren of zonnestralen langs de boog.</li>
         <li><b>Lakken:</b> een laagje blanke lak erover, dan blijft je verf heel.</li>
         <li><b>Leren greep:</b> wikkel het midden strak in met suèdekoord of een leren reep. Zet begin en eind vast met een druppel lijm. Dit maakt een speelgoedboog meteen echt.</li>
