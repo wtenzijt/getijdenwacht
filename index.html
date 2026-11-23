@@ -3,214 +3,942 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clan Quiz</title>
-<meta name="description" content="Maak je eigen personage voor onze clan op Fable & Fantasy.">
+<title>De Getijdenwacht</title>
+<meta name="description" content="Het verhaal, de personages en de cosplaygids van de Getijdenwacht voor Fable & Fantasy.">
+<link rel="icon" href="img/embleem.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#1b1712; --card:#f3e7cc; --ink:#2b2117; --muted:#6e5b44; --accent:#7a2e1f; --gold:#b08a3e; --line:#d6c39b; --sel:#e6d1a3; }
+  :root { --bg:#10170f; --bg2:#1a2418; --card:#f3e7cc; --ink:#2b2117; --muted:#6e5b44; --gold:#c9a24a; --gold2:#e8c35a; --silver:#b9c3cc; --red:#7a2e1f; --green:#1f3d2b; --line:#d6c39b; --light:#e9dfc6; }
   * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg) radial-gradient(ellipse at top, #3a2e1f 0%, #1b1712 70%) fixed; color:var(--ink); font:18px/1.5 "EB Garamond", Georgia, serif; }
-  main { max-width:720px; margin:0 auto; padding:24px 16px 80px; }
-  header { text-align:center; color:var(--card); margin-bottom:20px; }
-  h1, h2 { font-family:Cinzel, serif; margin:0; }
-  h1 { font-size:30px; letter-spacing:1px; }
-  header p { color:#d9c9a5; margin:6px 0 0; font-style:italic; }
-  .card { background:var(--card); border:2px solid var(--gold); border-radius:6px; padding:22px 18px; box-shadow:0 8px 30px #0008; }
-  h2 { font-size:22px; color:var(--accent); }
-  .intro { color:var(--muted); font-style:italic; margin:4px 0 18px; }
-  .q { margin:0 0 22px; }
-  .q > label, .q > .l { display:block; font-weight:600; margin-bottom:8px; }
-  .hint { font-weight:400; color:var(--muted); font-size:15px; }
-  .opts { display:flex; flex-wrap:wrap; gap:8px; }
-  .opts button { font:inherit; font-size:16px; background:#fbf4e3; border:1px solid var(--line); border-radius:20px; padding:6px 14px; cursor:pointer; color:var(--ink); }
-  .opts button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
-  input[type=text], textarea { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:4px; background:#fffaf0; color:var(--ink); }
-  textarea { min-height:80px; resize:vertical; }
-  .other { margin-top:8px; }
-  .scale { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; font-size:15px; }
-  .scale .dots { display:flex; gap:6px; }
-  .scale .dots button { width:30px; height:30px; border-radius:50%; border:1px solid var(--gold); background:#fbf4e3; cursor:pointer; }
-  .scale .dots button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
-  .scale .a { text-align:left; }
-  .scale .b { text-align:left; }
-  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:10px; }
-  .btn { font-family:Cinzel, serif; font-size:16px; padding:10px 18px; border-radius:4px; border:2px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
-  .btn.ghost { background:transparent; color:var(--accent); }
-  .progress { height:6px; background:#ffffff22; border-radius:3px; margin:0 0 14px; overflow:hidden; }
-  .progress div { height:100%; background:var(--gold); transition:width .3s; }
-  .step { color:#d9c9a5; text-align:center; font-size:14px; margin-bottom:6px; }
-  .err { color:var(--accent); font-weight:600; min-height:1.5em; }
-  pre { white-space:pre-wrap; background:#fffaf0; border:1px solid var(--line); padding:12px; font-size:14px; max-height:340px; overflow:auto; }
-  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  html { scroll-behavior:smooth; scroll-padding-top:60px; }
+  body { margin:0; background:var(--bg); color:var(--light); font:18px/1.6 "EB Garamond", Georgia, serif; overflow-x:hidden; }
+  h1, h2, h3 { font-family:Cinzel, serif; line-height:1.2; }
+  h2 { font-size:30px; color:var(--gold2); text-align:center; margin:0 0 8px; }
+  h3 { font-size:21px; margin:0 0 6px; }
+  a { color:var(--gold2); }
+  .wrap { max-width:960px; margin:0 auto; padding:0 16px; }
+  section { padding:70px 0; position:relative; }
+  .sub { text-align:center; color:#cdbf9c; font-style:italic; margin:0 auto 36px; max-width:620px; }
+
+  nav { position:sticky; top:0; z-index:20; background:#10170fe6; backdrop-filter:blur(6px); border-bottom:1px solid #c9a24a44; }
+  nav .wrap { display:flex; gap:4px 18px; flex-wrap:wrap; justify-content:center; padding:10px 16px; }
+  nav a { font-family:Cinzel, serif; font-size:14px; text-decoration:none; color:var(--light); }
+  nav a:hover { color:var(--gold2); }
+
+  /* Hero */
+  .hero { min-height:92vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:40px 16px; background:radial-gradient(ellipse at 50% 30%, #2c3d22 0%, #10170f 70%); overflow:hidden; }
+  .hero h1 { font-size:clamp(34px, 8vw, 64px); margin:18px 0 6px; color:var(--gold2); letter-spacing:2px; opacity:0; animation:fadeUp 1.2s 2.2s forwards; }
+  .hero .motto { font-style:italic; font-size:clamp(18px, 4vw, 24px); color:#e6d9b5; opacity:0; animation:fadeUp 1.2s 2.8s forwards; }
+  .hero .note { margin-top:22px; font-size:15px; color:#a99c7d; opacity:0; animation:fadeUp 1s 3.4s forwards; }
+  .crest, .emb { -webkit-mask-image:radial-gradient(circle closest-side, #000 86%, transparent 100%); mask-image:radial-gradient(circle closest-side, #000 86%, transparent 100%); }
+  .crest { width:min(340px, 80vw); height:auto; filter:drop-shadow(0 0 25px #c9a24a55); animation:crestIn 1.8s cubic-bezier(.2,.8,.2,1) both, crestGlow 5s 2s ease-in-out infinite; }
+  @keyframes crestIn { from { opacity:0; transform:scale(.6) rotate(-6deg); filter:drop-shadow(0 0 0 #c9a24a00) brightness(2); } }
+  @keyframes crestGlow { 50% { filter:drop-shadow(0 0 45px #e8c35a99); } }
+  .crest .draw { stroke-dasharray:900; stroke-dashoffset:900; animation:draw 2.2s ease forwards; }
+  .crest .fill { opacity:0; animation:fadeIn 1s 1.6s forwards; }
+  .crest .glow { animation:glow 4s 3s ease-in-out infinite; transform-origin:center; transform-box:fill-box; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  @keyframes fadeIn { to { opacity:1; } }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+  @keyframes glow { 50% { opacity:.65; transform:scale(1.08); } }
+
+  .card, .char, .chapter { position:relative; z-index:2; }
+  .leaf { position:fixed; top:-30px; width:14px; height:14px; border-radius:0 70% 0 70%; pointer-events:none; z-index:1; opacity:.7; animation:fall linear infinite; }
+  @keyframes fall { to { transform:translate(var(--dx), 110vh) rotate(720deg); } }
+
+  /* Day cycle */
+  .cycle { display:grid; grid-template-columns:repeat(4, 1fr); border-radius:10px; overflow:hidden; border:1px solid #c9a24a55; position:relative; }
+  .cycle div { padding:22px 10px; text-align:center; color:#1b1712; min-height:130px; }
+  .cycle div:nth-of-type(1) { background:linear-gradient(#f6c6a0, #f2e0b0); }
+  .cycle div:nth-of-type(2) { background:linear-gradient(#ffe9a0, #f7f1d0); }
+  .cycle div:nth-of-type(3) { background:linear-gradient(#9b5a7a, #e3956b); color:#fff; }
+  .cycle div:nth-of-type(4) { background:linear-gradient(#0d1530, #263a5e); color:#fff; }
+  .cycle b { display:block; font-family:Cinzel, serif; font-size:15px; }
+  .cycle span { font-size:15px; }
+  .orb { position:absolute; top:6px; width:16px; height:16px; border-radius:50%; background:#fff6c8; box-shadow:0 0 18px 6px #fff3b0; animation:orb 12s linear infinite; }
+  @keyframes orb { from { left:2%; } to { left:96%; } }
+
+  /* Story */
+  .chapter { display:grid; grid-template-columns:110px 1fr; gap:22px; margin:0 0 50px; opacity:0; transform:translateY(30px); transition:opacity .9s, transform .9s; }
+  .chapter.in { opacity:1; transform:none; }
+  .chapter .num { font-family:Cinzel, serif; font-size:56px; color:var(--gold); text-align:center; line-height:1; }
+  .chapter .num small { display:block; font-size:12px; letter-spacing:2px; color:#a99c7d; margin-top:6px; }
+  .chapter p { margin:0 0 12px; }
+  .chapter.open { opacity:.75; }
+  .scene { height:90px; margin:8px 0 14px; border-radius:8px; overflow:hidden; position:relative; }
+  .scene svg { position:absolute; inset:0; width:200%; height:100%; }
+  .waves svg { animation:waves 8s linear infinite; }
+  @keyframes waves { to { transform:translateX(-50%); } }
+  .stars { background:linear-gradient(#0d1530, #263a5e); }
+  .stars i { position:absolute; width:3px; height:3px; background:#fff; border-radius:50%; animation:twinkle 3s infinite; }
+  @keyframes twinkle { 50% { opacity:.15; } }
+  .forest { background:linear-gradient(#2c3d22, #10170f); }
+  .forest svg { width:100%; }
+  .forest .sway { transform-origin:bottom center; transform-box:fill-box; animation:sway 5s ease-in-out infinite; }
+  @keyframes sway { 50% { transform:rotate(2.5deg); } }
+  .petal { position:absolute; top:-10px; width:9px; height:9px; border-radius:0 70% 0 70%; animation:petal linear infinite; }
+  @keyframes petal { to { transform:translate(30px, 110px) rotate(360deg); } }
+  .walker { animation:walk 9s linear infinite; }
+  @keyframes walk { to { transform:translateX(600px); } }
+  @keyframes goldglow { 50% { box-shadow:0 0 60px 30px #e8c35a; } }
+  .gem { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#5aa8ff; transform:rotate(45deg); box-shadow:0 0 20px 8px #3d7fe0; animation:gem 2.5s ease-in-out infinite; }
+  @keyframes gem { 50% { box-shadow:0 0 50px 22px #6fb3ff; background:#a8d4ff; } }
+  .rune { opacity:.2; animation:rune 3s ease-in-out infinite; filter:drop-shadow(0 0 6px #9fd3ff); }
+  @keyframes rune { 50% { opacity:1; } }
+  .ember { background:linear-gradient(#1b1210, #3b1e14); }
+  .ember i { position:absolute; bottom:-6px; width:5px; height:5px; border-radius:50%; background:#ffb347; box-shadow:0 0 8px #ff8a2a; animation:rise 3.5s linear infinite; }
+  @keyframes rise { to { transform:translateY(-110px); opacity:0; } }
+
+  /* Characters */
+  .chars { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:18px; }
+  .char { background:var(--card); color:var(--ink); border-radius:10px; border-top:6px solid var(--acc); padding:20px 18px; box-shadow:0 10px 30px #0007; transition:transform .3s; }
+  .char:hover { transform:translateY(-4px); }
+  .sigil { width:54px; height:54px; border-radius:50%; display:grid; place-items:center; background:var(--acc); color:#fff; font-family:Cinzel, serif; font-size:24px; float:right; margin:0 0 6px 10px; box-shadow:0 0 0 4px #fff8, 0 0 18px var(--acc); animation:pulse 3.5s ease-in-out infinite; }
+  @keyframes pulse { 50% { box-shadow:0 0 0 4px #fff8, 0 0 4px var(--acc); } }
+  .char .who { font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:1px; font-family:Cinzel, serif; }
+  .char .tag { font-style:italic; color:var(--muted); margin:2px 0 10px; }
+  .char ul { padding-left:18px; margin:6px 0; }
+  .char details { margin-top:10px; border-top:1px solid var(--line); padding-top:8px; }
+  .char summary { cursor:pointer; font-family:Cinzel, serif; color:var(--red); font-size:15px; }
+  .char.unknown { background:#2a2f26; color:#bdb39a; border-top-color:#555; }
+  .char.unknown .sigil { background:#555; animation:none; box-shadow:none; }
+  .check { list-style:none; padding:0 !important; }
+  .check li { margin:4px 0; }
+  .check label { display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
+  .check input { margin-top:6px; accent-color:var(--red); }
+  .check input:checked + span { text-decoration:line-through; color:var(--muted); }
+
+  /* Guide */
+  .card { background:var(--card); color:var(--ink); border-radius:10px; padding:22px 20px; margin:0 0 18px; box-shadow:0 10px 30px #0007; }
+  .card h3 { color:var(--red); }
+  .steps { counter-reset:s; list-style:none; padding:0; }
+  .steps li { counter-increment:s; padding-left:44px; position:relative; margin:0 0 12px; }
+  .steps li::before { content:counter(s); position:absolute; left:0; top:0; width:30px; height:30px; border-radius:50%; background:var(--green); color:var(--gold2); display:grid; place-items:center; font-family:Cinzel, serif; font-size:15px; }
+  .layers { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:14px 0; }
+  .layer { padding:10px 14px; border-radius:6px; background:var(--green); color:#fff; font-size:15px; opacity:0; animation:fadeUp .6s forwards; }
+  .timeline { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; }
+  .timeline div { background:#fffaf0; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .timeline b { font-family:Cinzel, serif; color:var(--red); display:block; }
+  table { width:100%; border-collapse:collapse; font-size:16px; }
+  th, td { border-bottom:1px solid var(--line); padding:8px 6px; text-align:left; vertical-align:top; }
+  th { font-family:Cinzel, serif; font-size:14px; color:var(--red); }
+  .tablewrap { overflow-x:auto; }
+  .ok { color:#2d6a3a; font-weight:600; } .no { color:var(--red); font-weight:600; }
+  .bows svg { width:100%; height:auto; max-height:320px; }
+  .bows .bow { transform-origin:bottom; transform-box:fill-box; animation:grow 1.4s ease-out both; }
+  @keyframes grow { from { transform:scaleY(0); opacity:0; } }
+  .bowlabels { display:grid; grid-template-columns:repeat(5, 1fr); text-align:center; font-size:14px; gap:4px; }
+  .bowlabels b { display:block; font-family:Cinzel, serif; font-size:13px; color:var(--red); }
+  .wrapdemo { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
+  .grip { width:34px; height:160px; border-radius:17px; background:#c8a06a; position:relative; overflow:hidden; flex:none; box-shadow:inset -6px 0 0 #a8804a; }
+  .grip::after { content:""; position:absolute; left:0; right:0; top:40px; height:0; background:repeating-linear-gradient(160deg, #5a3a1e 0 7px, #3e2612 7px 9px); animation:wrapit 4s ease-in-out infinite; }
+  @keyframes wrapit { 0%, 10% { height:0; } 60%, 90% { height:80px; } 100% { height:0; } }
+  .btn { display:inline-block; font-family:Cinzel, serif; font-size:15px; padding:10px 18px; border-radius:4px; background:var(--red); color:#fff; text-decoration:none; }
+  /* Kaart */
+  .mapwrap { display:grid; grid-template-columns:3fr 2fr; gap:18px; align-items:start; }
+  .map { width:100%; height:auto; border-radius:14px; box-shadow:0 10px 30px #0007; }
+  .map text { font-family:Cinzel, serif; font-size:13px; fill:#2b2117; text-anchor:middle; }
+  .place { cursor:pointer; transition:transform .2s; transform-box:fill-box; transform-origin:center; }
+  .place:hover, .place.on { transform:scale(1.12); }
+  .place.on text { fill:#7a2e1f; font-weight:700; }
+  .place:focus-visible { outline:none; } .place:focus-visible circle, .place:focus-visible ellipse { stroke:#e8c35a; stroke-width:4; }
+  .journey { fill:none; stroke:#7a2e1f; stroke-width:2; stroke-dasharray:6 6; opacity:.6; animation:march 1.5s linear infinite; }
+  @keyframes march { to { stroke-dashoffset:-24; } }
+  .vortex { transform-box:fill-box; transform-origin:center; animation:spin 6s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .mapinfo { min-height:160px; }
+  .cardbtns { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+  .cardbtns .btn { font-size:13px; padding:7px 12px; border:none; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--red); border:2px solid var(--red) !important; }
+  .sigil.photo { background-size:cover; background-position:center 25%; width:72px; height:72px; }
+
+  /* Verhaalboek */
+  dialog#book { border:none; padding:0; background:transparent; max-width:560px; width:calc(100% - 24px); }
+  dialog#book::backdrop { background:#000b; backdrop-filter:blur(3px); }
+  .bookin { background:var(--card); color:var(--ink); border-radius:12px; padding:22px 20px; position:relative; max-height:88vh; overflow:auto; border:2px solid var(--gold); }
+  .close { position:absolute; right:10px; top:6px; font-size:30px; background:none; border:none; cursor:pointer; color:var(--ink); z-index:3; }
+  .portrait { height:230px; margin:-22px -20px 14px; border-radius:10px 10px 0 0; overflow:hidden; background:linear-gradient(135deg, var(--acc), #1b1712); position:relative; }
+  .portrait img { width:100%; height:100%; object-fit:cover; object-position:center 25%; animation:fadeIn .8s; }
+  .portrait span { display:none; }
+  .portrait.none { display:grid; place-items:center; height:110px; }
+  .portrait.none span { display:block; color:#fff9; font-family:Cinzel, serif; font-size:14px; }
+  .tabs { display:flex; gap:6px; margin:12px 0 14px; border-bottom:1px solid var(--line); }
+  .tabs button { font-family:Cinzel, serif; font-size:14px; background:none; border:none; padding:8px 10px; cursor:pointer; color:var(--muted); border-bottom:3px solid transparent; }
+  .tabs button[aria-selected="true"] { color:var(--red); border-bottom-color:var(--red); }
+  .page { animation:turn .5s ease; transform-origin:left center; }
+  @keyframes turn { from { opacity:0; transform:perspective(800px) rotateY(-25deg); } }
+  .page h4 { font-family:Cinzel, serif; font-size:19px; margin:0 0 6px; color:var(--red); }
+  .pnum { font-size:13px; color:var(--muted); letter-spacing:1px; }
+  .bnav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+  .bnav .btn { border:none; cursor:pointer; } .bnav .btn[disabled] { opacity:.35; cursor:default; }
+  @media (max-width:700px) { .mapwrap { grid-template-columns:1fr; } }
+
+  .count { margin-top:10px; font-family:Cinzel, serif; color:var(--gold2); font-size:18px; opacity:0; animation:fadeUp 1s 3.8s forwards; }
+  .choices { display:grid; gap:10px; margin-top:14px; }
+  .choices .btn, #game .btn { border:none; cursor:pointer; text-align:left; font-size:15px; }
+  .gend { font-family:Cinzel, serif; color:var(--red); font-weight:700; margin-top:12px; }
+  .flag { width:100%; max-width:340px; justify-self:center; filter:drop-shadow(0 10px 30px #0009); animation:wave 6s ease-in-out infinite; transform-origin:top center; }
+  @keyframes wave { 50% { transform:skewY(1.2deg) rotate(.6deg); } }
+  .oath { padding-left:22px; }
+  .oath li { margin:6px 0; padding:4px 8px; border-radius:6px; transition:background .3s, transform .3s; }
+  .oath li.on { background:var(--gold2); transform:scale(1.03); }
+  .sharebtn { font-size:13px; padding:6px 12px; cursor:pointer; margin:6px 0 0; }
+  .portrait { cursor:zoom-in; }
+  .portrait:not(.none)::after { content:"Tik voor het kostuum"; position:absolute; right:10px; bottom:10px; background:#000a; color:#fff; font-family:Cinzel, serif; font-size:12px; padding:5px 9px; border-radius:20px; }
+  .sigil.photo { cursor:pointer; }
+  .hint { font-size:15px; color:var(--muted); margin:0 0 8px; }
+  /* vierkant uitsnede van een 16:9 foto: de middelste 56,25% van de breedte, hotspots worden daarnaar omgerekend */
+  .hotimg { position:relative; margin:0 -20px; aspect-ratio:1/1; overflow:hidden; }
+  .hotimg img { width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block; }
+  .spot { position:absolute; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; border:2px solid #fff; background:var(--red); color:#fff; font:700 13px Cinzel, serif; cursor:pointer; box-shadow:0 0 0 0 #e8c35a; animation:ping 2.4s infinite; padding:0; }
+  .spot.on { background:var(--gold2); color:var(--ink); animation:none; transform:scale(1.2); }
+  @keyframes ping { 0% { box-shadow:0 0 0 0 #e8c35acc; } 80%, 100% { box-shadow:0 0 0 12px #e8c35a00; } }
+  .hotlist { padding-left:22px; margin-top:12px; }
+  .hotlist li { margin:5px 0; padding:4px 6px; border-radius:6px; transition:background .3s; }
+  .hotlist li.on { background:#e8c35a66; }
+  footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
+  :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
+
+  @media (max-width:600px) {
+    .chapter { grid-template-columns:1fr; gap:6px; }
+    .chapter .num { text-align:left; font-size:40px; }
+    .cycle { grid-template-columns:repeat(2, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation:none !important; transition:none !important; }
+    .hero h1, .hero .motto, .hero .note, .crest .fill, .layer, .chapter { opacity:1 !important; transform:none !important; }
+    .crest .draw { stroke-dashoffset:0; }
+    .leaf { display:none; }
+  }
 </style>
 </head>
 <body>
-<main>
-  <header>
-    <h1>De Clan Quiz</h1>
-    <p>Wie ben jij in het rijk van elfen, krijgers en feeën?</p>
-    <p><a href="clan.html" style="color:#e8c35a">Bekijk het verhaal en de cosplaygids van de Getijdenwacht</a></p>
-  </header>
-  <div class="step" id="step"></div>
-  <div class="progress"><div id="bar"></div></div>
-  <div class="card" id="card"></div>
-</main>
+
+<nav><div class="wrap">
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a>
+</div></nav>
+
+<header class="hero">
+  <img class="crest" src="img/embleem.jpg" alt="Familiewapen van de Getijdenwacht: gouden eik met zon en maan op een groen schild boven zilveren golven, met eikentakken en een lint">
+  <h1>De Getijdenwacht</h1>
+  <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
+  <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
+  <p class="count" id="count"></p>
+</header>
+
+<section id="wapen"><div class="wrap">
+  <h2>Het familiewapen</h2>
+  <p class="sub">Elk deel van het wapen staat voor iets uit ons verhaal.</p>
+  <div class="card">
+    <ul>
+      <li><b>Groen schild:</b> het laatste woud dat nog staat, ons thuis.</li>
+      <li><b>Gouden eik:</b> de oude eik Eikenhart, waaronder de clan is ontstaan. Rowan droeg dit wapen al als baby, op een houten speld.</li>
+      <li><b>Zon en maan:</b> wij houden wacht van dageraad tot diepe nacht. Er is altijd iemand wakker.</li>
+      <li><b>Zilveren golven onder de wortels:</b> de Zwarte Vloed. Wij laten de eik nooit verdrinken.</li>
+      <li><b>Eikentakken:</b> de familie die zich om de eik heen sluit.</li>
+      <li><b>Lint:</b> de naam van de clan, De Getijdenwacht.</li>
+      <li><b>Kleuren:</b> bosgroen, goud en zilver. Iedereen draagt minstens één van die drie.</li>
+    </ul>
+    <p><a class="btn" href="img/embleem.jpg" download="getijdenwacht-embleem.jpg">Download het wapen</a></p>
+    <p style="font-size:15px;color:var(--muted)">Tip: laat het wapen bij een copyshop of online als strijkapplicatie of patch maken, of print het als sticker voor op je pijlkoker of riem.</p>
+  </div>
+  <h3 style="text-align:center;margin-top:34px">De vier wachten</h3>
+  <p class="sub">Elk lid hoort bij een eigen moment van de dag. Samen bewaken ze het woud de klok rond.</p>
+  <div class="cycle" aria-label="De vier wachten van de dag">
+    <span class="orb" aria-hidden="true"></span>
+    <div><b>Dageraad</b><span>Valerian (Vincent)<br>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
+    <div><b>Middag</b><span>Aeron (William)<br>Elara (Ilse)</span></div>
+    <div><b>Schemering</b><span>Elowen (Lotte)<br>Rowan (Lennart)</span></div>
+    <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
+  </div>
+</div></section>
+
+<section id="kaart"><div class="wrap">
+  <h2>De kaart</h2>
+  <p class="sub">Tik op een plek om te zien wie daar vandaan komt. Alle paden leiden naar Eikenhart.</p>
+  <div class="mapwrap">
+    <svg class="map" viewBox="0 0 600 380" role="group" aria-label="Kaart van het rijk">
+      <rect width="600" height="380" rx="14" fill="#e9dcb8"/>
+      <path d="M0 0 H70 Q95 60 70 120 Q50 180 85 240 Q110 300 70 380 H0Z" fill="#9fb8c2"/>
+      <path class="journey" d="M90 300 Q180 260 300 200"/><path class="journey" d="M190 230 Q250 220 300 200"/><path class="journey" d="M470 300 Q400 250 300 200"/><path class="journey" d="M500 80 Q420 120 300 200"/>
+      <g fill="#4d6b3a"><circle cx="300" cy="185" r="62" opacity=".35"/><path d="M270 205 l12 -30 l12 30Z M300 200 l14 -38 l14 38Z M318 215 l10 -26 l10 26Z M285 225 l9 -22 l9 22Z"/></g>
+      <path d="M380 330 Q430 270 480 330 Q530 280 590 330 V380 H370Z" fill="#b9c48f"/>
+      <g class="place" data-place="eikenhart" tabindex="0" role="button" aria-label="Eikenhart"><circle cx="300" cy="185" r="26" fill="#1f3d2b" stroke="#c9a24a" stroke-width="3"/><path d="M300 172 a10 10 0 1 1 0.1 0 M297 182 h6 v12 h-6Z" fill="#c9a24a"/><text x="300" y="232">Eikenhart</text></g>
+      <g class="place" data-place="verzonken" tabindex="0" role="button" aria-label="Het Verzonken Woud"><ellipse cx="190" cy="230" rx="38" ry="20" fill="#1b2328"/><path class="ripple" d="M170 230 q20 -8 40 0" stroke="#4a5d66" fill="none" stroke-width="2"/><text x="190" y="268">Verzonken Woud</text></g>
+      <g class="place" data-place="kust" tabindex="0" role="button" aria-label="De Dauwkust"><circle cx="90" cy="300" r="16" fill="#f2c08a" stroke="#b8642a" stroke-width="3"/><text x="96" y="334">Dauwkust</text></g>
+      <g class="place" data-place="heuvels" tabindex="0" role="button" aria-label="De Glooiende Heuvels"><circle cx="470" cy="300" r="18" fill="#c7b25e" stroke="#7a2e1f" stroke-width="3"/><text x="470" y="290" dy="-24">Heuvels</text></g>
+      <g class="place" data-place="gilde" tabindex="0" role="button" aria-label="Het Runengilde"><path d="M490 60 h20 v40 h-20Z M486 60 l14 -18 l14 18Z" fill="#6f7f86" stroke="#2b2117" stroke-width="2"/><text x="500" y="122">Runengilde</text></g>
+      <g class="place" data-place="hart" tabindex="0" role="button" aria-label="Het Hart van de Vloed"><circle class="vortex" cx="160" cy="70" r="28" fill="none" stroke="#1b2328" stroke-width="6" stroke-dasharray="30 12"/><circle cx="160" cy="70" r="10" fill="#1b2328"/><text x="160" y="118">Hart van de Vloed</text></g>
+    </svg>
+    <div class="card mapinfo" id="mapinfo"><h3>Kies een plek</h3><p>Elke plek op de kaart hoort bij een deel van het verhaal.</p></div>
+  </div>
+</div></section>
+
+<section id="verhaal" style="background:var(--bg2)"><div class="wrap">
+  <h2>Het verhaal</h2>
+  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels, een runenlezer, een fee en een woudloper één clan werden.</p>
+
+  <article class="chapter">
+    <div class="num">I<small>HET WOUD</small></div>
+    <div>
+      <h3>Het laatste woud</h3>
+      <div class="scene forest" aria-hidden="true"><svg viewBox="0 0 600 90" preserveAspectRatio="none">
+        <g fill="#0b120a"><path class="sway" d="M40 90 L70 20 L100 90Z"/><path class="sway" style="animation-delay:-1s" d="M120 90 L160 5 L200 90Z"/><path class="sway" style="animation-delay:-2s" d="M230 90 L255 35 L280 90Z"/><path class="sway" style="animation-delay:-3s" d="M300 90 L345 0 L390 90Z"/><path class="sway" style="animation-delay:-1.5s" d="M410 90 L440 30 L470 90Z"/><path class="sway" style="animation-delay:-2.5s" d="M490 90 L530 10 L570 90Z"/></g>
+      </svg></div>
+      <p>Diep in het land ligt het laatste oude woud dat nog zingt. In het hart ervan staat een eik die ouder is dan elke herinnering: Eikenhart. Het woud wordt bewaakt door het gilde van de woudwachters.</p>
+      <p>De luidste van hen is <b>Aeron Eikenschild</b>. Hij lacht het hardst, schiet het zuiverst en staat altijd vooraan. Niemand weet dat hij nog iets kan. Als hij zijn hand op een boom legt, fluistert die terug. Het gilde verbiedt magie aan krijgers, dus houdt Aeron het voor zich.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">II<small>DE VLOED</small></div>
+    <div>
+      <h3>De Zwarte Vloed</h3>
+      <div class="scene waves" aria-hidden="true" style="background:#0c1418"><svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <path fill="#1d2c33" d="M0 50 Q75 30 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z"/>
+        <path fill="#0f1a1f" d="M0 62 Q75 45 150 62 T300 62 T450 62 T600 62 T750 62 T900 62 T1050 62 T1200 62 V90 H0Z"/>
+      </svg></div>
+      <p>Ver daarvandaan begon het water te stijgen. Geen regen, maar zwart, stil en koud water. Het is het werk van <b>de Vloedheer</b>, die bossen laat verdrinken tot de wereld zwijgt.</p>
+      <p>In één nacht zakte het woud van <b>Elowen</b> weg onder een zwart meer. Een vreemdeling in een grijze mantel trok haar uit het water. Dezelfde vloed nam ook de Dauwkust, waar de kleine <b>Liora</b> met haar moeder woonde. Haar moeder werd door het water meegesleurd en is nooit gevonden. De vreemdeling vond Liora op een rots, met een scherf zeeglas in haar hand.</p>
+      <p>Hij voedde de twee meisjes op als zussen. Elowen leerde kruiden mengen, drankjes brouwen en hoe je in de schemering onzichtbaar wordt. Liora leerde verder de sterren lezen, zoals haar moeder begonnen was, en ging de toekomst zien in schaduwen. Daardoor is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">III<small>DE ZUSSEN</small></div>
+    <div>
+      <h3>Twee zussen in het laatste woud</h3>
+      <div class="scene" aria-hidden="true" style="background:linear-gradient(90deg,#f6c6a0,#9b5a7a)"></div>
+      <p>Toen de meisjes volwassen waren, bracht hun mentor ze naar Eikenhart en verdween. Hij liet één opdracht achter: <i>"Wacht op de nacht die alles verandert."</i> Aan Elowen gaf hij een ring met daarin het laatste zaadje van haar verloren woud.</p>
+      <p>Aeron zag Elowen voor het eerst in de schemering aan de rand van het woud. Toen hij dichterbij kwam, was ze weg. Hij kon het niet laten en zocht haar elke avond, tot zij zich op een avond liet zien. Sindsdien zijn ze onafscheidelijk.</p>
+      <p>Liora herkende Aeron meteen, uit een visioen. Ze zijn <b>broer en zus</b>, als kind gescheiden: hij werd als kind naar het gilde in Eikenhart gestuurd, zij bleef met hun moeder aan de kust. In datzelfde visioen zag Liora nog een derde kind van hun familie, maar zijn gezicht bleef in de schaduw...</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">IV<small>DE SMID</small></div>
+    <div>
+      <h3>De smid van de nacht</h3>
+      <div class="scene ember" aria-hidden="true"><i style="left:10%"></i><i style="left:25%;animation-delay:-1s"></i><i style="left:42%;animation-delay:-2s"></i><i style="left:58%;animation-delay:-.5s"></i><i style="left:73%;animation-delay:-2.6s"></i><i style="left:88%;animation-delay:-1.7s"></i></div>
+      <p>Op een nacht stond er een mens aan de rand van het woud, met een hamer over zijn schouder: <b>Roderik</b>, smidszoon uit de glooiende heuvels. Hij was het zwarte water ongezien gevolgd en kwam waarschuwen: de vloed had de heuvels bereikt.</p>
+      <p>De elfen vertrouwden geen mens. Dus hield Roderik nacht na nacht alleen de wacht, tot Aeron naast hem kwam staan. Sindsdien zijn ze wapenbroeders. Roderik laat minder zien dan hij kan, maar wie hem in actie ziet, vergeet dat niet.</p>
+      <p>Aan zijn riem draagt hij een klein mes dat een vreemdeling in een grijze mantel ooit aan zijn vader gaf. Op het heft staat een teken dat Elowen herkent: een eik met zon en maan, hetzelfde teken als in haar ring.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">V<small>DE EED</small></div>
+    <div>
+      <h3>De clan wordt geboren</h3>
+      <div class="scene stars" aria-hidden="true" id="starscene"></div>
+      <p>Onder de oude eik zwoeren ze een eed. Liora houdt wacht bij dageraad, Aeron in de middag, Elowen in de schemering en Roderik in de diepe nacht. Zo is er altijd iemand wakker. Liora tekende het wapen dat ze in een visioen had gezien: een gouden eik met zon en maan, boven zilveren golven.</p>
+      <p>Zo ontstond <b>de Getijdenwacht</b>: zij bewaken de getijden van de dag, en keren het tij van de vloed. Hun doel: het hart van de Zwarte Vloed vinden en daar het zaadje uit Elowens ring planten. Dan groeit het verloren woud terug en verliest de Vloedheer zijn macht. Liora's amulet wijst de weg, Aerons boog en Roderiks hamer houden hen in leven.</p>
+      <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">VI<small>DE RUNEN</small></div>
+    <div>
+      <h3>De runenlezer en de ware naam</h3>
+      <div class="scene" aria-hidden="true" style="background:linear-gradient(#2a3530,#151c18);display:flex;align-items:center;justify-content:center;gap:18px;font-family:Cinzel,serif;font-size:30px;color:#c9d3da">
+        <svg class="rune" viewBox="0 0 20 30" width="22" height="34"><path d="M5 2V28M5 2L15 9L5 15L15 28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:.6s" viewBox="0 0 20 30" width="22" height="34"><path d="M5 28V2L15 10V28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:1.2s" viewBox="0 0 20 30" width="22" height="34"><path d="M10 2V28M4 10L16 18" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:1.8s" viewBox="0 0 20 30" width="22" height="34"><path d="M4 28V2L10 10L16 2V28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+        <svg class="rune" style="animation-delay:2.4s" viewBox="0 0 20 30" width="22" height="34"><path d="M15 2L5 12L15 18L5 28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
+      </div>
+      <p>Toen de clan een week oud was, liep er bij dageraad een lange, stille elf het woud in: <b>Maelis Zilverwilg</b>, leerling van het Runengilde en bewaarder van een boek vol vergeten verhalen. Ze kwam samen met haar partner Rowan, op zoek naar antwoorden.</p>
+      <p>In dat boek vond ze wat niemand wist. De Vloedheer is geen heer. Het is een oerwezen, een vergeten godheid die verdronk aan het begin van de tijd en nu de wereld met zich mee wil trekken. Maelis kent zijn <b>ware naam</b>. Wie die uitspreekt, kan het wezen binden, of juist helemaal wekken.</p>
+      <p>Sindsdien lezen Maelis en Liora elke dageraad samen de tekenen: Liora in de schaduwen, Maelis in de runen. Maelis is slim en sluw, maar bang voor diep water. En de vraag die niemand hardop stelt: durft ze de naam uit te spreken als het moment komt?</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">VII<small>HET KIND</small></div>
+    <div>
+      <h3>Het derde kind</h3>
+      <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 50%,#1d3a6e 0%,#0b1426 70%)"><span class="gem"></span></div>
+      <p>Het derde kind uit Liora's visioen werd geboren met zo veel magie dat zijn ouders bang waren dat de Vloedheer hem zou vinden. De mentor in de grijze mantel bracht de baby naar een warm gezin in de glooiende heuvels, waar <b>Valerian Morgenster</b> opgroeide zonder te weten wie hij was. Roderik kende hem daar als kind al.</p>
+      <p>Om zijn hals hangt een ketting die de mentor aan zijn moeder gaf toen ze hem liet gaan. Die houdt zijn kracht in toom, en op de sluiting staat hetzelfde teken als op Elowens ring en Roderiks mes. Valerian is bang voor wat er gebeurt als die ketting ooit breekt.</p>
+      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig en loyaal, even sterk met het zwaard als aan de onderhandelingstafel, werd hij de <b>leider van de Getijdenwacht</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">VIII<small>HET LICHT</small></div>
+    <div>
+      <h3>De fee van de heuvels</h3>
+      <div class="scene" aria-hidden="true" id="petals" style="background:linear-gradient(#f3e3b0,#b9cf9a)"></div>
+      <p>Valerian kwam niet alleen. Naast hem liep <b>Elara Bloesemlicht</b>, een fee uit de heuvels die opgroeide tussen vossen, herten en vogels. Zij was de eerste in de heuvels die hoorde dat de Zwarte Vloed eraan kwam, want de vogels vertelden het haar.</p>
+      <p>Ze vond Valerian op de dag dat zijn kracht voor het eerst door zijn ketting heen brak. Waar anderen wegvluchtten, liep zij naar hem toe en legde haar handen op zijn borst. Haar licht kalmeerde de storm. Sindsdien zijn ze samen, en zij is de enige die zijn kracht kan stillen als de ketting ooit faalt.</p>
+      <p>In de clan is Elara de genezer. Ze houdt wacht in de middag, naast Aeron: hij beschermt de clan, zij heelt wie gewond raakt. Haar vogels vliegen uit als boodschappers. Ze ziet het goede in iedereen, soms meer dan goed voor haar is.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">IX<small>DE SPELD</small></div>
+    <div>
+      <h3>De woudloper met de oude speld</h3>
+      <div class="scene forest" aria-hidden="true" style="background:linear-gradient(#9b5a7a,#2c3d22)"><svg viewBox="0 0 600 90" preserveAspectRatio="none">
+        <g fill="#0b120a"><path class="sway" d="M20 90 L55 15 L90 90Z"/><path class="sway" style="animation-delay:-2s" d="M150 90 L185 25 L220 90Z"/><path class="sway" style="animation-delay:-1s" d="M380 90 L420 10 L460 90Z"/><path class="sway" style="animation-delay:-3s" d="M520 90 L550 30 L580 90Z"/></g>
+        <circle class="walker" cx="0" cy="78" r="5" fill="#e8c35a"/>
+      </svg></div>
+      <p><b>Rowan Schaduwpad</b>, de woudloper die met Maelis meekwam, werd als baby gevonden in het bos aan de rand van de heuvels, met maar één ding bij zich: een houten speld met een eik, een zon en een maan. Een houthakkersgezin voedde hem op, tot de Zwarte Vloed hun huis nam.</p>
+      <p>Toen Rowan het wapen van de clan zag, dat Liora uit een visioen had getekend, haalde hij zwijgend zijn speld tevoorschijn. Precies hetzelfde wapen. Alleen is zijn speld veel ouder dan de clan.</p>
+      <p>Rowan is een eenling, slim, sluw en koppig. Met zijn schaduwmagie sluipt hij weg om nieuwe paden te ontdekken, en niemand merkt dat hij weg is. Met Aeron heeft hij een vaste rivaliteit: wie is de beste verkenner? Aeron gaat luid op avontuur, Rowan stil en alleen. Stiekem respecteren ze elkaar. Hij houdt wacht in de schemering naast Elowen, en 's avonds kookt hij voor de hele clan.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">X<small>DE MENTOR</small></div>
+    <div>
+      <h3>Wie de mentor was</h3>
+      <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 100%,#c9a24a 0%,#2c3d22 45%,#10170f 80%)"><span class="gem" style="background:#e8c35a;box-shadow:0 0 30px 12px #c9a24a;border-radius:50%;transform:none;animation-name:goldglow"></span></div>
+      <p>Op een nacht legden ze alles naast elkaar onder de oude eik: Elowens ring, Roderiks mes, Valerians ketting en Rowans speld. Op alle vier stond hetzelfde teken: een eik met zon en maan. Precies het wapen dat Liora in haar visioen had gezien. Toen begon de eik te gloeien. Dit was de nacht die alles zou veranderen.</p>
+      <p>De mentor in de grijze mantel was <b>Eikenhart zelf</b>, de geest van de oude eik. Lang geleden zag hij de Zwarte Vloed aankomen. Hij liep door de wereld als oude man en bracht één voor één bij elkaar wie het laatste woud ooit zou verdedigen. Hij trok Elowen en Liora uit het water. Hij bracht Valerian naar de heuvels en legde Rowan in het bos, met een speld gesneden uit zijn eigen hout. Hij gaf de smid het mes, legde het boek klaar waar Maelis het zou vinden, en fluisterde de vogels toe wat ze Elara moesten vertellen. En Aeron groeide op onder zijn takken. De clan heeft elkaar niet toevallig gevonden. Ze waren al die tijd voor elkaar bestemd.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">XI<small>DE TOCHT</small></div>
+    <div>
+      <h3>De eerste tocht</h3>
+      <div class="scene waves" aria-hidden="true" style="background:#0c1418"><svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <path fill="#1d2c33" d="M0 50 Q75 30 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z"/>
+      </svg><span class="gem" style="background:#7ec46a;box-shadow:0 0 18px 6px #5aa84a;border-radius:50% 0;top:40%"></span></div>
+      <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerians kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
+      <p>Of het lukt? Dat wordt de eerste tocht van de Getijdenwacht. Die begint op Fable &amp; Fantasy.</p>
+      <p>Sinds die nacht draagt ieder lid een houten speld met het teken van de eik, net als die van Rowan. Zo herkent iedereen de Getijdenwacht.</p>
+      <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
+    </div>
+  </article>
+</div></section>
+
+<section id="avontuur"><div class="wrap">
+  <h2>Kies je pad</h2>
+  <p class="sub">Speel de eerste tocht van de Getijdenwacht. Bij elke stap kies je wie wat doet. Er zijn drie eindes. Leuk om samen te spelen op de heenweg.</p>
+  <div class="card" id="game" aria-live="polite"></div>
+</div></section>
+
+<section id="personages"><div class="wrap">
+  <h2>De personages</h2>
+  <p class="sub">Tik op "Lees het verhaal" voor ieders eigen verhaal en voorbeeldportret, of op "Zo maak je het" voor een stappenplan. De boodschappenlijst kun je afvinken, dat wordt alleen op je eigen telefoon bewaard.</p>
+  <div class="chars">
+
+    <article class="char" style="--acc:#5b3a6e">
+      <div class="sigil" aria-hidden="true">E</div>
+      <div class="who">Lotte</div>
+      <h3>Elowen Schemerblad</h3>
+      <p class="tag">Woudelf, magiër. Het mysterie van de schemering.</p>
+      <ul><li>Natuurmagie, boog en een slimme vechtstijl</li><li>Kan opgaan in bladeren en schaduw</li><li>Draagt de ring met het laatste zaadje van haar woud</li><li>Zwakte: vertrouwt mensen te snel</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="lotte">
+          <li>Lange jurk in bosgroen of paars, fluweel met chiffon mouwen</li>
+          <li>Bruin leren onderborstkorset</li>
+          <li>Riem met tasjes voor kruiden</li>
+          <li>Diadeem met blaadjes, zelf antiek brons verven</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Make-up: gouden en bronzen runen en ranken (niet bij de ogen, ze draagt lenzen)</li>
+          <li>Boog in paars met bladeren, pijlkoker op de rug</li>
+          <li>Bruine suède repen om de zwarte laarzen</li>
+          <li>Een ring (heeft ze al)</li>
+          <li>Clanembleem: links op het korset</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Lotte schildert zelf: diadeem, boog en make-up. Het passend maken van jurk en korset laat ze doen door iemand die kan naaien.</p>
+      </details>
+    </article>
+
+    <article class="char" style="--acc:#b8642a">
+      <div class="sigil" aria-hidden="true">L</div>
+      <div class="who">Chrystel</div>
+      <h3>Liora Dauwkust</h3>
+      <p class="tag">Woudelf van de kust, ziener. Het mysterie van de dageraad.</p>
+      <ul><li>Leest sterren, ziet de toekomst in schaduwen</li><li>Beheerst schaduwmagie, maar is bang voor het donker</li><li>Draagt een amulet van zeeglas dat oplicht bij dageraad</li><li>Zus van Aeron, pleegzus van Elowen</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="chrystel">
+          <li>Linnen tuniek of jurk in mosgroen</li>
+          <li>Chiffon overlaag in roest en oranje, gerafelde zoom</li>
+          <li>Leren riem met tasjes</li>
+          <li>Leren onderarmbeschermers</li>
+          <li>Gouden diadeem, zelf versieren met zeeglas</li>
+          <li>Gouden nep-tattoos (sterrenbeelden) en donkere ranken</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Hanger met zeeglas of kristal (haar amulet)</li>
+          <li>Boog in goud met zonnestralen</li>
+          <li>Schelpjes en gouden draad voor in het haar</li>
+          <li>Clanembleem: aan de riem of op de schouder</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="char" style="--acc:#2e5e3a">
+      <div class="sigil" aria-hidden="true">A</div>
+      <div class="who">William</div>
+      <h3>Aeron Eikenschild</h3>
+      <p class="tag">Woudelf, krijger en schildwacht. De epische held.</p>
+      <ul><li>Boog en zwaard, de beste schutter van het gilde</li><li>Heeft stiekem natuurmagie</li><li>Luid, grappig, altijd vooraan</li><li>Zwakte: moet altijd weten wat achter de volgende heuvel zit</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="william">
+          <li>Bosgroene tuniek tot halverwege de dij</li>
+          <li>Donkere broek en bruine laarzen</li>
+          <li>Nepmaliën of maliënkraag (gebreid, zilver)</li>
+          <li>EVA-foam voor schouders en onderarmen, zelf maken</li>
+          <li>Brede leren riem, pijlkoker, zwaardriem</li>
+          <li>Mosgroene mantel met kap, verweerd</li>
+          <li>Zilveren mantelspeld in de vorm van een eikenblad</li>
+          <li>Lange pruik met krijgersvlechten</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Boog in zilver met eikenbladeren</li>
+          <li>LARP-zwaard van latex (geen metaal)</li>
+          <li>Clanembleem: als patch op de borst</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="char" style="--acc:#7a2e1f">
+      <div class="sigil" aria-hidden="true">R</div>
+      <div class="who">Rick</div>
+      <h3>Roderik Nachthamer</h3>
+      <p class="tag">Mens, krijger en schildwacht. De epische held.</p>
+      <ul><li>Smidszoon uit de heuvels, vecht met de hamer van zijn vader</li><li>Sterker, sneller en slimmer dan hij laat zien</li><li>Houdt wacht in de diepe nacht</li><li>Draagt het mes van zijn vader, met een raadselachtig teken</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="rick">
+          <li>Gambeson (gewatteerde wapenrok) in bordeauxrood</li>
+          <li>Zwarte broek en zwarte laarzen</li>
+          <li>Nepmaliënkolder of maliënkraag</li>
+          <li>Schouders en onderarmen van zwart leer of foam met gouden randen</li>
+          <li>Brede zwarte riem met gouden gesp en tasjes</li>
+          <li>LARP-strijdhamer van latex</li>
+          <li>LARP-dolk van latex in een leren schede (niet het echte mes)</li>
+          <li>Een beetje make-up: schaduw, vuil, nepletterlitteken</li>
+          <li>Gouden hamer- of aambeeldsymbool op riem of gambeson</li>
+          <li>Clanembleem: als patch op de gambeson</li>
+        </ul>
+      </details>
+    </article>
+
+    <article class="char" style="--acc:#6f7f86">
+      <div class="sigil" aria-hidden="true">M</div>
+      <div class="who">Thirsa</div>
+      <h3>Maelis Zilverwilg</h3>
+      <p class="tag">Woudelf, raadgever en wijze. Het mysterie van de runen.</p>
+      <ul><li>Leest runen, spreekt spreuken en schiet met de boog</li><li>Kent de ware naam van het oerwezen achter de Zwarte Vloed</li><li>Draagt altijd haar boek met vergeten kennis</li><li>Zwakte: lafheid op het verkeerde moment</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="thirsa">
+          <li>Lange jurk in mosgroen, van chiffon of iets dat op zijde lijkt, met wijde mouwen (zoek tweedehands op "chiffon maxi jurk")</li>
+          <li>Lichte zilvergrijze chiffon sjaal of cape over de schouders</li>
+          <li>Smalle zilveren riem of gevlochten koord om de taille</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Oud boek van de kringloop, kaft zelf beschilderen met zilveren runen</li>
+          <li>Leren riempje of tasje om het boek aan te dragen</li>
+          <li>Make-up: zilveren highlight en een paar kleine runen bij de slaap</li>
+          <li>Boog in lichtgrijs met zilveren runen, grijze suède greep</li>
+          <li>Dunne vlechtjes in het haar, eventueel met een zilveren haarsieraad</li>
+          <li>Comfortabele grijze of bruine laarsjes</li>
+          <li>Clanembleem: als sluiting van de sjaal</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Thirsa schildert zelf: boek, boog en runen. Haar lange, slanke bouw past perfect bij een lange chiffon jurk.</p>
+      </details>
+    </article>
+
+    <article class="char" style="--acc:#1d3a6e">
+      <div class="sigil" aria-hidden="true">V</div>
+      <div class="who">Vincent</div>
+      <h3>Valerian Morgenster</h3>
+      <p class="tag">Tovenaar, leider van de clan. De epische held.</p>
+      <ul><li>Het verloren derde kind, broer van Aeron en Liora</li><li>Natuurmagie, zwaard en een scherpe onderhandelaar</li><li>Zijn ketting houdt een kracht in toom waar hij zelf bang voor is</li><li>Zwakte: hebzucht</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="vincent">
+          <li>Ivoorwit hemd met wijde mouwen</li>
+          <li>Donkerbruine broek en bruine laarzen</li>
+          <li>Lange diepblauwe fluwelen mantel of jas</li>
+          <li>Brede bruine leren riem</li>
+          <li>Leren vest of onderarmbeschermers</li>
+          <li>Eén schouderstuk van foam, zelf zilver of goud verven</li>
+          <li>Ketting met grote blauwe steen (zijn belangrijkste onderdeel)</li>
+          <li>Een paar ringen</li>
+          <li>Nep-tattoos: ranken op handen, pols en nek</li>
+          <li>LARP-zwaard van latex (geen metaal)</li>
+          <li>Een beetje make-up: wat schaduw</li>
+          <li>Clanembleem: op de kraag van de jas</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Hij draagt een bril: gewoon ophouden. Een ronde of ouderwetse bril past juist goed bij een tovenaar.</p>
+      </details>
+    </article>
+    <article class="char" style="--acc:#9a7a2a">
+      <div class="sigil" aria-hidden="true">E</div>
+      <div class="who">Ilse</div>
+      <h3>Elara Bloesemlicht</h3>
+      <p class="tag">Fee en natuurgeest, genezer. Het mysterie van het licht.</p>
+      <ul><li>Heelt met licht, kent kruiden en leest sterren</li><li>Praat met dieren, haar vogels zijn de boodschappers van de clan</li><li>De enige die Valerians kracht kan stillen</li><li>Zwakte: ziet het goede in iedereen, ook waar het niet is</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="ilse">
+          <li>Lange chiffon jurk in mosgroen (zoek tweedehands op "chiffon maxi jurk")</li>
+          <li>Bordeauxrood lint of sjerp om de taille</li>
+          <li>Gouden diadeem met kunstbloemen en blaadjes in bordeaux en goud</li>
+          <li>Veertjes voor in het haar of aan de kroon</li>
+          <li>Pruik of eigen haar met vlechtjes en bloemen erin</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Make-up: gouden glitter, gouden sproetjes, geschilderde bloemen bij de slapen</li>
+          <li>Staf: tak, glad geschuurd en goud geverfd, met klimop, bloemen, lint en een kristal bovenop</li>
+          <li>Klein kruidenbuideltje aan de riem</li>
+          <li>Gouden of bruine ballerina's of sandalen</li>
+          <li>Clanembleem: aan de sjerp of ketting</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Ilse schildert zelf: diadeem, staf en make-up. Houd de staf licht en zonder scherpe punten, en vervoer hem ingepakt.</p>
+      </details>
+    </article>
+    <article class="char" style="--acc:#3b3a2a">
+      <div class="sigil" aria-hidden="true">R</div>
+      <div class="who">Lennart</div>
+      <h3>Rowan Schaduwpad</h3>
+      <p class="tag">Woudloper, verkenner en spoorzoeker. Het mysterie van de paden.</p>
+      <ul><li>Twee dolken, schaduwmagie en een slimme vechtstijl</li><li>Als baby gevonden met een houten speld met het wapen van de Getijdenwacht</li><li>Rivaal van Aeron, partner van Maelis, kok van de clan</li><li>Zwakte: woede</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="lennart">
+          <li>Linnen tuniek in mosgroen of zwart</li>
+          <li>Bruine of zwarte broek en laarzen</li>
+          <li>Bruin leren vest of jerkin</li>
+          <li>Riem met tasjes, plus een houten lepel en kruidenzakjes</li>
+          <li>Foam onderarmbeschermers en schouderstuk met bladmotief, zelf maken</li>
+          <li>Kunstbladeren en takjes op schouders en riem</li>
+          <li>Optioneel: korte mosgroene kap of col</li>
+          <li>Twee LARP-dolken van latex in leren scheden (bot, geen metaal)</li>
+          <li>Houten schijfje met het clanwapen, zelf schilderen (zijn speld)</li>
+          <li>Make-up: camouflagestrepen, donkere schaduw, vuil, eventueel een bladpatroon</li>
+          <li>Clanembleem: zijn eigen houten speld, op de borst</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Lennart kan met foam en verf werken, dus het pantser en de speld maakt hij zelf. Het clanwapen kun je bovenaan downloaden.</p>
+      </details>
+    </article>
+  </div>
+</div></section>
+
+<section id="vlag"><div class="wrap">
+  <h2>Vlag, embleem en eed</h2>
+  <p class="sub">Een vlag voor de groepsfoto, en een eed die jullie samen opzeggen.</p>
+  <div class="mapwrap">
+    <img src="flag.svg" alt="Clanvlag van de Getijdenwacht: groene banier met gouden eik, zon en maan, het motto en de acht namen" class="flag">
+    <div class="card">
+      <h3>De vlag laten maken</h3>
+      <ol class="steps">
+        <li>Download de vlag hieronder. Het is een vectorbestand, dus hij blijft scherp op elk formaat.</li>
+        <li>Laat hem online drukken als banier of vlag op stof, bijvoorbeeld 60 bij 90 cm. Zoek op "vlag laten drukken" of "banner op stof".</li>
+        <li>Naai of lijm een tunnel aan de bovenkant en schuif er een houten stok door. Twee touwtjes eraan, klaar.</li>
+        <li>Wie de vlag draagt? De leider: Valerian.</li>
+      </ol>
+      <p><a class="btn" href="flag.svg" download="getijdenwacht-vlag.svg">Download de vlag</a></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px" id="embleem">
+    <h3>Ons embleem: zo herken je de clan</h3>
+    <div class="wrapdemo">
+      <img src="img/embleem.jpg" alt="Het clanembleem: gouden eik met zon en maan op een groen schild" width="120" height="120" class="emb" style="flex:none">
+      <p style="flex:1;min-width:220px">Iedereen draagt hetzelfde embleem: de gouden eik met zon en maan. Zo zie je meteen dat we bij elkaar horen, ook in de drukte. In het verhaal is het een kopie van Rowans oude speld.</p>
+    </div>
+    <h4 style="font-family:Cinzel,serif;color:var(--red);margin:14px 0 6px">Zo maak je het</h4>
+    <ol class="steps">
+      <li><b>Houten speld (aanrader, past bij het verhaal):</b> koop houten schijfjes van 5 tot 6 cm en speldjes met lijmplaatje bij de hobbywinkel. Print het wapen op ware grootte, trek het over met carbonpapier en schilder het in goud op een donkergroene ondergrond. Afwerken met blanke lak.</li>
+      <li><b>Te veel detail om te schilderen?</b> Print het wapen op stickerpapier, knip het rond uit, plak het op het houten schijfje en lak erover. Of schilder alleen de eik met zon en maan.</li>
+      <li><b>Strijkpatch:</b> laat het wapen online of bij een copyshop maken als strijk- of naaipatch. Handig voor stof zoals een tuniek of gambeson.</li>
+      <li><b>Klein extraatje:</b> een groen-gouden lint om de pols of aan de riem. Ook van afstand herkenbaar.</li>
+    </ol>
+    <div class="tablewrap"><table>
+      <tr><th>Wie</th><th>Waar draag je het</th></tr>
+      <tr><td>Lotte</td><td>Houten speld links op het korset</td></tr>
+      <tr><td>Chrystel</td><td>Houten speld aan de riem of op de schouder</td></tr>
+      <tr><td>William</td><td>Patch op de borst van de tuniek</td></tr>
+      <tr><td>Rick</td><td>Patch op de borst van de gambeson</td></tr>
+      <tr><td>Thirsa</td><td>Houten speld als sluiting van de sjaal</td></tr>
+      <tr><td>Vincent</td><td>Speld op de kraag van de jas</td></tr>
+      <tr><td>Ilse</td><td>Klein speldje aan de sjerp of ketting</td></tr>
+      <tr><td>Lennart</td><td>Zijn eigen houten speld op de borst: het origineel</td></tr>
+    </table></div>
+    <p><a class="btn" href="img/embleem.jpg" download="getijdenwacht-embleem.jpg">Download het embleem</a></p>
+  </div>
+
+  <div class="card" style="margin-top:18px">
+    <h3>De eed van de Getijdenwacht</h3>
+    <p>Zeg hem samen op voor de groepsfoto, of bij aankomst. Valerian stelt de vragen, de anderen antwoorden.</p>
+    <ol class="oath" id="oath">
+      <li><b>Valerian:</b> Wie houdt wacht bij dageraad?</li>
+      <li><b>Liora, Maelis en Valerian:</b> Wij, met de eerste zon!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de middag?</li>
+      <li><b>Aeron en Elara:</b> Wij, met boog en licht!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de schemering?</li>
+      <li><b>Elowen en Rowan:</b> Wij, in blad en schaduw!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de diepe nacht?</li>
+      <li><b>Roderik:</b> Ik, met hamer en vuur!</li>
+      <li><b>Allen:</b> Van dageraad tot diepe nacht, wij houden wacht!</li>
+      <li><b>Allen (strijdkreet):</b> Getijden!</li>
+    </ol>
+    <p><button class="btn" id="oathbtn" style="border:none;cursor:pointer">Oefen de eed</button></p>
+  </div>
+</div></section>
+
+<section id="gids" style="background:var(--bg2)"><div class="wrap">
+  <h2>Cosplaygids voor beginners</h2>
+  <p class="sub">Nooit eerder een kostuum gemaakt? Geen probleem. Zo pak je het aan.</p>
+
+  <div class="card">
+    <h3>1. Denk in lagen</h3>
+    <p>Elk fantasykostuum bestaat uit dezelfde lagen. Begin onderaan en werk naar boven.</p>
+    <div class="layers" aria-label="De vijf lagen van een kostuum">
+      <span class="layer" style="animation-delay:.1s">1. Basis: broek, jurk of tuniek</span>
+      <span class="layer" style="animation-delay:.5s;background:#3d5a2e">2. Bovenlaag: korset, maliën, vest</span>
+      <span class="layer" style="animation-delay:.9s;background:#5a4a2e">3. Riem en tasjes</span>
+      <span class="layer" style="animation-delay:1.3s;background:#6e3a24">4. Mantel, pantser, wapen</span>
+      <span class="layer" style="animation-delay:1.7s;background:#7a2e1f">5. Details: oren, haar, make-up, sieraden</span>
+    </div>
+    <p>Laag 1 en 2 bepalen 80% van hoe je eruitziet. De details maken het af.</p>
+  </div>
+
+  <div class="card">
+    <h3>2. Waar haal je het?</h3>
+    <ol class="steps">
+      <li><b>Je eigen kast:</b> laarzen, een zwarte broek, een riem, sieraden. Je hebt vaak meer dan je denkt.</li>
+      <li><b>Tweedehands:</b> kringloop, Vinted en Marktplaats. Zoek op "linnen jurk", "fluwelen jurk", "leren riem", "wollen mantel" of direct op "LARP".</li>
+      <li><b>LARP-webshops:</b> voor gambesons, maliën, oren, latex wapens en pijlkokers. Zie de winkeltips verderop.</li>
+      <li><b>Hobbywinkel en bouwmarkt:</b> verf, lijm, EVA-foam, leren veters.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>3. Planning tot juni 2027</h3>
+    <div class="timeline">
+      <div><b>Nu tot februari</b>Personage kiezen, basiskleding verzamelen, grote dingen bestellen.</div>
+      <div><b>Maart en april</b>Knutselen: verven, foam, leer om je boog. Kleding laten passen.</div>
+      <div><b>Mei</b>Alles een keer helemaal aantrekken. Proefdag voor make-up en oren.</div>
+      <div><b>Juni</b>Laarzen ingelopen, inpakken, wapens in een dichte tas. Klaar!</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>4. Puntoren en make-up</h3>
+    <ol class="steps">
+      <li>Kies oren die je huidskleur zo goed mogelijk benaderen. Pas ze thuis en knip waar nodig bij.</li>
+      <li>Plak ze met speciale huidlijm (spirit gum of prosthetic adhesive), niet met gewone lijm. Test eerst op je arm of je huid ertegen kan.</li>
+      <li>Werk de overgang tussen oor en huid weg met dezelfde foundation als op je gezicht.</li>
+      <li>Draag je lenzen? Doe ze in voordat je make-up opdoet, en haal ze uit voordat je de make-up eraf haalt. Houd glitter en verf weg bij de ogen.</li>
+      <li>Gekleurde fantasielenzen? Alleen met CE-markering, het liefst via een opticien. Goedkope kostuumlenzen kunnen je ogen beschadigen.</li>
+      <li>Fixeer je make-up met setting spray. Een lange dag buiten vraagt om stevige make-up.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3>5. Op de dag zelf</h3>
+    <ul>
+      <li>Loop je laarzen ruim van tevoren in. Je staat en loopt de hele dag.</li>
+      <li>Neem een klein tasje mee met huidlijm, foundation, veiligheidsspelden, pleisters en water.</li>
+      <li>Een mantel is ook handig bij regen of kou. Laagjes kun je uitdoen als het warm is.</li>
+      <li>Maak een groepsfoto onder een boom. Zoveel kansen krijg je niet in volledig kostuum.</li>
+    </ul>
+  </div>
+
+  <div class="card" id="inkoop">
+    <h3>Samen bestellen</h3>
+    <p>Bestel deze dingen samen bij één winkel. Dat scheelt verzendkosten, en je kunt huidlijm en verf delen. Eén persoon bestelt, de rest betaalt via een Tikkie.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Wat</th><th>Aantal</th><th>Voor wie</th></tr>
+      <tr><td>Puntoren</td><td>5 paar</td><td>Lotte, Chrystel, William, Thirsa, Ilse</td></tr>
+      <tr><td>Huidlijm (Pros-Aide of spirit gum) en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
+      <tr><td>Bogen</td><td>4</td><td>Lotte, Chrystel, William, Thirsa</td></tr>
+      <tr><td>LARP-pijlen met zachte kop</td><td>12 tot 16 (3 tot 4 per boog)</td><td>De vier boogschutters</td></tr>
+      <tr><td>Latex zwaard</td><td>2</td><td>William, Vincent</td></tr>
+      <tr><td>Latex strijdhamer</td><td>1</td><td>Rick</td></tr>
+      <tr><td>Latex dolk</td><td>3</td><td>Lennart (2), Rick (1)</td></tr>
+      <tr><td>Nepmaliën of maliënkraag</td><td>2</td><td>William, Rick</td></tr>
+      <tr><td>EVA-foam (rol of platen)</td><td>1 rol, samen delen</td><td>William, Lennart, Vincent, Rick</td></tr>
+      <tr><td>Heteluchtpistool</td><td>1, rondgeven</td><td>Iedereen die met foam werkt</td></tr>
+      <tr><td>Acrylverf: goud, zilver, brons, paars, zwart, wit</td><td>1 set</td><td>Iedereen die schildert</td></tr>
+      <tr><td>Suèdekoord voor de bogen</td><td>1 rol</td><td>De vier boogschutters</td></tr>
+      <tr><td>Eenvoudige diadeems om te versieren</td><td>3</td><td>Lotte, Chrystel, Ilse</td></tr>
+      <tr><td>Gouden glitter, gouden eyeliner en setting spray</td><td>1 set</td><td>Lotte, Chrystel, Ilse, Thirsa</td></tr>
+      <tr><td>Houten schijfjes (5 tot 6 cm) en speldjes, of strijkpatches met het embleem</td><td>8</td><td>Iedereen</td></tr>
+      <tr><td>Kunstbloemen en blaadjes</td><td>1 zak</td><td>Ilse, Lotte, Lennart</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="winkels">
+    <h3>Winkeltips</h3>
+    <p style="font-size:15px;color:var(--muted)">LARP-webshops die we gecontroleerd hebben: Celtic WebMerchant (Nederland, showroom in Sliedrecht), Battlemerchant, Andracor en Mytholon (Duitsland) en Epic Armoury (Denemarken). Prijzen gezien in november 2026, dus check altijd even.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Wat</th><th>Voor wie</th><th>Ongeveer</th><th>Goedkoper alternatief</th></tr>
+      <tr><td>Puntoren met huidlijm</td><td>Alle elfen en Ilse</td><td>€20</td><td>Huidtest eerst! Pros-Aide houdt beter dan spirit gum</td></tr>
+      <tr><td>Gambeson</td><td>Rick</td><td>€60 (Battlemerchant, in de aanbieding)</td><td>Tweedehands op Marktplaats, zoek "gambeson"</td></tr>
+      <tr><td>Mantel met kap</td><td>William</td><td>€60 (Battlemerchant)</td><td>Wollen deken of stof plus een patroon, of kringloop</td></tr>
+      <tr><td>Leren onderarmbeschermers</td><td>Chrystel, William, Rick</td><td>€14 tot €35</td><td>Zelf maken van leerresten of EVA-foam</td></tr>
+      <tr><td>Leren riemtas</td><td>Lotte, Chrystel, Rick</td><td>€45</td><td>Oude leren tasjes van de kringloop</td></tr>
+      <tr><td>Latex dolken</td><td>Lennart (twee), Rick (één)</td><td>wisselt</td><td>Tweedehands LARP-dolken</td></tr>
+      <tr><td>Latex zwaard</td><td>William, Vincent</td><td>vanaf ca. €78</td><td>Tweedehands LARP-zwaard</td></tr>
+      <tr><td>Latex strijdhamer</td><td>Rick</td><td>ca. €104 (Epic Armoury)</td><td>Tweedehands LARP-hamer</td></tr>
+      <tr><td>Nepmaliën</td><td>William, Rick</td><td>wisselt</td><td>Breien met stug grijs garen en zilververf (gratis patroon "Chainmail Coif" op Ravelry)</td></tr>
+    </table></div>
+  </div>
+
+  <div class="card" id="mantel">
+    <h3>Een mantel ouder laten lijken</h3>
+    <ol class="steps">
+      <li>Werkt alleen op katoen, linnen of wol, niet op polyester.</li>
+      <li>Dep sterke thee of koffie met een spons op de zoom, de kraag en de schouders. Laat drogen.</li>
+      <li>Schuur de randen een beetje met schuurpapier, en knip hier en daar een klein rafeltje.</li>
+      <li>Een beetje bruine verf, verdund met water, onderaan geeft het effect van modder van een lange reis.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="foam">
+    <h3>6. Werken met EVA-foam (voor pantser)</h3>
+    <ol class="steps">
+      <li>Maak een patroon van papier of tape om je arm of schouder, knip het uit en teken het over op het foam.</li>
+      <li>Snijd met een scherp breekmes. Vervang het mesje vaak, dan blijven de randen strak.</li>
+      <li>Verwarm het foam met een heteluchtpistool. Dan kun je het buigen in de vorm van je lichaam.</li>
+      <li>Verlijm de delen met contactlijm of een lijmpistool.</li>
+      <li>Seal het foam met een primer (bijv. Plasti Dip of flexibele houtlijm). Anders zuigt het je verf op.</li>
+      <li>Verf het in de basiskleur, bijvoorbeeld zilver, en wrijf daarna wat zwarte of bruine verf in de naden en veeg het meeste weer af. Zo lijkt het oud metaal.</li>
+    </ol>
+  </div>
+</div></section>
+
+<section id="bogen"><div class="wrap">
+  <h2>Welke boog kies je?</h2>
+  <p class="sub">Vier van ons dragen een boog. Zo kies je er een die mooi is, betaalbaar, en de hele dag mee te sjouwen.</p>
+  <div class="card bows">
+    <h3>Lengte gaat om je lichaam, niet om man of vrouw</h3>
+    <svg viewBox="0 0 500 220" role="img" aria-label="Vergelijking van boogtypes naast een persoon van 1,80 meter">
+      <line x1="0" y1="211" x2="500" y2="211" stroke="#d6c39b" stroke-width="2"/>
+      <g stroke="#6e5b44" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="45" cy="34" r="13" fill="#6e5b44"/><path d="M45 48 V140 M45 140 L30 210 M45 140 L60 210 M45 70 L22 120 M45 70 L68 120"/></g>
+      <g class="bow" style="animation-delay:.1s"><path d="M150 26 Q192 118 150 210" stroke="#5a3a1e" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="150" y1="26" x2="150" y2="210" stroke="#999" stroke-width="1.5"/></g>
+      <g class="bow" style="animation-delay:.4s"><path d="M262 52 Q252 60 258 72 Q298 131 258 190 Q252 202 262 210" stroke="#7a2e1f" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="262" y1="52" x2="262" y2="210" stroke="#999" stroke-width="1.5"/></g>
+      <g class="bow" style="animation-delay:.7s"><path d="M360 84 Q392 147 360 210" stroke="#2e5e3a" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="360" y1="84" x2="360" y2="210" stroke="#999" stroke-width="1.5"/></g>
+      <g class="bow" style="animation-delay:1s"><path d="M430 170 H490 M460 150 V200 M440 160 Q460 145 480 160" stroke="#6e5b44" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M432 140 L488 196 M488 140 L432 196" stroke="#7a2e1f" stroke-width="4" opacity=".8"/></g>
+    </svg>
+    <div class="bowlabels"><span><b>Jij</b>1,80 m</span><span><b>Longbow</b>ca. 1,70 m+</span><span><b>Recurve</b>ca. 1,50 m</span><span><b>Korte boog</b>ca. 1,20 m</span><span><b>Kruisboog</b>niet doen</span></div>
+    <ul style="margin-top:16px">
+      <li><b>Longbow:</b> lang, slank en recht. Ziet er het meest elfachtig uit, maar is in de drukte lastig. Hij blijft overal haken.</li>
+      <li><b>Recurve:</b> de uiteinden buigen naar voren. Sierlijk en elegant, en korter dan een longbow. Mooi voor een elf.</li>
+      <li><b>Korte boog:</b> ongeveer 1,20 tot 1,50 m. Licht, makkelijk op de rug, en de hele dag mee te sjouwen. Het meest praktisch.</li>
+      <li><b>Kruisboog:</b> niet elfachtig, zwaar, en lastig van latex te krijgen. Niet doen.</li>
+    </ul>
+    <p>Bij een echte boog hangt de juiste lengte af van je armspanwijdte, niet van of je man of vrouw bent. Maar jullie schieten niet, de boog is een kostuumonderdeel. Kies dus vooral wat je fijn vindt om te dragen: een boog tot ongeveer je schouder is ideaal.</p>
+  </div>
+
+  <div class="card">
+    <h3>Ons advies per persoon</h3>
+    <table>
+      <tr><th>Wie</th><th>Boog</th><th>Waarom</th></tr>
+      <tr><td>Lotte</td><td>Korte recurve, paars met bladeren</td><td>Elegant en etherisch, en licht genoeg bij een lange jurk.</td></tr>
+      <tr><td>Chrystel</td><td>Korte recurve, goud met zonnestralen</td><td>Snel en sierlijk, past bij het zusterpaar met Lotte.</td></tr>
+      <tr><td>William</td><td>Iets langere boog (longbow-stijl), zilver met eikenbladeren</td><td>De schutter van de clan. Breed postuur, dus een langere boog staat goed.</td></tr>
+      <tr><td>Thirsa</td><td>Slanke longbow, lichtgrijs met zilveren runen</td><td>Lang en slank, en een elegante lange boog zoals Legolas. Lichter van kleur dan die van William, zodat ze verschillen.</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>Waar koop je een boog?</h3>
+    <p style="font-size:15px;color:var(--muted)">Prijzen gezien in november 2026. Ze kunnen veranderen, dus check altijd even de webshop.</p>
+    <ol class="steps">
+      <li><b>Goedkoopst: een beginnersboog of kinderboog als basis</b> en die zelf opknappen met verf en leer (zie hieronder). Bijvoorbeeld de Discovery-bogen bij <a href="https://www.decathlon.nl/p/boog-voor-kinderen-discovery-rood/111827/c221m8343601" style="color:var(--red)">Decathlon</a> (vanaf ongeveer €20 tot €28) of een houten junior boog van 100 cm met 3 pijlen (ongeveer €28, <a href="https://indenolifant.be/en/products/junior-pijl-en-boog-en-3-pijlen-100-cm" style="color:var(--red)">In de Olifant</a>). Kijk in de winkel of de lengte bij je past.</li>
+      <li><b>Middenweg: een LARP-boog.</b> Gemaakt voor kostuums en evenementen, met lage spanning. Bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a> (showroom in Sliedrecht, dan kun je ze eerst vasthouden) of bij Battlemerchant (longbow van 58 inch, ongeveer 1,47 m, voor ongeveer €100).</li>
+      <li><b>Zelf maken: een propboog van PVC-buis.</b> PVC-buis met een heteluchtpistool in vorm buigen, daarna verven en met leer omwikkelen. Er staan handleidingen op <a href="https://instructables.com/PVC-Roman-Bow-Prop" style="color:var(--red)">Instructables</a>. Heel goedkoop, en geen echte spanning.</li>
+    </ol>
+    <p><b>Tip:</b> koop geen sterke echte boog. Schieten mag toch alleen op de schietbaan, en een slappe pees ziet er net zo echt uit.</p>
+  </div>
+
+  <div class="card">
+    <h3>Een goedkope boog opwaarderen met leer</h3>
+    <div class="wrapdemo">
+      <div class="grip" aria-hidden="true"></div>
+      <ol class="steps" style="flex:1;min-width:240px">
+        <li><b>Schuren:</b> schuur de boog licht op, dan hecht de verf beter.</li>
+        <li><b>Kleur:</b> beits hem bruin, of verf hem in jouw kleur: paars voor Lotte, goud voor Chrystel, zilver voor William, lichtgrijs met runen voor Thirsa.</li>
+        <li><b>Versieren:</b> schilder met acrylverf ranken, bladeren of zonnestralen langs de boog.</li>
+        <li><b>Lakken:</b> een laagje blanke lak erover, dan blijft je verf heel.</li>
+        <li><b>Leren greep:</b> wikkel het midden strak in met suèdekoord of een leren reep. Zet begin en eind vast met een druppel lijm. Dit maakt een speelgoedboog meteen echt.</li>
+        <li><b>Details:</b> hang een veertje, kraal of klein bedeltje aan het uiteinde.</li>
+      </ol>
+    </div>
+    <p style="font-size:15px">Leer en koord: leerresten bij <a href="https://leatherbox.com/collections/lederreste-und-lederstucke" style="color:var(--red)">Leatherbox</a> (Woerden), suèdekoord bij <a href="https://www.beadsandbasics.com/en/cords/suede/?mode=list" style="color:var(--red)">Beads and Basics</a>, of een oude leren tas of jas van de kringloop of Vinted. Die laatste is het goedkoopst.</p>
+  </div>
+
+  <div class="card">
+    <h3>Pijlen en pijlkoker</h3>
+    <ul>
+      <li><b>Kopen:</b> LARP-pijlen met een zachte ronde kop. Bij Battlemerchant ongeveer €10 per stuk, bij <a href="https://www.andracor.com/en/p/larp-arrow-rounded-head-black-shaft--601005" style="color:var(--red)">Andracor</a> ongeveer €15. Drie tot vijf pijlen in de koker is genoeg.</li>
+      <li><b>Zelf maken:</b> houten rondhout uit de bouwmarkt, een foambolletje of vilten bolletje op de punt, en veren van vilt of papier. Altijd bot, en alleen voor de show.</li>
+      <li><b>Pijlkoker kopen:</b> een leren koker kost ongeveer €45 tot €60 bij LARP-winkels.</li>
+      <li><b>Pijlkoker zelf maken:</b> een kartonnen posterkoker, bekleed met nepleer of een oude leren jas, met een riem van een oude tas. Plak het clanwapen erop.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="wapens" style="background:var(--bg2)"><div class="wrap">
+  <h2>Wapenregels</h2>
+  <p class="sub">Samengevat van de websites van de evenementen. Kijk vlak voor vertrek altijd nog even of er iets is veranderd.</p>
+  <div class="card tablewrap">
+    <table>
+      <tr><th></th><th>Fable &amp; Fantasy</th><th>Comic Con Holland</th></tr>
+      <tr><td>Bogen</td><td class="ok">Mogen (schieten alleen op de schietbaan)</td><td>Staat niet in de regels, vraag het na</td></tr>
+      <tr><td>Latex of rubber wapens</td><td class="ok">Mogen</td><td class="ok">Toegelaten props mogen binnen</td></tr>
+      <tr><td>Metaal en echte wapens</td><td class="no">Nee</td><td class="no">Nee, ook geen stalen zwaarden</td></tr>
+      <tr><td>Steekwapens</td><td>Alleen flink bot</td><td>Geen realistische namaak</td></tr>
+      <tr><td>Vervoer</td><td>Goed ingepakt, minstens 3 handelingen om uit te pakken</td><td>In een gesloten tas tot je binnen bent</td></tr>
+      <tr><td>Gekocht op het evenement</td><td>In de verpakking laten</td><td>In de doos laten tot thuis</td></tr>
+    </table>
+    <p style="font-size:15px;margin-top:12px">Bronnen: <a href="https://www.fableandfantasy.nl/fable-fantasy-wapenbeleid/" style="color:var(--red)">wapenbeleid Fable &amp; Fantasy</a> en <a href="https://comicconholland.nl/info-nl/wapenregels-nl/" style="color:var(--red)">wapenregels Comic Con Holland</a>.</p>
+    <p><b>Onze regel:</b> wapens altijd van latex of rubber, nooit metaal. Alles samen in een dichte tas, ingepakt in een doek.</p>
+  </div>
+</div></section>
+
+<footer>
+  <img src="img/embleem.jpg" alt="" width="64" height="64" class="emb"><br>
+  De Getijdenwacht · Fable &amp; Fantasy<br><span style="font-size:13px">Komt er iemand bij? <a href="quiz.html">Vul de clanquiz in</a></span>
+</footer>
+
 <script>
-// Vragen. type: text | area | one | many | scale. other:1 = extra "Anders" veld. max = maximaal aantal keuzes.
-const S = [
- { t:'Wie ben jij echt?', i:'Eerst even over jou, de mens achter het personage.', q:[
-  {id:'naam', type:'text', l:'Je echte voornaam', req:1},
-  {id:'geslacht', type:'one', l:'Speel je een man of een vrouw?', o:['Man','Vrouw'], req:1},
-  {id:'bouw', type:'one', l:'Hoe zou je je lichaamsbouw omschrijven?', h:'helpt bij de cosplaytips', o:['Klein en tenger','Gemiddeld','Lang en slank','Breed en sterk','Groot en stevig']},
-  {id:'ervaring', type:'one', l:'Hoeveel ervaring heb je met verkleden of cosplay?', o:['Nooit gedaan','Weleens verkleed op een feest','Doe ik vaker','Ervaren cosplayer']},
- ]},
- { t:'Je volk', i:'Uit welk bloed ben je geboren?', q:[
-  {id:'volk', type:'one', l:'Tot welk volk behoor je?', other:1, o:['Woudelf','Hoge elf (statig, oud en wijs)','Mens: krijger of ridder','Woudloper','Dwerg uit de bergen','Fee of natuurgeest','Klein heuvelvolk (gezellig, eet graag)','Tovenaar of heks','Halfbloed (hoort nergens helemaal bij)','Duister wezen dat het goede koos']},
-  {id:'leeftijd', type:'one', l:'Hoe oud voelt je personage?', o:['Jong en onervaren','In de bloei van het leven','Doorgewinterd','Eeuwenoud']},
-  {id:'land', type:'one', l:'Waar ben je geboren?', other:1, o:['Een diep, oud woud','Besneeuwde bergen','Een ruige kust','Mistige moerassen','Glooiende heuvels en velden','Een grote stenen stad','Verre eilanden','Een eindeloze steppe']},
-  {id:'seizoen', type:'one', l:'Welk seizoen past bij je?', o:['Lente','Zomer','Herfst','Winter']},
-  {id:'tijd', type:'one', l:'En welk moment van de dag?', o:['Dageraad','Middag','Schemering','Diepe nacht']},
- ]},
- { t:'Je rol in de clan', i:'Elke clan heeft iedereen nodig.', q:[
-  {id:'rol', type:'one', l:'Welke rol heb je in de clan?', other:1, o:['Leider','Krijger of schildwacht','Genezer en kruidenkenner','Magiër','Verkenner en spoorzoeker','Bard en verhalenverteller','Smid of ambachtsman','Raadgever en wijze','Dief met een hart van goud','Kok en gastheer van het kamp','Ziener of orakel']},
-  {id:'talenten', type:'many', max:2, l:'Je twee beste talenten', h:'kies er 2', o:['Boogschieten','Zwaardvechten','Paardrijden','Kruiden en drankjes','Zingen en muziek','Runen lezen','Sluipen','Onderhandelen','Sterren lezen','Met dieren praten','Koken','Smeden','Liegen zonder te blikken']},
-  {id:'groep', type:'one', l:'Wie ben jij in het echt in onze vriendengroep?', o:['Ik neem het voortouw','Ik zorg dat iedereen het naar de zin heeft','Ik maak de grappen','Ik ben de rustige observator','Ik regel alles','Ik ben de rebel']},
- ]},
- { t:'Je karakter', i:'Waar sta jij tussen deze twee uitersten?', q:[
-  {id:'k1', type:'scale', l:'Stil of luidruchtig', a:'Stil', b:'Luidruchtig'},
-  {id:'k2', type:'scale', l:'Voorzichtig of roekeloos', a:'Voorzichtig', b:'Roekeloos'},
-  {id:'k3', type:'scale', l:'Regels of hart', a:'Volgt de regels', b:'Volgt het hart'},
-  {id:'k4', type:'scale', l:'Licht of duister', a:'Puur licht', b:'Een duistere kant'},
-  {id:'k5', type:'scale', l:'Serieus of speels', a:'Serieus', b:'Speels'},
-  {id:'k6', type:'scale', l:'Eenling of groepsdier', a:'Eenling', b:'Groepsdier'},
-  {id:'k7', type:'scale', l:'Open of geheimzinnig', a:'Eerlijk tot op het bot', b:'Vol geheimen'},
-  {id:'deugden', type:'many', max:3, l:'Je drie sterkste eigenschappen', h:'kies er 3', o:['Loyaal','Moedig','Slim','Grappig','Zorgzaam','Trots','Koppig','Nieuwsgierig','Geduldig','Charmant','Rechtvaardig','Sluw','Dromerig','Wraakzuchtig']},
-  {id:'zwakte', type:'one', l:'Je grootste zwakte', other:1, o:['Hebzucht','Trots','Woede','Naïviteit','Lafheid op het verkeerde moment','Iedereen te snel vertrouwen','Niemand vertrouwen','Onbedwingbare nieuwsgierigheid','Zwak voor goed eten en drank']},
- ]},
- { t:'Je verhaal', i:'Wat heeft je gevormd?', q:[
-  {id:'jeugd', type:'one', l:'Hoe ben je opgegroeid?', other:1, o:['In een warm gezin','Als wees op straat','Opgevoed door een vreemde mentor','Van adel, maar gevlucht','Als baby gevonden in het bos','Als leerling bij een gilde','Tussen de dieren']},
-  {id:'verlies', type:'one', l:'Wat ben je ooit verloren?', o:['Een geliefde','Mijn thuis','Mijn naam en eer','Een broer of zus','Mijn herinneringen','Niets... nog niet']},
-  {id:'verlangen', type:'one', l:'Wat drijft je?', other:1, o:['Wraak','Eer en roem','Kennis','Liefde','Vrijheid','Een thuis vinden','Rijkdom','Het kwaad verslaan','Een vloek verbreken']},
-  {id:'angst', type:'one', l:'Waar ben je bang voor?', other:1, o:['Vuur','Diep water','Duisternis','Alleen zijn','Spinnen','Vergeten worden','Mijn eigen kracht','Hoogtes']},
-  {id:'geheim', type:'area', l:'Welk geheim draagt je personage mee?', h:'mag gek, duister of grappig zijn'},
-  {id:'voorwerp', type:'text', l:'Welk voorwerp heb je altijd bij je?', p:'bijv. de ring van mijn moeder, een gebroken zwaard'},
-  {id:'inspiratie', type:'text', l:'Welke personages uit films, boeken of games spreken je aan?'},
- ]},
- { t:'Magie en wapens', i:'Hoe verdedig je jezelf en de clan?', q:[
-  {id:'magie', type:'one', l:'Welke magie beheers je?', o:['Geen magie','Natuurmagie','Licht en genezing','Vuur','Water en ijs','Wind en storm','Aarde en steen','Schaduw','Sterren en tijd','Runen en spreuken','Dromen en visioenen']},
-  {id:'wapen', type:'one', l:'Je favoriete wapen', other:1, o:['Zwaard','Twee dolken','Boog en pijlen','Strijdbijl','Speer','Staf','Hamer','Werpmessen','Toverboek','Luit','Geen, mijn woorden zijn mijn wapen']},
-  {id:'vechtstijl', type:'one', l:'Hoe vecht je?', o:['Snel en sierlijk','Met brute kracht','Vanaf afstand','Slim en met trucs','Liever helemaal niet']},
- ]},
- { t:'Uiterlijk en cosplay', i:'Zo maken we je kostuum haalbaar en mooi.', q:[
-  {id:'stijl', type:'one', l:'Welke stijl past bij je?', o:['Elegant en etherisch','Ruig en praktisch','Koninklijk en rijk','Wild en natuurlijk','Donker en mysterieus','Kleurrijk en sprookjesachtig']},
-  {id:'kleuren', type:'many', max:3, l:'Je kleuren', h:'max 3', o:['Bosgroen','Mosgroen','Bordeauxrood','Diepblauw','Zilver en grijs','Goud','Bruin en leer','Zwart','Wit en ivoor','Paars','Roest en oranje','Pastel']},
-  {id:'materialen', type:'many', max:3, l:'Materialen die je mooi vindt', h:'max 3', o:['Leer','Linnen','Fluweel','Nepbont','Metaal en maliën','Kant','Zijde en chiffon','Wol','Veren','Takken, bladeren en bloemen']},
-  {id:'extras', type:'many', max:4, l:'Welke extra\'s wil je?', h:'max 4', o:['Puntoren','Vleugels','Mantel met kap','Hoorns','Kroon of diadeem','Gezichtsverf of runen','Bijzondere lenzen','Pruik of vlechten','Sieraden','Pantserdelen','Riem met tasjes','Nep-tattoos']},
-  {id:'makeup', type:'one', l:'Hoe sta je tegenover make-up?', o:['Liever niks','Een beetje mag','Alles, maak me onherkenbaar']},
-  {id:'comfort', type:'one', l:'Comfort of plaatje?', o:['Comfort boven alles','Een goede balans','Plaatje gaat voor, ook als het knelt']},
-  {id:'skills', type:'many', l:'Wat kun je zelf?', h:'kies alles wat klopt', o:['Naaien met de hand','Ik heb een naaimachine','Werken met foam en lijmpistool','Schilderen en verven','Ik ken iemand die dit kan','Twee linkerhanden']},
-  {id:'kast', type:'area', l:'Wat heb je al liggen dat bruikbaar is?', h:'laarzen, mantel, riem, sieraden...'},
-  {id:'rekening', type:'text', l:'Moeten we ergens rekening mee houden?', p:'bijv. bril, allergie voor latex of make-up, slecht ter been'},
- ]},
- { t:'Het laatste woord', i:'Bijna klaar! De clan zelf (naam, wapen en verhaal) verzinnen we samen op basis van ieders antwoorden.', q:[
-  {id:'band', type:'area', l:'Wat is jouw band met de anderen in de groep?', h:'noem gerust namen, bijv. "jeugdvriend van Tom, rivaal van Lisa"'},
-  {id:'personagenaam', type:'text', l:'Heb je al een naam voor je personage?', p:'laat leeg, dan verzinnen wij er een'},
-  {id:'type', type:'one', l:'Wat voor personage wil je zijn in het verhaal?', o:['De epische held','De comic relief','Het tragische personage','Het mysterie']},
-  {id:'moet', type:'area', l:'Wat moet er absoluut in je personage zitten?'},
-  {id:'niet', type:'area', l:'Wat wil je liever niet?'},
- ]},
-];
-
-let A = {}, cur = 0;
-try { A = JSON.parse(localStorage.getItem('clanquiz') || '{}'); } catch {}
-const save = () => { try { localStorage.setItem('clanquiz', JSON.stringify(A)); } catch {} };
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const card = document.getElementById('card');
-
-function qHtml(q) {
-  const v = A[q.id], hint = q.h ? ` <span class="hint">(${esc(q.h)})</span>` : '';
-  const lab = `<span class="l" id="l-${q.id}">${esc(q.l)}${q.req ? ' *' : ''}${hint}</span>`;
-  if (q.type === 'text') return `<div class="q"><label for="${q.id}">${esc(q.l)}${q.req ? ' *' : ''}${hint}</label><input type="text" id="${q.id}" data-id="${q.id}" placeholder="${esc(q.p || '')}" value="${esc(v || '')}"></div>`;
-  if (q.type === 'area') return `<div class="q"><label for="${q.id}">${esc(q.l)}${hint}</label><textarea id="${q.id}" data-id="${q.id}">${esc(v || '')}</textarea></div>`;
-  if (q.type === 'scale') return `<div class="q">${lab}<div class="scale" role="group" aria-labelledby="l-${q.id}"><span class="a">${esc(q.a)}</span><span class="dots">${[1,2,3,4,5].map(n => `<button type="button" aria-label="${n} van 5" aria-pressed="${v === n}" data-scale="${q.id}" data-v="${n}"></button>`).join('')}</span><span class="b">${esc(q.b)}</span></div></div>`;
-  const sel = q.type === 'many' ? (v || []) : [v];
-  const btns = q.o.map(o => `<button type="button" aria-pressed="${sel.includes(o)}" data-pick="${q.id}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
-  const other = q.other ? `<input type="text" class="other" data-id="${q.id}_anders" aria-label="${esc(q.l)}: anders" placeholder="Anders, namelijk..." value="${esc(A[q.id + '_anders'] || '')}">` : '';
-  return `<div class="q">${lab}<div class="opts" role="group" aria-labelledby="l-${q.id}">${btns}</div>${other}</div>`;
+// Vallende bladeren
+const colors = ['#c9a24a', '#8a5a2b', '#5b7a3a', '#b8642a', '#6e3a24'];
+for (let i = 0; i < 14; i++) {
+  const l = document.createElement('span');
+  l.className = 'leaf';
+  l.style.cssText = `left:${Math.random() * 100}vw;background:${colors[i % colors.length]};animation-duration:${9 + Math.random() * 10}s;animation-delay:${-Math.random() * 18}s;--dx:${(Math.random() * 30 - 15)}vw`;
+  document.body.appendChild(l);
 }
-
-function render() {
-  document.getElementById('bar').style.width = (cur / S.length * 100) + '%';
-  document.getElementById('step').textContent = cur < S.length ? `Deel ${cur + 1} van ${S.length}` : 'Klaar';
-  if (cur === S.length) return renderEnd();
-  const s = S[cur];
-  card.innerHTML = `<h2>${esc(s.t)}</h2><p class="intro">${esc(s.i)}</p>${s.q.map(qHtml).join('')}
-    <div class="err" id="err" role="alert"></div>
-    <div class="nav">${cur ? '<button class="btn ghost" id="prev">Terug</button>' : '<span></span>'}<button class="btn" id="next">${cur === S.length - 1 ? 'Afronden' : 'Verder'}</button></div>`;
-  window.scrollTo(0, 0);
+// Sterren in hoofdstuk V
+const sc = document.getElementById('starscene');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('i');
+  s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 3}s`;
+  sc.appendChild(s);
 }
-
-function summary() {
-  const out = [`=== CLAN QUIZ: ${A.naam || '?'} ===`];
-  for (const s of S) {
-    out.push('', `## ${s.t}`);
-    for (const q of s.q) {
-      let v = A[q.id];
-      if (q.type === 'scale') v = v ? `${q.a} ${'●'.repeat(v)}${'○'.repeat(5 - v)} ${q.b}` : '';
-      if (Array.isArray(v)) v = v.join(', ');
-      const extra = A[q.id + '_anders'];
-      if (extra) v = v ? `${v} (anders: ${extra})` : extra;
-      if (v) out.push(`${q.l}: ${v}`);
-    }
-  }
-  return out.join('\n');
+// Bloemblaadjes in hoofdstuk VIII
+const pe = document.getElementById('petals');
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.cssText = `left:${Math.random() * 100}%;background:${i % 2 ? '#e8b4b8' : '#fff4c8'};animation-duration:${4 + Math.random() * 4}s;animation-delay:${-Math.random() * 6}s`;
+  pe.appendChild(p);
 }
-
-function renderEnd() {
-  const txt = summary();
-  card.innerHTML = `<h2>Je personage is klaar!</h2>
-    <p class="intro">Kopieer je antwoorden en plak ze in de groepsapp. Als iedereen klaar is, maken we er één verhaal van met personages, familiewapen en cosplaytips. Vult iemand anders op dit apparaat in? Kopieer eerst, en tik dan op Volgende persoon.</p>
-    <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="copy">Kopieer mijn antwoorden</button>${navigator.share ? '<button class="btn ghost" id="share">Delen</button>' : ''}</div>
-    <p class="err" id="err" role="status"></p>
-    <pre id="out">${esc(txt)}</pre>
-    <div class="nav"><button class="btn ghost" id="prev">Terug</button><button class="btn ghost" id="reset">Volgende persoon</button></div>`;
-  window.scrollTo(0, 0);
-}
-
-card.addEventListener('input', e => { const id = e.target.dataset.id; if (id) { A[id] = e.target.value.trim(); save(); } });
-card.addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b) return;
-  const err = document.getElementById('err');
-  if (b.dataset.pick) {
-    const q = S[cur].q.find(x => x.id === b.dataset.pick), v = b.dataset.v;
-    if (q.type === 'one') { A[q.id] = A[q.id] === v ? '' : v; }
-    else {
-      const arr = A[q.id] || [];
-      if (arr.includes(v)) A[q.id] = arr.filter(x => x !== v);
-      else if (q.max && arr.length >= q.max) { err.textContent = `Je kunt er maximaal ${q.max} kiezen.`; return; }
-      else A[q.id] = [...arr, v];
-    }
-    save();
-    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', q.type === 'one' ? x.dataset.v === A[q.id] : A[q.id].includes(x.dataset.v)));
-    err.textContent = '';
-  } else if (b.dataset.scale) {
-    A[b.dataset.scale] = +b.dataset.v; save();
-    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  } else if (b.id === 'next') {
-    const miss = S[cur].q.find(q => q.req && !A[q.id]);
-    if (miss) { err.textContent = `Vul eerst in: ${miss.l}`; return; }
-    cur++; render();
-  } else if (b.id === 'prev') { cur--; render(); }
-  else if (b.id === 'copy') {
-    const txt = summary();
-    try { await navigator.clipboard.writeText(txt); err.textContent = 'Gekopieerd! Plak het nu in de groepsapp.'; }
-    catch { getSelection().selectAllChildren(document.getElementById('out')); err.textContent = 'Kopiëren lukte niet automatisch. De tekst is geselecteerd, kopieer hem handmatig.'; }
-  } else if (b.id === 'share') { try { await navigator.share({ text: summary() }); } catch {} }
-  else if (b.id === 'reset' && confirm('Heb je je antwoorden gekopieerd? Ze worden nu gewist zodat de volgende persoon kan beginnen.')) { A = {}; save(); cur = 0; render(); }
+// Hoofdstukken verschijnen bij scrollen
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+document.querySelectorAll('.chapter').forEach(c => io.observe(c));
+// Afvinklijstjes, alleen bewaard op dit apparaat
+let done = {};
+try { done = JSON.parse(localStorage.getItem('clan-check') || '{}'); } catch {}
+document.querySelectorAll('.check').forEach(ul => {
+  ul.querySelectorAll('li').forEach((li, i) => {
+    const key = ul.dataset.who + i;
+    li.innerHTML = `<label><input type="checkbox" ${done[key] ? 'checked' : ''}><span>${li.innerHTML}</span></label>`;
+    li.querySelector('input').addEventListener('change', e => {
+      done[key] = e.target.checked;
+      try { localStorage.setItem('clan-check', JSON.stringify(done)); } catch {}
+    });
+  });
 });
-
-render();
 </script>
+<dialog id="book" aria-label="Verhaalboek"><div class="bookin"></div></dialog>
+<script src="characters.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>
