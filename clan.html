@@ -181,6 +181,19 @@
   .oath li { margin:6px 0; padding:4px 8px; border-radius:6px; transition:background .3s, transform .3s; }
   .oath li.on { background:var(--gold2); transform:scale(1.03); }
   .sharebtn { font-size:13px; padding:6px 12px; cursor:pointer; margin:6px 0 0; }
+  .portrait { cursor:zoom-in; }
+  .portrait:not(.none)::after { content:"Tik voor het kostuum"; position:absolute; right:10px; bottom:10px; background:#000a; color:#fff; font-family:Cinzel, serif; font-size:12px; padding:5px 9px; border-radius:20px; }
+  .sigil.photo { cursor:pointer; }
+  .hint { font-size:15px; color:var(--muted); margin:0 0 8px; }
+  /* vierkant uitsnede van een 16:9 foto: de middelste 56,25% van de breedte, hotspots worden daarnaar omgerekend */
+  .hotimg { position:relative; margin:0 -20px; aspect-ratio:1/1; overflow:hidden; }
+  .hotimg img { width:100%; height:100%; object-fit:cover; object-position:50% 50%; display:block; }
+  .spot { position:absolute; width:24px; height:24px; margin:-12px 0 0 -12px; border-radius:50%; border:2px solid #fff; background:var(--red); color:#fff; font:700 13px Cinzel, serif; cursor:pointer; box-shadow:0 0 0 0 #e8c35a; animation:ping 2.4s infinite; padding:0; }
+  .spot.on { background:var(--gold2); color:var(--ink); animation:none; transform:scale(1.2); }
+  @keyframes ping { 0% { box-shadow:0 0 0 0 #e8c35acc; } 80%, 100% { box-shadow:0 0 0 12px #e8c35a00; } }
+  .hotlist { padding-left:22px; margin-top:12px; }
+  .hotlist li { margin:5px 0; padding:4px 6px; border-radius:6px; transition:background .3s; }
+  .hotlist li.on { background:#e8c35a66; }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -200,7 +213,7 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Vlag &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
 </div></nav>
 
 <header class="hero">
@@ -404,6 +417,7 @@
       </svg><span class="gem" style="background:#7ec46a;box-shadow:0 0 18px 6px #5aa84a;border-radius:50% 0;top:40%"></span></div>
       <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerians kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
       <p>Of het lukt? Dat wordt de eerste tocht van de Getijdenwacht. Die begint op Fable &amp; Fantasy.</p>
+      <p>Sinds die nacht draagt ieder lid een houten speld met het teken van de eik, net als die van Rowan. Zo herkent iedereen de Getijdenwacht.</p>
       <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
     </div>
   </article>
@@ -437,6 +451,7 @@
           <li>Boog in paars met bladeren, pijlkoker op de rug</li>
           <li>Bruine suède repen om de zwarte laarzen</li>
           <li>Een ring (heeft ze al)</li>
+          <li>Clanembleem: links op het korset</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Lotte schildert zelf: diadeem, boog en make-up. Het passend maken van jurk en korset laat ze doen door iemand die kan naaien.</p>
       </details>
@@ -460,6 +475,7 @@
           <li>Hanger met zeeglas of kristal (haar amulet)</li>
           <li>Boog in goud met zonnestralen</li>
           <li>Schelpjes en gouden draad voor in het haar</li>
+          <li>Clanembleem: aan de riem of op de schouder</li>
         </ul>
       </details>
     </article>
@@ -483,6 +499,7 @@
           <li>Puntoren en huidlijm</li>
           <li>Boog in zilver met eikenbladeren</li>
           <li>LARP-zwaard van latex (geen metaal)</li>
+          <li>Clanembleem: als patch op de borst</li>
         </ul>
       </details>
     </article>
@@ -504,6 +521,7 @@
           <li>LARP-dolk van latex in een leren schede (niet het echte mes)</li>
           <li>Een beetje make-up: schaduw, vuil, nepletterlitteken</li>
           <li>Gouden hamer- of aambeeldsymbool op riem of gambeson</li>
+          <li>Clanembleem: als patch op de gambeson</li>
         </ul>
       </details>
     </article>
@@ -526,6 +544,7 @@
           <li>Boog in lichtgrijs met zilveren runen, grijze suède greep</li>
           <li>Dunne vlechtjes in het haar, eventueel met een zilveren haarsieraad</li>
           <li>Comfortabele grijze of bruine laarsjes</li>
+          <li>Clanembleem: als sluiting van de sjaal</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Thirsa schildert zelf: boek, boog en runen. Haar lange, slanke bouw past perfect bij een lange chiffon jurk.</p>
       </details>
@@ -550,6 +569,7 @@
           <li>Nep-tattoos: ranken op handen, pols en nek</li>
           <li>LARP-zwaard van latex (geen metaal)</li>
           <li>Een beetje make-up: wat schaduw</li>
+          <li>Clanembleem: op de kraag van de jas</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Hij draagt een bril: gewoon ophouden. Een ronde of ouderwetse bril past juist goed bij een tovenaar.</p>
       </details>
@@ -572,6 +592,7 @@
           <li>Staf: tak, glad geschuurd en goud geverfd, met klimop, bloemen, lint en een kristal bovenop</li>
           <li>Klein kruidenbuideltje aan de riem</li>
           <li>Gouden of bruine ballerina's of sandalen</li>
+          <li>Clanembleem: aan de sjerp of ketting</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Ilse schildert zelf: diadeem, staf en make-up. Houd de staf licht en zonder scherpe punten, en vervoer hem ingepakt.</p>
       </details>
@@ -594,6 +615,7 @@
           <li>Twee LARP-dolken van latex in leren scheden (bot, geen metaal)</li>
           <li>Houten schijfje met het clanwapen, zelf schilderen (zijn speld)</li>
           <li>Make-up: camouflagestrepen, donkere schaduw, vuil, eventueel een bladpatroon</li>
+          <li>Clanembleem: zijn eigen houten speld, op de borst</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Lennart kan met foam en verf werken, dus het pantser en de speld maakt hij zelf. Het clanwapen kun je bovenaan downloaden.</p>
       </details>
@@ -602,7 +624,7 @@
 </div></section>
 
 <section id="vlag"><div class="wrap">
-  <h2>Clanvlag en eed</h2>
+  <h2>Vlag, embleem en eed</h2>
   <p class="sub">Een vlag voor de groepsfoto, en een eed die jullie samen opzeggen.</p>
   <div class="mapwrap">
     <img src="flag.svg" alt="Clanvlag van de Getijdenwacht: groene banier met gouden eik, zon en maan, het motto en de acht namen" class="flag">
@@ -617,6 +639,32 @@
       <p><a class="btn" href="flag.svg" download="getijdenwacht-vlag.svg">Download de vlag</a></p>
     </div>
   </div>
+  <div class="card" style="margin-top:18px" id="embleem">
+    <h3>Ons embleem: zo herken je de clan</h3>
+    <div class="wrapdemo">
+      <img src="crest.svg" alt="Het clanembleem: gouden eik met zon en maan op een groen schild" width="90" height="108" style="flex:none">
+      <p style="flex:1;min-width:220px">Iedereen draagt hetzelfde embleem: de gouden eik met zon en maan. Zo zie je meteen dat we bij elkaar horen, ook in de drukte. In het verhaal is het een kopie van Rowans oude speld.</p>
+    </div>
+    <h4 style="font-family:Cinzel,serif;color:var(--red);margin:14px 0 6px">Zo maak je het</h4>
+    <ol class="steps">
+      <li><b>Houten speld (aanrader, past bij het verhaal):</b> koop houten schijfjes van 5 tot 6 cm en speldjes met lijmplaatje bij de hobbywinkel. Print het wapen op ware grootte, trek het over met carbonpapier en schilder het in goud op een donkergroene ondergrond. Afwerken met blanke lak.</li>
+      <li><b>Strijkpatch:</b> laat het wapen online of bij een copyshop maken als strijk- of naaipatch. Handig voor stof zoals een tuniek of gambeson.</li>
+      <li><b>Klein extraatje:</b> een groen-gouden lint om de pols of aan de riem. Ook van afstand herkenbaar.</li>
+    </ol>
+    <div class="tablewrap"><table>
+      <tr><th>Wie</th><th>Waar draag je het</th></tr>
+      <tr><td>Lotte</td><td>Houten speld links op het korset</td></tr>
+      <tr><td>Chrystel</td><td>Houten speld aan de riem of op de schouder</td></tr>
+      <tr><td>William</td><td>Patch op de borst van de tuniek</td></tr>
+      <tr><td>Rick</td><td>Patch op de borst van de gambeson</td></tr>
+      <tr><td>Thirsa</td><td>Houten speld als sluiting van de sjaal</td></tr>
+      <tr><td>Vincent</td><td>Speld op de kraag van de jas</td></tr>
+      <tr><td>Ilse</td><td>Klein speldje aan de sjerp of ketting</td></tr>
+      <tr><td>Lennart</td><td>Zijn eigen houten speld op de borst: het origineel</td></tr>
+    </table></div>
+    <p><a class="btn" href="crest.svg" download="getijdenwacht-wapen.svg">Download het embleem</a></p>
+  </div>
+
   <div class="card" style="margin-top:18px">
     <h3>De eed van de Getijdenwacht</h3>
     <p>Zeg hem samen op voor de groepsfoto, of bij aankomst. Valerian stelt de vragen, de anderen antwoorden.</p>
@@ -714,6 +762,7 @@
       <tr><td>Suèdekoord voor de bogen</td><td>1 rol</td><td>De vier boogschutters</td></tr>
       <tr><td>Eenvoudige diadeems om te versieren</td><td>3</td><td>Lotte, Chrystel, Ilse</td></tr>
       <tr><td>Gouden glitter, gouden eyeliner en setting spray</td><td>1 set</td><td>Lotte, Chrystel, Ilse, Thirsa</td></tr>
+      <tr><td>Houten schijfjes (5 tot 6 cm) en speldjes, of strijkpatches met het embleem</td><td>8</td><td>Iedereen</td></tr>
       <tr><td>Kunstbloemen en blaadjes</td><td>1 zak</td><td>Ilse, Lotte, Lennart</td></tr>
     </table></div>
   </div>

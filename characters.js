@@ -105,7 +105,7 @@ const CH = {
       ['Proefdag', 'Oefen de make-up: gouden glitter, gouden sproetjes en geschilderde bloemen bij de slapen. Test de huidlijm voor de oren.'],
       ['Op de dag', 'Volgorde: make-up, oren, jurk, sjerp, haar met vlechtjes en bloemen, kroon, kruidenbuideltje, staf. Gouden ballerina\'s of sandalen.'],
     ]},
-  lennart: { naam:'Rowan Schaduwpad', wie:'Lennart', acc:'#3b3a2a', img:'img/lennart.jpg',
+  lennart: { naam:'Rowan Schaduwpad', wie:'Lennart', acc:'#3b3a2a', img:'img/lennart.webp',
     pages:[
       ['Gevonden', 'Rowan werd als baby gevonden in het bos aan de rand van de heuvels, met alleen een houten speld met een eik, een zon en een maan.'],
       ['De houthakkers', 'Een arm maar warm houthakkersgezin voedde hem op, tot de vloed hun huis nam. Sindsdien zwerft hij, op zoek naar een thuis.'],
@@ -132,6 +132,97 @@ const PLACES = {
   hart: { t:'Het Hart van de Vloed', p:'Diep onder het zwarte water slaapt het oerwezen. Hier moet het zaadje geplant worden. Het doel van de eerste tocht.', who:[] },
 };
 
+// Kostuum op de foto: [x%, y%, onderdeel, uitleg]. Het laatste punt is steeds het clanembleem.
+const HOT = {
+  lotte: [
+    [47,6,'Diadeem','Eenvoudige diadeem met blaadjes, zelf antiek brons verven: eerst donkerbruin, dan droog goud erover.'],
+    [50,14,'Oren en make-up','Puntoren met huidlijm, randen wegwerken met foundation. Gouden en bronzen runen bij de slapen, niet bij de ogen (lenzen).'],
+    [50,24,'Korset','Bruin leren onderborstkorset over de jurk. Laat het passend maken.'],
+    [44,40,'Jurk en mouwen','Lange jurk van bosgroen en paars fluweel met chiffon mouwen. Zoek tweedehands op "fluwelen maxi jurk".'],
+    [49,43,'Riem met tasjes','Leren riem met kleine tasjes voor haar kruiden.'],
+    [58,40,'Boog','Korte recurve of kinderboog, paars geverfd met bladeren, greep in suèdekoord.'],
+    [40,8,'Pijlkoker','Koker op de rug met 3 tot 4 LARP-pijlen met zachte kop.'],
+    [47,92,'Laarzen','Haar eigen zwarte laarzen, omwikkeld met bruine suède repen.'],
+    [46,32,'Clanembleem','Houten speldje met het wapen, links op het korset.'],
+  ],
+  chrystel: [
+    [51,4,'Diadeem','Gouden diadeem met een stukje zeeglas erop gelijmd.'],
+    [45,13,'Make-up en oren','Roest en goud op de ogen, gouden sproetjes met eyeliner, puntoren met huidlijm.'],
+    [54,24,'Amulet','Hanger van zeeglas of kristal aan een koord. Haar magische voorwerp.'],
+    [43,55,'Dageraadlaag','Chiffon in roest en oranje over een mosgroene linnen jurk. Zoom onregelmatig knippen en laten rafelen.'],
+    [47,42,'Riem met tasjes','Brede leren riem met een paar tasjes.'],
+    [41,46,'Onderarmbeschermers','Leren onderarmbeschermers, passen bij de boog.'],
+    [62,55,'Boog','Korte recurve, goud geverfd met zonnestralen.'],
+    [50,96,'Voeten','Op de foto blootsvoets, maar neem op het festival bruine sandalen of laarsjes.'],
+    [55,35,'Clanembleem','Houten speldje met het wapen aan de riem of op de schouder.'],
+  ],
+  william: [
+    [49,9,'Haar en oren','Lange pruik met krijgersvlechten. Puntoren eronder vastzetten met huidlijm.'],
+    [52,19,'Mantelspeld','Zilveren speld in de vorm van een eikenblad, houdt de mantel dicht.'],
+    [43,31,'Maliën','Gebreide nepmaliën, zilver gedept. Lichter dan echt metaal.'],
+    [42,48,'Onderarmbeschermers','EVA-foam, verwarmd in vorm, gesealed, zilver geverfd met zwarte wash.'],
+    [51,40,'Riem en zwaard','Brede leren riem met een latex LARP-zwaard. Nooit metaal.'],
+    [62,50,'Boog','Langere boog, zilver geverfd met eikenbladeren.'],
+    [57,9,'Pijlkoker','Koker op de rug met LARP-pijlen.'],
+    [40,60,'Mantel','Mosgroene wollen mantel met kap, verweerd met thee en schuurpapier.'],
+    [46,85,'Laarzen','Bruine laarzen, eventueel omwikkeld met leren repen.'],
+    [47,24,'Clanembleem','Patch met het wapen op de borst van de tuniek.'],
+  ],
+  rick: [
+    [48,12,'Gezicht','Een beetje schaduw, wat vuil en een nepletterlitteken door de wenkbrauw.'],
+    [60,6,'Strijdhamer','LARP-strijdhamer van latex op de schouder.'],
+    [55,20,'Schouders','Zwart leer of foam met gouden randen.'],
+    [49,30,'Gambeson','Bordeauxrode gewatteerde wapenrok, kant-en-klaar te koop.'],
+    [48,42,'Riem met tasjes','Brede zwarte riem met gouden gesp en tasjes.'],
+    [54,52,'Dolk','Latex dolk in een leren schede. Het echte mes blijft thuis.'],
+    [59,45,'Onderarmbeschermers','Zwart leer met gouden randen.'],
+    [47,88,'Laarzen','Zwarte hoge laarzen.'],
+    [45,25,'Clanembleem','Patch met het wapen op de borst van de gambeson.'],
+  ],
+  thirsa: [
+    [52,10,'Runen en oren','Kleine zilveren runen bij de slaap en puntoren met huidlijm.'],
+    [45,21,'Vlechtjes','Dunne vlechten aan de zijkant, eventueel met een zilveren sieraad.'],
+    [42,40,'Sjaal','Lichte zilvergrijze chiffon sjaal over de schouders.'],
+    [51,37,'Het boek','Oud boek van de kringloop. Kaft donker verven en er zilveren runen of een boom op schilderen.'],
+    [58,26,'Boog','Slanke langere boog, lichtgrijs met zilveren runen.'],
+    [55,75,'Jurk','Lange mosgroene chiffon jurk met wijde mouwen.'],
+    [49,95,'Laarsjes','Comfortabele bruine of grijze laarsjes.'],
+    [52,27,'Clanembleem','Houten speldje met het wapen op de sjaal, als sluiting.'],
+  ],
+  vincent: [
+    [49,9,'Bril','Gewoon zijn eigen bril. Een ronde bril staat goed bij een tovenaar.'],
+    [53,17,'Tattoos','Nep-tattoos met ranken op nek, handen en pols.'],
+    [49,26,'Ketting','Grote blauwe steen aan een ketting. Zijn belangrijkste onderdeel.'],
+    [57,25,'Schouderstuk','Eén schouderstuk van foam, zilver geverfd.'],
+    [43,50,'Fluwelen jas','Lange diepblauwe fluwelen jas of mantel.'],
+    [48,37,'Riem en vest','Brede bruine leren riem en vest.'],
+    [56,52,'Zwaard','LARP-zwaard van latex.'],
+    [47,80,'Laarzen','Bruine laarzen.'],
+    [44,24,'Clanembleem','Speld met het wapen op de kraag van de jas.'],
+  ],
+  ilse: [
+    [52,6,'Bloemenkroon','Gouden diadeem met kunstbloemen, blaadjes en veertjes in bordeaux en goud.'],
+    [56,14,'Make-up en oren','Gouden glitter en sproetjes, geschilderde bloemen bij de slapen, puntoren met huidlijm.'],
+    [38,8,'Staf','Tak glad schuren, goud verven, klimop, bloemen en lint eromheen, kristal bovenop. Licht en zonder punten.'],
+    [54,38,'Sjerp','Bordeauxrood lint of sjerp om de taille.'],
+    [47,48,'Kruidenbuideltje','Klein leren of stoffen buideltje.'],
+    [57,72,'Jurk','Lange mosgroene chiffon jurk met gouden details.'],
+    [49,96,'Sandalen','Gouden of bruine sandalen of ballerina\'s.'],
+    [49,24,'Clanembleem','Klein speldje met het wapen aan de sjerp of halsketting.'],
+  ],
+  lennart: [
+    [52,22,'Kap en bladeren','Korte mosgroene kap of col, met kunstbladeren en takjes erop.'],
+    [53,27,'Speld','Zijn houten speld, het origineel van het clanembleem.'],
+    [51,36,'Leren vest','Bruin leren vest of jerkin over de tuniek.'],
+    [42,48,'Onderarmbeschermers','EVA-foam met bladmotief, geverfd als oud leer.'],
+    [46,51,'Riem met tasjes','Riem vol tasjes en kruidenzakjes.'],
+    [54,56,'Houten lepel','Hij is de kok van de clan.'],
+    [52,62,'Tuniek','Mosgroene linnen tuniek.'],
+    [57,40,'Dolken','Twee latex dolken gekruist op de rug (niet op de foto).'],
+    [46,88,'Laarzen','Zwarte hoge laarzen.'],
+  ],
+};
+
 const dlg = document.getElementById('book');
 let cur = null, page = 0, tab = 'verhaal';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -147,16 +238,21 @@ function renderBook() {
     const [t, p] = c.pages[page];
     body = `<div class="page" key="${page}"><div class="pnum">${page + 1} / ${c.pages.length}</div><h4>${esc(t)}</h4><p>${esc(p)}</p></div>
       <div class="bnav"><button class="btn ghost" data-act="prev" ${page ? '' : 'disabled'}>Vorige</button><button class="btn" data-act="next">${page < c.pages.length - 1 ? 'Volgende' : 'Naar het stappenplan'}</button></div>`;
+  } else if (tab === 'kostuum') {
+    const h = HOT[cur] || [];
+    body = `<p class="hint">Tik op een nummer voor uitleg over dat onderdeel.</p>
+      <div class="hotimg"><img src="${c.img}" alt="Kostuum van ${esc(c.naam)}">${h.map(([x, y], i) => `<button class="spot" style="left:${((x - 21.875) / 0.5625).toFixed(1)}%;top:${y}%" data-spot="${i}" aria-label="${esc(h[i][2])}">${i + 1}</button>`).join('')}</div>
+      <ol class="hotlist">${h.map(([, , t, p], i) => `<li data-li="${i}"><b>${esc(t)}:</b> ${esc(p)}</li>`).join('')}</ol>`;
   } else {
     body = `<ol class="steps">${c.steps.map(([t, p]) => `<li><b>${esc(t)}:</b> ${esc(p)}</li>`).join('')}</ol>
       <p style="font-size:15px;color:var(--muted)">Afvinken kan in de boodschappenlijst op de kaart van ${esc(c.wie)}. Wapens altijd latex of rubber, nooit metaal.</p>`;
   }
   dlg.querySelector('.bookin').innerHTML = `
     <button class="close" data-act="close" aria-label="Sluiten">×</button>
-    ${portrait(c)}
+    ${tab === 'kostuum' ? '' : portrait(c)}
     <div class="who">${esc(c.wie)}</div><h3 style="color:${c.acc}">${esc(c.naam)}</h3>
     <button class="btn ghost sharebtn" data-card="${cur}">Deelkaart opslaan</button>
-    <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab === 'verhaal'}" data-tab="verhaal">Verhaal</button><button role="tab" aria-selected="${tab === 'stappen'}" data-tab="stappen">Zo maak je het</button></div>
+    <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab === 'verhaal'}" data-tab="verhaal">Verhaal</button><button role="tab" aria-selected="${tab === 'kostuum'}" data-tab="kostuum">Kostuum</button><button role="tab" aria-selected="${tab === 'stappen'}" data-tab="stappen">Zo maak je het</button></div>
     ${body}`;
 }
 
@@ -167,8 +263,13 @@ function openBook(id, t = 'verhaal') {
 
 dlg.addEventListener('click', e => {
   if (e.target === dlg) return dlg.close();
+  if (e.target.closest('.portrait')) { tab = 'kostuum'; return renderBook(); }
   const b = e.target.closest('button'); if (!b) return;
-  if (b.dataset.tab) { tab = b.dataset.tab; page = 0; renderBook(); }
+  if (b.dataset.spot) {
+    const i = b.dataset.spot;
+    dlg.querySelectorAll('.spot, .hotlist li').forEach(el => el.classList.toggle('on', el.dataset.spot === i || el.dataset.li === i));
+    dlg.querySelector(`[data-li="${i}"]`).scrollIntoView({ block:'nearest', behavior:'smooth' });
+  } else if (b.dataset.tab) { tab = b.dataset.tab; page = 0; renderBook(); }
   else if (b.dataset.act === 'close') dlg.close();
   else if (b.dataset.act === 'prev') { page--; renderBook(); }
   else if (b.dataset.act === 'next') { if (page < CH[cur].pages.length - 1) page++; else tab = 'stappen'; renderBook(); }
@@ -179,11 +280,15 @@ document.querySelectorAll('.check').forEach(ul => {
   const id = ul.dataset.who, card = ul.closest('.char'), c = CH[id];
   if (!c) return;
   const img = new Image();
-  img.onload = () => { const s = card.querySelector('.sigil'); s.style.backgroundImage = `url(${c.img})`; s.classList.add('photo'); s.textContent = ''; };
+  img.onload = () => {
+    const s = card.querySelector('.sigil');
+    s.style.backgroundImage = `url(${c.img})`; s.classList.add('photo'); s.textContent = '';
+    s.dataset.open = id; s.dataset.t = 'kostuum'; s.title = 'Bekijk het kostuum';
+  };
   img.src = c.img;
   const btn = document.createElement('div');
   btn.className = 'cardbtns';
-  btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button>`;
+  btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="kostuum">Bekijk het kostuum</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button>`;
   card.querySelector('.tag').after(btn);
 });
 document.addEventListener('click', e => {
