@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clan Quiz</title>
+<meta name="description" content="Maak je eigen personage voor onze clan op Fable & Fantasy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#1b1712; --card:#f3e7cc; --ink:#2b2117; --muted:#6e5b44; --accent:#7a2e1f; --gold:#b08a3e; --line:#d6c39b; --sel:#e6d1a3; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg) radial-gradient(ellipse at top, #3a2e1f 0%, #1b1712 70%) fixed; color:var(--ink); font:18px/1.5 "EB Garamond", Georgia, serif; }
+  main { max-width:720px; margin:0 auto; padding:24px 16px 80px; }
+  header { text-align:center; color:var(--card); margin-bottom:20px; }
+  h1, h2 { font-family:Cinzel, serif; margin:0; }
+  h1 { font-size:30px; letter-spacing:1px; }
+  header p { color:#d9c9a5; margin:6px 0 0; font-style:italic; }
+  .card { background:var(--card); border:2px solid var(--gold); border-radius:6px; padding:22px 18px; box-shadow:0 8px 30px #0008; }
+  h2 { font-size:22px; color:var(--accent); }
+  .intro { color:var(--muted); font-style:italic; margin:4px 0 18px; }
+  .q { margin:0 0 22px; }
+  .q > label, .q > .l { display:block; font-weight:600; margin-bottom:8px; }
+  .hint { font-weight:400; color:var(--muted); font-size:15px; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opts button { font:inherit; font-size:16px; background:#fbf4e3; border:1px solid var(--line); border-radius:20px; padding:6px 14px; cursor:pointer; color:var(--ink); }
+  .opts button[aria-pressed="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+  input[type=text], textarea { width:100%; font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:4px; background:#fffaf0; color:var(--ink); }
+  textarea { min-height:80px; resize:vertical; }
+  .other { margin-top:8px; }
+  .scale { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; font-size:15px; }
+  .scale .dots { display:flex; gap:6px; }
+  .scale .dots button { width:30px; height:30px; border-radius:50%; border:1px solid var(--gold); background:#fbf4e3; cursor:pointer; }
+  .scale .dots button[aria-pressed="true"] { background:var(--accent); border-color:var(--accent); }
+  .scale .a { text-align:left; }
+  .scale .b { text-align:left; }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:10px; }
+  .btn { font-family:Cinzel, serif; font-size:16px; padding:10px 18px; border-radius:4px; border:2px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--accent); }
+  .progress { height:6px; background:#ffffff22; border-radius:3px; margin:0 0 14px; overflow:hidden; }
+  .progress div { height:100%; background:var(--gold); transition:width .3s; }
+  .step { color:#d9c9a5; text-align:center; font-size:14px; margin-bottom:6px; }
+  .err { color:var(--accent); font-weight:600; min-height:1.5em; }
+  pre { white-space:pre-wrap; background:#fffaf0; border:1px solid var(--line); padding:12px; font-size:14px; max-height:340px; overflow:auto; }
+  :focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>De Clan Quiz</h1>
+    <p>Wie ben jij in het rijk van elfen, krijgers en feeën?</p>
+  </header>
+  <div class="step" id="step"></div>
+  <div class="progress"><div id="bar"></div></div>
+  <div class="card" id="card"></div>
+</main>
+<script>
+// Vragen. type: text | area | one | many | scale. other:1 = extra "Anders" veld. max = maximaal aantal keuzes.
+const S = [
+ { t:'Wie ben jij echt?', i:'Eerst even over jou, de mens achter het personage.', q:[
+  {id:'naam', type:'text', l:'Je echte voornaam', req:1},
+  {id:'geslacht', type:'one', l:'Speel je een man of een vrouw?', o:['Man','Vrouw'], req:1},
+  {id:'bouw', type:'one', l:'Hoe zou je je lichaamsbouw omschrijven?', h:'helpt bij de cosplaytips', o:['Klein en tenger','Gemiddeld','Lang en slank','Breed en sterk','Groot en stevig']},
+  {id:'ervaring', type:'one', l:'Hoeveel ervaring heb je met verkleden of cosplay?', o:['Nooit gedaan','Weleens verkleed op een feest','Doe ik vaker','Ervaren cosplayer']},
+ ]},
+ { t:'Je volk', i:'Uit welk bloed ben je geboren?', q:[
+  {id:'volk', type:'one', l:'Tot welk volk behoor je?', other:1, o:['Woudelf','Hoge elf (statig, oud en wijs)','Mens: krijger of ridder','Woudloper','Dwerg uit de bergen','Fee of natuurgeest','Klein heuvelvolk (gezellig, eet graag)','Tovenaar of heks','Halfbloed (hoort nergens helemaal bij)','Duister wezen dat het goede koos']},
+  {id:'leeftijd', type:'one', l:'Hoe oud voelt je personage?', o:['Jong en onervaren','In de bloei van het leven','Doorgewinterd','Eeuwenoud']},
+  {id:'land', type:'one', l:'Waar ben je geboren?', other:1, o:['Een diep, oud woud','Besneeuwde bergen','Een ruige kust','Mistige moerassen','Glooiende heuvels en velden','Een grote stenen stad','Verre eilanden','Een eindeloze steppe']},
+  {id:'seizoen', type:'one', l:'Welk seizoen past bij je?', o:['Lente','Zomer','Herfst','Winter']},
+  {id:'tijd', type:'one', l:'En welk moment van de dag?', o:['Dageraad','Middag','Schemering','Diepe nacht']},
+ ]},
+ { t:'Je rol in de clan', i:'Elke clan heeft iedereen nodig.', q:[
+  {id:'rol', type:'one', l:'Welke rol heb je in de clan?', other:1, o:['Leider','Krijger of schildwacht','Genezer en kruidenkenner','Magiër','Verkenner en spoorzoeker','Bard en verhalenverteller','Smid of ambachtsman','Raadgever en wijze','Dief met een hart van goud','Kok en gastheer van het kamp','Ziener of orakel']},
+  {id:'talenten', type:'many', max:2, l:'Je twee beste talenten', h:'kies er 2', o:['Boogschieten','Zwaardvechten','Paardrijden','Kruiden en drankjes','Zingen en muziek','Runen lezen','Sluipen','Onderhandelen','Sterren lezen','Met dieren praten','Koken','Smeden','Liegen zonder te blikken']},
+  {id:'groep', type:'one', l:'Wie ben jij in het echt in onze vriendengroep?', o:['Ik neem het voortouw','Ik zorg dat iedereen het naar de zin heeft','Ik maak de grappen','Ik ben de rustige observator','Ik regel alles','Ik ben de rebel']},
+ ]},
+ { t:'Je karakter', i:'Waar sta jij tussen deze twee uitersten?', q:[
+  {id:'k1', type:'scale', l:'Stil of luidruchtig', a:'Stil', b:'Luidruchtig'},
+  {id:'k2', type:'scale', l:'Voorzichtig of roekeloos', a:'Voorzichtig', b:'Roekeloos'},
+  {id:'k3', type:'scale', l:'Regels of hart', a:'Volgt de regels', b:'Volgt het hart'},
+  {id:'k4', type:'scale', l:'Licht of duister', a:'Puur licht', b:'Een duistere kant'},
+  {id:'k5', type:'scale', l:'Serieus of speels', a:'Serieus', b:'Speels'},
+  {id:'k6', type:'scale', l:'Eenling of groepsdier', a:'Eenling', b:'Groepsdier'},
+  {id:'k7', type:'scale', l:'Open of geheimzinnig', a:'Eerlijk tot op het bot', b:'Vol geheimen'},
+  {id:'deugden', type:'many', max:3, l:'Je drie sterkste eigenschappen', h:'kies er 3', o:['Loyaal','Moedig','Slim','Grappig','Zorgzaam','Trots','Koppig','Nieuwsgierig','Geduldig','Charmant','Rechtvaardig','Sluw','Dromerig','Wraakzuchtig']},
+  {id:'zwakte', type:'one', l:'Je grootste zwakte', other:1, o:['Hebzucht','Trots','Woede','Naïviteit','Lafheid op het verkeerde moment','Iedereen te snel vertrouwen','Niemand vertrouwen','Onbedwingbare nieuwsgierigheid','Zwak voor goed eten en drank']},
+ ]},
+ { t:'Je verhaal', i:'Wat heeft je gevormd?', q:[
+  {id:'jeugd', type:'one', l:'Hoe ben je opgegroeid?', other:1, o:['In een warm gezin','Als wees op straat','Opgevoed door een vreemde mentor','Van adel, maar gevlucht','Als baby gevonden in het bos','Als leerling bij een gilde','Tussen de dieren']},
+  {id:'verlies', type:'one', l:'Wat ben je ooit verloren?', o:['Een geliefde','Mijn thuis','Mijn naam en eer','Een broer of zus','Mijn herinneringen','Niets... nog niet']},
+  {id:'verlangen', type:'one', l:'Wat drijft je?', other:1, o:['Wraak','Eer en roem','Kennis','Liefde','Vrijheid','Een thuis vinden','Rijkdom','Het kwaad verslaan','Een vloek verbreken']},
+  {id:'angst', type:'one', l:'Waar ben je bang voor?', other:1, o:['Vuur','Diep water','Duisternis','Alleen zijn','Spinnen','Vergeten worden','Mijn eigen kracht','Hoogtes']},
+  {id:'geheim', type:'area', l:'Welk geheim draagt je personage mee?', h:'mag gek, duister of grappig zijn'},
+  {id:'voorwerp', type:'text', l:'Welk voorwerp heb je altijd bij je?', p:'bijv. de ring van mijn moeder, een gebroken zwaard'},
+  {id:'dier', type:'one', l:'Heb je een dierlijke metgezel?', other:1, o:['Geen','Raaf','Wolf','Uil','Vos','Kat','Paard','Klein draakje','Hert','Slang','Vuurvliegjes']},
+  {id:'inspiratie', type:'text', l:'Welke personages uit films, boeken of games spreken je aan?'},
+ ]},
+ { t:'Magie en wapens', i:'Hoe verdedig je jezelf en de clan?', q:[
+  {id:'magie', type:'one', l:'Welke magie beheers je?', o:['Geen magie','Natuurmagie','Licht en genezing','Vuur','Water en ijs','Wind en storm','Aarde en steen','Schaduw','Sterren en tijd','Runen en spreuken','Dromen en visioenen']},
+  {id:'wapen', type:'one', l:'Je favoriete wapen', other:1, o:['Zwaard','Twee dolken','Boog en pijlen','Strijdbijl','Speer','Staf','Hamer','Werpmessen','Toverboek','Luit','Geen, mijn woorden zijn mijn wapen']},
+  {id:'vechtstijl', type:'one', l:'Hoe vecht je?', o:['Snel en sierlijk','Met brute kracht','Vanaf afstand','Slim en met trucs','Liever helemaal niet']},
+ ]},
+ { t:'Uiterlijk en cosplay', i:'Zo maken we je kostuum haalbaar en mooi.', q:[
+  {id:'stijl', type:'one', l:'Welke stijl past bij je?', o:['Elegant en etherisch','Ruig en praktisch','Koninklijk en rijk','Wild en natuurlijk','Donker en mysterieus','Kleurrijk en sprookjesachtig']},
+  {id:'kleuren', type:'many', max:3, l:'Je kleuren', h:'max 3', o:['Bosgroen','Mosgroen','Bordeauxrood','Diepblauw','Zilver en grijs','Goud','Bruin en leer','Zwart','Wit en ivoor','Paars','Roest en oranje','Pastel']},
+  {id:'materialen', type:'many', max:3, l:'Materialen die je mooi vindt', h:'max 3', o:['Leer','Linnen','Fluweel','Nepbont','Metaal en maliën','Kant','Zijde en chiffon','Wol','Veren','Takken, bladeren en bloemen']},
+  {id:'extras', type:'many', max:4, l:'Welke extra\'s wil je?', h:'max 4', o:['Puntoren','Vleugels','Mantel met kap','Hoorns','Kroon of diadeem','Gezichtsverf of runen','Bijzondere lenzen','Pruik of vlechten','Sieraden','Pantserdelen','Riem met tasjes','Nep-tattoos']},
+  {id:'makeup', type:'one', l:'Hoe sta je tegenover make-up?', o:['Liever niks','Een beetje mag','Alles, maak me onherkenbaar']},
+  {id:'comfort', type:'one', l:'Comfort of plaatje?', o:['Comfort boven alles','Een goede balans','Plaatje gaat voor, ook als het knelt']},
+  {id:'budget', type:'one', l:'Je budget voor het kostuum', o:['Tot €50','€50 tot €150','€150 tot €300','Meer dan €300']},
+  {id:'skills', type:'many', l:'Wat kun je zelf?', h:'kies alles wat klopt', o:['Naaien met de hand','Ik heb een naaimachine','Werken met foam en lijmpistool','Schilderen en verven','Ik ken iemand die dit kan','Twee linkerhanden']},
+  {id:'tijdkostuum', type:'one', l:'Hoeveel tijd wil je erin steken?', o:['Een avondje','Een paar weekenden','Ik begin vandaag']},
+  {id:'kast', type:'area', l:'Wat heb je al liggen dat bruikbaar is?', h:'laarzen, mantel, riem, sieraden...'},
+  {id:'rekening', type:'text', l:'Moeten we ergens rekening mee houden?', p:'bijv. bril, allergie voor latex of make-up, slecht ter been'},
+ ]},
+ { t:'De clan', i:'Samen bouwen we de familie: wapen, naam en verhaal.', q:[
+  {id:'clantype', type:'one', l:'Wat voor clan zijn we?', other:1, o:['Woudclan','Bergclan','Zeevaarders','Nomaden','Verbannen ridders','Orde van magiërs','Dievengilde met een erecode','Wachters van een oud geheim']},
+  {id:'waarden', type:'many', max:2, l:'Waar staat de clan voor?', h:'kies er 2', o:['Loyaliteit','Vrijheid','Eer','Kennis','Familie','De natuur','Feest en plezier','Bescherming van de zwakken','Avontuur']},
+  {id:'wapendier', type:'one', l:'Welk dier hoort op het familiewapen?', other:1, o:['Wolf','Beer','Hert','Uil','Raaf','Draak','Leeuw','Vos','Eenhoorn','Everzwijn','Adelaar','Slang']},
+  {id:'symbool', type:'one', l:'En welk symbool?', o:['Boom','Maan','Zon','Ster','Zwaard','Kroon','Berg','Golf','Vlam','Sleutel','Roos']},
+  {id:'vijand', type:'one', l:'Wie is de vijand van de clan?', other:1, o:['Een duistere heerser','Een rivaliserende clan','Een eeuwenoude vloek','Een draak','Een verrader uit eigen rijen','De tijd zelf']},
+  {id:'band', type:'area', l:'Wat is jouw band met de anderen in de groep?', h:'noem gerust namen, bijv. "jeugdvriend van Tom, rivaal van Lisa"'},
+  {id:'clannaam', type:'text', l:'Ideeën voor de clannaam?'},
+  {id:'motto', type:'text', l:'Ideeën voor een motto of strijdkreet?'},
+ ]},
+ { t:'Het laatste woord', i:'Bijna klaar!', q:[
+  {id:'personagenaam', type:'text', l:'Heb je al een naam voor je personage?', p:'laat leeg, dan verzinnen wij er een'},
+  {id:'type', type:'one', l:'Wat voor personage wil je zijn in het verhaal?', o:['De epische held','De comic relief','Het tragische personage','Het mysterie']},
+  {id:'moet', type:'area', l:'Wat moet er absoluut in je personage zitten?'},
+  {id:'niet', type:'area', l:'Wat wil je liever niet?'},
+ ]},
+];
+
+let A = {}, cur = 0;
+try { A = JSON.parse(localStorage.getItem('clanquiz') || '{}'); } catch {}
+const save = () => { try { localStorage.setItem('clanquiz', JSON.stringify(A)); } catch {} };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const card = document.getElementById('card');
+
+function qHtml(q) {
+  const v = A[q.id], hint = q.h ? ` <span class="hint">(${esc(q.h)})</span>` : '';
+  const lab = `<span class="l" id="l-${q.id}">${esc(q.l)}${q.req ? ' *' : ''}${hint}</span>`;
+  if (q.type === 'text') return `<div class="q"><label for="${q.id}">${esc(q.l)}${q.req ? ' *' : ''}${hint}</label><input type="text" id="${q.id}" data-id="${q.id}" placeholder="${esc(q.p || '')}" value="${esc(v || '')}"></div>`;
+  if (q.type === 'area') return `<div class="q"><label for="${q.id}">${esc(q.l)}${hint}</label><textarea id="${q.id}" data-id="${q.id}">${esc(v || '')}</textarea></div>`;
+  if (q.type === 'scale') return `<div class="q">${lab}<div class="scale" role="group" aria-labelledby="l-${q.id}"><span class="a">${esc(q.a)}</span><span class="dots">${[1,2,3,4,5].map(n => `<button type="button" aria-label="${n} van 5" aria-pressed="${v === n}" data-scale="${q.id}" data-v="${n}"></button>`).join('')}</span><span class="b">${esc(q.b)}</span></div></div>`;
+  const sel = q.type === 'many' ? (v || []) : [v];
+  const btns = q.o.map(o => `<button type="button" aria-pressed="${sel.includes(o)}" data-pick="${q.id}" data-v="${esc(o)}">${esc(o)}</button>`).join('');
+  const other = q.other ? `<input type="text" class="other" data-id="${q.id}_anders" aria-label="${esc(q.l)}: anders" placeholder="Anders, namelijk..." value="${esc(A[q.id + '_anders'] || '')}">` : '';
+  return `<div class="q">${lab}<div class="opts" role="group" aria-labelledby="l-${q.id}">${btns}</div>${other}</div>`;
+}
+
+function render() {
+  document.getElementById('bar').style.width = (cur / S.length * 100) + '%';
+  document.getElementById('step').textContent = cur < S.length ? `Deel ${cur + 1} van ${S.length}` : 'Klaar';
+  if (cur === S.length) return renderEnd();
+  const s = S[cur];
+  card.innerHTML = `<h2>${esc(s.t)}</h2><p class="intro">${esc(s.i)}</p>${s.q.map(qHtml).join('')}
+    <div class="err" id="err" role="alert"></div>
+    <div class="nav">${cur ? '<button class="btn ghost" id="prev">Terug</button>' : '<span></span>'}<button class="btn" id="next">${cur === S.length - 1 ? 'Afronden' : 'Verder'}</button></div>`;
+  window.scrollTo(0, 0);
+}
+
+function summary() {
+  const out = [`=== CLAN QUIZ: ${A.naam || '?'} ===`];
+  for (const s of S) {
+    out.push('', `## ${s.t}`);
+    for (const q of s.q) {
+      let v = A[q.id];
+      if (q.type === 'scale') v = v ? `${q.a} ${'●'.repeat(v)}${'○'.repeat(5 - v)} ${q.b}` : '';
+      if (Array.isArray(v)) v = v.join(', ');
+      const extra = A[q.id + '_anders'];
+      if (extra) v = v ? `${v} (anders: ${extra})` : extra;
+      if (v) out.push(`${q.l}: ${v}`);
+    }
+  }
+  return out.join('\n');
+}
+
+function renderEnd() {
+  const txt = summary();
+  card.innerHTML = `<h2>Je personage is klaar!</h2>
+    <p class="intro">Kopieer je antwoorden en plak ze in de groepsapp. Als iedereen klaar is, maken we er één verhaal van met personages, familiewapen en cosplaytips.</p>
+    <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="copy">Kopieer mijn antwoorden</button>${navigator.share ? '<button class="btn ghost" id="share">Delen</button>' : ''}</div>
+    <p class="err" id="err" role="status"></p>
+    <pre id="out">${esc(txt)}</pre>
+    <div class="nav"><button class="btn ghost" id="prev">Terug</button><button class="btn ghost" id="reset">Opnieuw beginnen</button></div>`;
+  window.scrollTo(0, 0);
+}
+
+card.addEventListener('input', e => { const id = e.target.dataset.id; if (id) { A[id] = e.target.value.trim(); save(); } });
+card.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const err = document.getElementById('err');
+  if (b.dataset.pick) {
+    const q = S[cur].q.find(x => x.id === b.dataset.pick), v = b.dataset.v;
+    if (q.type === 'one') { A[q.id] = A[q.id] === v ? '' : v; }
+    else {
+      const arr = A[q.id] || [];
+      if (arr.includes(v)) A[q.id] = arr.filter(x => x !== v);
+      else if (q.max && arr.length >= q.max) { err.textContent = `Je kunt er maximaal ${q.max} kiezen.`; return; }
+      else A[q.id] = [...arr, v];
+    }
+    save();
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', q.type === 'one' ? x.dataset.v === A[q.id] : A[q.id].includes(x.dataset.v)));
+    err.textContent = '';
+  } else if (b.dataset.scale) {
+    A[b.dataset.scale] = +b.dataset.v; save();
+    b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  } else if (b.id === 'next') {
+    const miss = S[cur].q.find(q => q.req && !A[q.id]);
+    if (miss) { err.textContent = `Vul eerst in: ${miss.l}`; return; }
+    cur++; render();
+  } else if (b.id === 'prev') { cur--; render(); }
+  else if (b.id === 'copy') {
+    const txt = summary();
+    try { await navigator.clipboard.writeText(txt); err.textContent = 'Gekopieerd! Plak het nu in de groepsapp.'; }
+    catch { getSelection().selectAllChildren(document.getElementById('out')); err.textContent = 'Kopiëren lukte niet automatisch. De tekst is geselecteerd, kopieer hem handmatig.'; }
+  } else if (b.id === 'share') { try { await navigator.share({ text: summary() }); } catch {} }
+  else if (b.id === 'reset' && confirm('Alle antwoorden wissen?')) { A = {}; save(); cur = 0; render(); }
+});
+
+render();
+</script>
+</body>
+</html>
