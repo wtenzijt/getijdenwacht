@@ -56,3 +56,15 @@ async function makeCard(id) {
   }, 'image/png');
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) makeCard(b.dataset.card); });
+
+// Meezingen: couplet voor couplet oplichten
+(() => {
+  const vs = [...document.querySelectorAll('#lied .verse')], b = document.getElementById('singbtn');
+  let i = -1;
+  b.addEventListener('click', () => {
+    i = (i + 1) % (vs.length + 1);
+    vs.forEach((v, j) => v.classList.toggle('on', j === i));
+    if (vs[i]) vs[i].scrollIntoView({ block:'center', behavior:'smooth' });
+    b.textContent = i === vs.length ? 'Opnieuw' : i === vs.length - 1 ? 'Klaar!' : 'Volgende couplet';
+  });
+})();

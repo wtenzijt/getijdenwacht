@@ -224,6 +224,13 @@
   .hotlist { padding-left:22px; margin-top:12px; }
   .hotlist li { margin:5px 0; padding:4px 6px; border-radius:6px; transition:background .3s; }
   .hotlist li.on { background:#e8c35a66; }
+  .song { columns:2 260px; column-gap:28px; }
+  .verse { break-inside:avoid; margin:0 0 14px; padding:8px 10px; border-radius:8px; transition:background .4s, transform .4s; }
+  .verse h4 { font-family:Cinzel, serif; font-size:14px; color:var(--red); margin:0 0 4px; }
+  .verse h4 span { font-family:"EB Garamond", serif; font-style:italic; color:var(--muted); font-size:14px; }
+  .verse p { margin:0; font-style:italic; }
+  .verse.refrein { background:#e9dcb8; }
+  .verse.on { background:var(--gold2); transform:scale(1.02); }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -244,7 +251,7 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a>
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem, lied &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a>
 </div></nav>
 
 <header class="hero">
@@ -720,7 +727,7 @@
 </div></section>
 
 <section id="vlag"><div class="wrap">
-  <h2>Vlag, embleem en eed</h2>
+  <h2>Vlag, embleem, lied en eed</h2>
   <p class="sub">Een vlag voor de groepsfoto, en een eed die jullie samen opzeggen.</p>
   <div class="mapwrap">
     <img src="flag.svg" alt="Clanvlag van de Getijdenwacht: groene banier met gouden eik, zon en maan, het motto en de acht namen" class="flag">
@@ -760,6 +767,24 @@
       <tr><td>Lennart</td><td>Zijn eigen houten speld op de borst: het origineel</td></tr>
     </table></div>
     <p><a class="btn" href="img/embleem.jpg" download="getijdenwacht-embleem.jpg">Download het embleem</a></p>
+  </div>
+
+  <div class="card" style="margin-top:18px" id="lied">
+    <h3>Het Lied van de Getijden</h3>
+    <p class="hint">Langzaam, in de maat van een oud volksliedje (6/8). Iedereen zingt het refrein mee, de coupletten over de wachten zingen de leden van die wacht. Gitaar: couplet Am, F, C, G. Refrein F, C, G, Am.</p>
+    <div class="song">
+      <div class="verse"><h4>Couplet 1: De eik</h4><p>Diep in het woud waar de oude eik staat,<br>waar elk blad fluistert en de wind nooit gaat,<br>daar brandt ons vuur in de schemering,<br>daar zingen wij van wat ons ooit verging.</p></div>
+      <div class="verse refrein"><h4>Refrein <span>(Allemaal)</span></h4><p>Van dageraad tot diepe nacht,<br>wij houden wacht, wij houden wacht.<br>Zolang de eik zijn bladeren draagt,<br>is er een wacht die nooit versaagt.</p></div>
+      <div class="verse"><h4>Couplet 2: De vloed</h4><p>Het zwarte water kwam bij nacht,<br>het nam ons thuis, het nam ons kracht.<br>Maar uit de golven, koud en diep,<br>klonk één stem die ons bij elkaar riep.</p></div>
+      <div class="verse refrein"><h4>Refrein <span>(Allemaal)</span></h4><p>Van dageraad tot diepe nacht,<br>wij houden wacht, wij houden wacht.<br>Zolang de eik zijn bladeren draagt,<br>is er een wacht die nooit versaagt.</p></div>
+      <div class="verse"><h4>Couplet 3: De dageraad <span>(Liora, Maelis en Valerian)</span></h4><p>Als de dauw nog op de varens ligt,<br>waken drie bij het eerste licht.<br>De ziener, de wijze, de leider vooraan,<br>zij zien de dag als eersten opstaan.</p></div>
+      <div class="verse"><h4>Couplet 4: De middag <span>(Aeron en Elara)</span></h4><p>Als de zon hoog in de kruinen brandt,<br>staat de schutter met zijn boog in de hand.<br>En naast hem bloeit de fee in het groen:<br>zij heelt wat breekt, hij weet wat te doen.</p></div>
+      <div class="verse"><h4>Couplet 5: De schemering <span>(Elowen en Rowan)</span></h4><p>Als het licht verkleurt tot paars en goud,<br>verdwijnen twee schimmen in het woud.<br>De magiër in blad, de woudloper stil,<br>je ziet ze pas als het woud dat wil.</p></div>
+      <div class="verse"><h4>Couplet 6: De nacht <span>(Roderik)</span></h4><p>Als de maan alleen nog op ons schijnt,<br>en elk geluid in het donker verdwijnt,<br>staat daar de smid, met zijn hamer klaar,<br>hij waakt tot de ochtend, jaar na jaar.</p></div>
+      <div class="verse"><h4>Slot <span>(Allemaal, zachter)</span></h4><p>En stijgt het zwarte water weer,<br>dan staan we samen, keer op keer.<br>Acht stemmen sterk, één hart, één naam,<br>wij zingen hem luid en wij staan samen.</p></div>
+      <div class="verse refrein"><h4>Laatste refrein <span>(Allemaal, luid)</span></h4><p>Van dageraad tot diepe nacht,<br>wij houden wacht, wij houden wacht.<br>Zolang de eik zijn bladeren draagt,<br>is er een wacht die nooit versaagt.<br><b>Getijden!</b></p></div>
+    </div>
+    <p><button class="btn" id="singbtn" style="border:none;cursor:pointer">Zing mee, couplet voor couplet</button></p>
   </div>
 
   <div class="card" style="margin-top:18px">
