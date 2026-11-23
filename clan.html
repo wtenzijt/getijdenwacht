@@ -171,6 +171,16 @@
   .bnav .btn { border:none; cursor:pointer; } .bnav .btn[disabled] { opacity:.35; cursor:default; }
   @media (max-width:700px) { .mapwrap { grid-template-columns:1fr; } }
 
+  .count { margin-top:10px; font-family:Cinzel, serif; color:var(--gold2); font-size:18px; opacity:0; animation:fadeUp 1s 3.8s forwards; }
+  .choices { display:grid; gap:10px; margin-top:14px; }
+  .choices .btn, #game .btn { border:none; cursor:pointer; text-align:left; font-size:15px; }
+  .gend { font-family:Cinzel, serif; color:var(--red); font-weight:700; margin-top:12px; }
+  .flag { width:100%; max-width:340px; justify-self:center; filter:drop-shadow(0 10px 30px #0009); animation:wave 6s ease-in-out infinite; transform-origin:top center; }
+  @keyframes wave { 50% { transform:skewY(1.2deg) rotate(.6deg); } }
+  .oath { padding-left:22px; }
+  .oath li { margin:6px 0; padding:4px 8px; border-radius:6px; transition:background .3s, transform .3s; }
+  .oath li.on { background:var(--gold2); transform:scale(1.03); }
+  .sharebtn { font-size:13px; padding:6px 12px; cursor:pointer; margin:6px 0 0; }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -190,7 +200,7 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#personages">Personages</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Vlag &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
 </div></nav>
 
 <header class="hero">
@@ -210,6 +220,7 @@
   <h1>De Getijdenwacht</h1>
   <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
   <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
+  <p class="count" id="count"></p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -220,7 +231,7 @@
       <li><b>Groen schild:</b> het laatste woud dat nog staat, ons thuis.</li>
       <li><b>Gouden eik:</b> de oude eik Eikenhart, waaronder de clan is ontstaan. Rowan droeg dit wapen al als baby, op een houten speld.</li>
       <li><b>Zon en maan:</b> wij houden wacht van dageraad tot diepe nacht. Er is altijd iemand wakker.</li>
-      <li><b>Zilveren golven onder de wortels:</b> de Zwarte Vloed, die de eik nooit zal laten verdrinken.</li>
+      <li><b>Zilveren golven onder de wortels:</b> de Zwarte Vloed. Wij laten de eik nooit verdrinken.</li>
       <li><b>Kleuren:</b> bosgroen, goud en zilver. Iedereen draagt minstens één van die drie.</li>
     </ul>
     <p><a class="btn" href="crest.svg" download="getijdenwacht-wapen.svg">Download het wapen</a></p>
@@ -283,8 +294,8 @@
         <path fill="#0f1a1f" d="M0 62 Q75 45 150 62 T300 62 T450 62 T600 62 T750 62 T900 62 T1050 62 T1200 62 V90 H0Z"/>
       </svg></div>
       <p>Ver daarvandaan begon het water te stijgen. Geen regen, maar zwart, stil en koud water. Het is het werk van <b>de Vloedheer</b>, die bossen laat verdrinken tot de wereld zwijgt.</p>
-      <p>In één nacht zakte het woud van <b>Elowen</b> weg onder een zwart meer. Een vreemdeling in een grijze mantel trok haar uit het water. Dezelfde vloed nam ook de Dauwkust, waar de kleine <b>Liora</b> woonde. De vreemdeling redde ook haar.</p>
-      <p>Hij voedde de twee meisjes op als zussen. Elowen leerde kruiden, drankjes en hoe je in de schemering onzichtbaar wordt. Liora leerde de sterren lezen en ging de toekomst zien in schaduwen. Daardoor is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.</p>
+      <p>In één nacht zakte het woud van <b>Elowen</b> weg onder een zwart meer. Een vreemdeling in een grijze mantel trok haar uit het water. Dezelfde vloed nam ook de Dauwkust, waar de kleine <b>Liora</b> met haar moeder woonde. Haar moeder werd door het water meegesleurd en is nooit gevonden. De vreemdeling vond Liora op een rots, met een scherf zeeglas in haar hand.</p>
+      <p>Hij voedde de twee meisjes op als zussen. Elowen leerde kruiden mengen, drankjes brouwen en hoe je in de schemering onzichtbaar wordt. Liora leerde verder de sterren lezen, zoals haar moeder begonnen was, en ging de toekomst zien in schaduwen. Daardoor is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.</p>
     </div>
   </article>
 
@@ -293,9 +304,9 @@
     <div>
       <h3>Twee zussen in het laatste woud</h3>
       <div class="scene" aria-hidden="true" style="background:linear-gradient(90deg,#f6c6a0,#9b5a7a)"></div>
-      <p>Toen de meisjes volwassen waren, bracht hun mentor ze naar Eikenhart en verdween. Hij liet maar één zin achter: <i>"Wacht op de nacht die alles verandert."</i> Aan Elowen gaf hij een ring met daarin het laatste zaadje van haar verloren woud.</p>
+      <p>Toen de meisjes volwassen waren, bracht hun mentor ze naar Eikenhart en verdween. Hij liet één opdracht achter: <i>"Wacht op de nacht die alles verandert."</i> Aan Elowen gaf hij een ring met daarin het laatste zaadje van haar verloren woud.</p>
       <p>Aeron zag Elowen voor het eerst in de schemering aan de rand van het woud. Toen hij dichterbij kwam, was ze weg. Hij kon het niet laten en zocht haar elke avond, tot zij zich op een avond liet zien. Sindsdien zijn ze onafscheidelijk.</p>
-      <p>Liora herkende Aeron meteen, uit een visioen. Ze zijn <b>broer en zus</b>, als kind gescheiden: hij ging naar het gilde, zij met hun moeder naar de kust. In datzelfde visioen zag Liora nog een derde kind van hun familie, maar zijn gezicht bleef in de schaduw...</p>
+      <p>Liora herkende Aeron meteen, uit een visioen. Ze zijn <b>broer en zus</b>, als kind gescheiden: hij werd als kind naar het gilde in Eikenhart gestuurd, zij bleef met hun moeder aan de kust. In datzelfde visioen zag Liora nog een derde kind van hun familie, maar zijn gezicht bleef in de schaduw...</p>
     </div>
   </article>
 
@@ -306,7 +317,7 @@
       <div class="scene ember" aria-hidden="true"><i style="left:10%"></i><i style="left:25%;animation-delay:-1s"></i><i style="left:42%;animation-delay:-2s"></i><i style="left:58%;animation-delay:-.5s"></i><i style="left:73%;animation-delay:-2.6s"></i><i style="left:88%;animation-delay:-1.7s"></i></div>
       <p>Op een nacht stond er een mens aan de rand van het woud, met een hamer over zijn schouder: <b>Roderik</b>, smidszoon uit de glooiende heuvels. Hij was het zwarte water ongezien gevolgd en kwam waarschuwen: de vloed had de heuvels bereikt.</p>
       <p>De elfen vertrouwden geen mens. Dus hield Roderik nacht na nacht alleen de wacht, tot Aeron naast hem kwam staan. Sindsdien zijn ze wapenbroeders. Roderik laat minder zien dan hij kan, maar wie hem in actie ziet, vergeet dat niet.</p>
-      <p>Aan zijn riem draagt hij een klein mes van zijn vader, uit een ver land. Op het heft staat een teken dat Elowen herkent: hetzelfde teken als in haar ring.</p>
+      <p>Aan zijn riem draagt hij een klein mes dat een vreemdeling in een grijze mantel ooit aan zijn vader gaf. Op het heft staat een teken dat Elowen herkent: een eik met zon en maan, hetzelfde teken als in haar ring.</p>
     </div>
   </article>
 
@@ -315,8 +326,8 @@
     <div>
       <h3>De clan wordt geboren</h3>
       <div class="scene stars" aria-hidden="true" id="starscene"></div>
-      <p>Onder de oude eik zwoeren ze een eed. Liora houdt wacht bij dageraad, Aeron in de middag, Elowen in de schemering en Roderik in de diepe nacht. Zo is er altijd iemand wakker.</p>
-      <p>Zo ontstond <b>de Getijdenwacht</b>: zij bewaken de getijden van de dag, en keren het tij van de vloed. Met één doel: het hart van de Zwarte Vloed vinden en daar het zaadje uit Elowen's ring planten. Dan groeit het verloren woud terug en verliest de Vloedheer zijn macht. Liora's amulet wijst de weg, Aeron's boog en Roderik's hamer houden hen in leven.</p>
+      <p>Onder de oude eik zwoeren ze een eed. Liora houdt wacht bij dageraad, Aeron in de middag, Elowen in de schemering en Roderik in de diepe nacht. Zo is er altijd iemand wakker. Liora tekende het wapen dat ze in een visioen had gezien: een gouden eik met zon en maan, boven zilveren golven.</p>
+      <p>Zo ontstond <b>de Getijdenwacht</b>: zij bewaken de getijden van de dag, en keren het tij van de vloed. Hun doel: het hart van de Zwarte Vloed vinden en daar het zaadje uit Elowens ring planten. Dan groeit het verloren woud terug en verliest de Vloedheer zijn macht. Liora's amulet wijst de weg, Aerons boog en Roderiks hamer houden hen in leven.</p>
       <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
     </div>
   </article>
@@ -344,8 +355,8 @@
       <h3>Het derde kind</h3>
       <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 50%,#1d3a6e 0%,#0b1426 70%)"><span class="gem"></span></div>
       <p>Het derde kind uit Liora's visioen werd geboren met zo veel magie dat zijn ouders bang waren dat de Vloedheer hem zou vinden. De mentor in de grijze mantel bracht de baby naar een warm gezin in de glooiende heuvels, waar <b>Valerian Morgenster</b> opgroeide zonder te weten wie hij was. Roderik kende hem daar als kind al.</p>
-      <p>Om zijn hals draagt hij een ketting van zijn echte moeder. Die houdt zijn kracht in toom, en op de sluiting staat hetzelfde teken als op Elowen's ring en Roderik's mes. Valerian is bang voor wat er gebeurt als die ketting ooit breekt.</p>
-      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig, loyaal en met het zwaard en de onderhandeling even sterk, werd hij de <b>leider van de Getijdenwacht</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
+      <p>Om zijn hals hangt een ketting die de mentor aan zijn moeder gaf toen ze hem liet gaan. Die houdt zijn kracht in toom, en op de sluiting staat hetzelfde teken als op Elowens ring en Roderiks mes. Valerian is bang voor wat er gebeurt als die ketting ooit breekt.</p>
+      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig en loyaal, even sterk met het zwaard als aan de onderhandelingstafel, werd hij de <b>leider van de Getijdenwacht</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
     </div>
   </article>
 
@@ -354,7 +365,7 @@
     <div>
       <h3>De fee van de heuvels</h3>
       <div class="scene" aria-hidden="true" id="petals" style="background:linear-gradient(#f3e3b0,#b9cf9a)"></div>
-      <p>Valerian kwam niet alleen. Naast hem liep <b>Elara Bloesemlicht</b>, een fee uit de heuvels die opgroeide tussen vossen, herten en vogels. Zij was de eerste die het nieuws over de Zwarte Vloed hoorde, want de vogels vertelden het haar.</p>
+      <p>Valerian kwam niet alleen. Naast hem liep <b>Elara Bloesemlicht</b>, een fee uit de heuvels die opgroeide tussen vossen, herten en vogels. Zij was de eerste in de heuvels die hoorde dat de Zwarte Vloed eraan kwam, want de vogels vertelden het haar.</p>
       <p>Ze vond Valerian op de dag dat zijn kracht voor het eerst door zijn ketting heen brak. Waar anderen wegvluchtten, liep zij naar hem toe en legde haar handen op zijn borst. Haar licht kalmeerde de storm. Sindsdien zijn ze samen, en zij is de enige die zijn kracht kan stillen als de ketting ooit faalt.</p>
       <p>In de clan is Elara de genezer. Ze houdt wacht in de middag, naast Aeron: hij beschermt de clan, zij heelt wie gewond raakt. Haar vogels vliegen uit als boodschappers. Ze ziet het goede in iedereen, soms meer dan goed voor haar is.</p>
     </div>
@@ -368,7 +379,7 @@
         <g fill="#0b120a"><path class="sway" d="M20 90 L55 15 L90 90Z"/><path class="sway" style="animation-delay:-2s" d="M150 90 L185 25 L220 90Z"/><path class="sway" style="animation-delay:-1s" d="M380 90 L420 10 L460 90Z"/><path class="sway" style="animation-delay:-3s" d="M520 90 L550 30 L580 90Z"/></g>
         <circle class="walker" cx="0" cy="78" r="5" fill="#e8c35a"/>
       </svg></div>
-      <p>De man die met Maelis meekwam, heet <b>Rowan Schaduwpad</b>. Hij werd als baby gevonden in het bos aan de rand van de heuvels, met maar één ding bij zich: een houten speld met een eik, een zon en een maan. Een houthakkersgezin voedde hem op, tot de Zwarte Vloed hun huis nam.</p>
+      <p><b>Rowan Schaduwpad</b>, de woudloper die met Maelis meekwam, werd als baby gevonden in het bos aan de rand van de heuvels, met maar één ding bij zich: een houten speld met een eik, een zon en een maan. Een houthakkersgezin voedde hem op, tot de Zwarte Vloed hun huis nam.</p>
       <p>Toen Rowan het wapen van de clan zag, dat Liora uit een visioen had getekend, haalde hij zwijgend zijn speld tevoorschijn. Precies hetzelfde wapen. Alleen is zijn speld veel ouder dan de clan.</p>
       <p>Rowan is een eenling, slim, sluw en koppig. Met zijn schaduwmagie sluipt hij weg om nieuwe paden te ontdekken, en niemand merkt dat hij weg is. Met Aeron heeft hij een vaste rivaliteit: wie is de beste verkenner? Aeron gaat luid op avontuur, Rowan stil en alleen. Stiekem respecteren ze elkaar. Hij houdt wacht in de schemering naast Elowen, en 's avonds kookt hij voor de hele clan.</p>
     </div>
@@ -379,8 +390,8 @@
     <div>
       <h3>Wie de mentor was</h3>
       <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 100%,#c9a24a 0%,#2c3d22 45%,#10170f 80%)"><span class="gem" style="background:#e8c35a;box-shadow:0 0 30px 12px #c9a24a;border-radius:50%;transform:none;animation-name:goldglow"></span></div>
-      <p>Die nacht legden ze alles naast elkaar onder de oude eik: Elowen's ring, Roderik's mes, Valerian's ketting en Rowan's speld. Op alle vier stond hetzelfde teken. Toen begon de eik te gloeien.</p>
-      <p>De mentor in de grijze mantel was <b>Eikenhart zelf</b>, de geest van de oude eik. Lang geleden zag hij de Zwarte Vloed aankomen. Hij liep door de wereld als oude man en redde één voor één de kinderen die het laatste woud ooit zouden verdedigen. Rowan's speld is gesneden uit zijn eigen hout. De clan heeft elkaar niet toevallig gevonden. Ze waren al die tijd voor elkaar bestemd.</p>
+      <p>Op een nacht legden ze alles naast elkaar onder de oude eik: Elowens ring, Roderiks mes, Valerians ketting en Rowans speld. Op alle vier stond hetzelfde teken: een eik met zon en maan. Precies het wapen dat Liora in haar visioen had gezien. Toen begon de eik te gloeien. Dit was de nacht die alles zou veranderen.</p>
+      <p>De mentor in de grijze mantel was <b>Eikenhart zelf</b>, de geest van de oude eik. Lang geleden zag hij de Zwarte Vloed aankomen. Hij liep door de wereld als oude man en bracht één voor één bij elkaar wie het laatste woud ooit zou verdedigen. Hij trok Elowen en Liora uit het water. Hij bracht Valerian naar de heuvels en legde Rowan in het bos, met een speld gesneden uit zijn eigen hout. Hij gaf de smid het mes, legde het boek klaar waar Maelis het zou vinden, en fluisterde de vogels toe wat ze Elara moesten vertellen. En Aeron groeide op onder zijn takken. De clan heeft elkaar niet toevallig gevonden. Ze waren al die tijd voor elkaar bestemd.</p>
     </div>
   </article>
 
@@ -391,11 +402,17 @@
       <div class="scene waves" aria-hidden="true" style="background:#0c1418"><svg viewBox="0 0 1200 90" preserveAspectRatio="none">
         <path fill="#1d2c33" d="M0 50 Q75 30 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z"/>
       </svg><span class="gem" style="background:#7ec46a;box-shadow:0 0 18px 6px #5aa84a;border-radius:50% 0;top:40%"></span></div>
-      <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerian's kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
+      <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerians kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
       <p>Of het lukt? Dat wordt de eerste tocht van de Getijdenwacht. Die begint op Fable &amp; Fantasy.</p>
       <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
     </div>
   </article>
+</div></section>
+
+<section id="avontuur"><div class="wrap">
+  <h2>Kies je pad</h2>
+  <p class="sub">Speel de eerste tocht van de Getijdenwacht. Bij elke stap kies je wie wat doet. Er zijn drie eindes. Leuk om samen te spelen op de heenweg.</p>
+  <div class="card" id="game" aria-live="polite"></div>
 </div></section>
 
 <section id="personages"><div class="wrap">
@@ -452,7 +469,7 @@
       <div class="who">William</div>
       <h3>Aeron Eikenschild</h3>
       <p class="tag">Woudelf, krijger en schildwacht. De epische held.</p>
-      <ul><li>Boog en zwaard, vecht het liefst vanaf afstand</li><li>Heeft stiekem natuurmagie</li><li>Luid, grappig, altijd vooraan</li><li>Zwakte: moet altijd weten wat achter de volgende heuvel zit</li></ul>
+      <ul><li>Boog en zwaard, de beste schutter van het gilde</li><li>Heeft stiekem natuurmagie</li><li>Luid, grappig, altijd vooraan</li><li>Zwakte: moet altijd weten wat achter de volgende heuvel zit</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="william">
           <li>Bosgroene tuniek tot halverwege de dij</li>
@@ -542,7 +559,7 @@
       <div class="who">Ilse</div>
       <h3>Elara Bloesemlicht</h3>
       <p class="tag">Fee en natuurgeest, genezer. Het mysterie van het licht.</p>
-      <ul><li>Heelt met licht, kent kruiden en leest sterren</li><li>Praat met dieren, haar vogels zijn de boodschappers van de clan</li><li>De enige die Valerian's kracht kan stillen</li><li>Zwakte: vertrouwt mensen te snel</li></ul>
+      <ul><li>Heelt met licht, kent kruiden en leest sterren</li><li>Praat met dieren, haar vogels zijn de boodschappers van de clan</li><li>De enige die Valerians kracht kan stillen</li><li>Zwakte: ziet het goede in iedereen, ook waar het niet is</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="ilse">
           <li>Lange chiffon jurk in mosgroen (zoek tweedehands op "chiffon maxi jurk")</li>
@@ -564,7 +581,7 @@
       <div class="who">Lennart</div>
       <h3>Rowan Schaduwpad</h3>
       <p class="tag">Woudloper, verkenner en spoorzoeker. Het mysterie van de paden.</p>
-      <ul><li>Twee dolken, schaduwmagie en een slimme vechtstijl</li><li>Als baby gevonden met een houten speld met het wapen van Eikenhart</li><li>Rivaal van Aeron, partner van Maelis, kok van de clan</li><li>Zwakte: woede</li></ul>
+      <ul><li>Twee dolken, schaduwmagie en een slimme vechtstijl</li><li>Als baby gevonden met een houten speld met het wapen van de Getijdenwacht</li><li>Rivaal van Aeron, partner van Maelis, kok van de clan</li><li>Zwakte: woede</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="lennart">
           <li>Linnen tuniek in mosgroen of zwart</li>
@@ -581,6 +598,41 @@
         <p style="font-size:15px;color:var(--muted)">Lennart kan met foam en verf werken, dus het pantser en de speld maakt hij zelf. Het clanwapen kun je bovenaan downloaden.</p>
       </details>
     </article>
+  </div>
+</div></section>
+
+<section id="vlag"><div class="wrap">
+  <h2>Clanvlag en eed</h2>
+  <p class="sub">Een vlag voor de groepsfoto, en een eed die jullie samen opzeggen.</p>
+  <div class="mapwrap">
+    <img src="flag.svg" alt="Clanvlag van de Getijdenwacht: groene banier met gouden eik, zon en maan, het motto en de acht namen" class="flag">
+    <div class="card">
+      <h3>De vlag laten maken</h3>
+      <ol class="steps">
+        <li>Download de vlag hieronder. Het is een vectorbestand, dus hij blijft scherp op elk formaat.</li>
+        <li>Laat hem online drukken als banier of vlag op stof, bijvoorbeeld 60 bij 90 cm. Zoek op "vlag laten drukken" of "banner op stof".</li>
+        <li>Naai of lijm een tunnel aan de bovenkant en schuif er een houten stok door. Twee touwtjes eraan, klaar.</li>
+        <li>Wie de vlag draagt? De leider: Valerian.</li>
+      </ol>
+      <p><a class="btn" href="flag.svg" download="getijdenwacht-vlag.svg">Download de vlag</a></p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h3>De eed van de Getijdenwacht</h3>
+    <p>Zeg hem samen op voor de groepsfoto, of bij aankomst. Valerian stelt de vragen, de anderen antwoorden.</p>
+    <ol class="oath" id="oath">
+      <li><b>Valerian:</b> Wie houdt wacht bij dageraad?</li>
+      <li><b>Liora, Maelis en Valerian:</b> Wij, met de eerste zon!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de middag?</li>
+      <li><b>Aeron en Elara:</b> Wij, met boog en licht!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de schemering?</li>
+      <li><b>Elowen en Rowan:</b> Wij, in blad en schaduw!</li>
+      <li><b>Valerian:</b> Wie houdt wacht in de diepe nacht?</li>
+      <li><b>Roderik:</b> Ik, met hamer en vuur!</li>
+      <li><b>Allen:</b> Van dageraad tot diepe nacht, wij houden wacht!</li>
+      <li><b>Allen (strijdkreet):</b> Getijden!</li>
+    </ol>
+    <p><button class="btn" id="oathbtn" style="border:none;cursor:pointer">Oefen de eed</button></p>
   </div>
 </div></section>
 
@@ -641,6 +693,29 @@
       <li>Een mantel is ook handig bij regen of kou. Laagjes kun je uitdoen als het warm is.</li>
       <li>Maak een groepsfoto onder een boom. Zoveel kansen krijg je niet in volledig kostuum.</li>
     </ul>
+  </div>
+
+  <div class="card" id="inkoop">
+    <h3>Samen bestellen</h3>
+    <p>Bestel deze dingen samen bij één winkel. Dat scheelt verzendkosten, en je kunt huidlijm en verf delen. Eén persoon bestelt, de rest betaalt via een Tikkie.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Wat</th><th>Aantal</th><th>Voor wie</th></tr>
+      <tr><td>Puntoren</td><td>5 paar</td><td>Lotte, Chrystel, William, Thirsa, Ilse</td></tr>
+      <tr><td>Huidlijm (Pros-Aide of spirit gum) en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
+      <tr><td>Bogen</td><td>4</td><td>Lotte, Chrystel, William, Thirsa</td></tr>
+      <tr><td>LARP-pijlen met zachte kop</td><td>12 tot 16 (3 tot 4 per boog)</td><td>De vier boogschutters</td></tr>
+      <tr><td>Latex zwaard</td><td>2</td><td>William, Vincent</td></tr>
+      <tr><td>Latex strijdhamer</td><td>1</td><td>Rick</td></tr>
+      <tr><td>Latex dolk</td><td>3</td><td>Lennart (2), Rick (1)</td></tr>
+      <tr><td>Nepmaliën of maliënkraag</td><td>2</td><td>William, Rick</td></tr>
+      <tr><td>EVA-foam (rol of platen)</td><td>1 rol, samen delen</td><td>William, Lennart, Vincent, Rick</td></tr>
+      <tr><td>Heteluchtpistool</td><td>1, rondgeven</td><td>Iedereen die met foam werkt</td></tr>
+      <tr><td>Acrylverf: goud, zilver, brons, paars, zwart, wit</td><td>1 set</td><td>Iedereen die schildert</td></tr>
+      <tr><td>Suèdekoord voor de bogen</td><td>1 rol</td><td>De vier boogschutters</td></tr>
+      <tr><td>Eenvoudige diadeems om te versieren</td><td>3</td><td>Lotte, Chrystel, Ilse</td></tr>
+      <tr><td>Gouden glitter, gouden eyeliner en setting spray</td><td>1 set</td><td>Lotte, Chrystel, Ilse, Thirsa</td></tr>
+      <tr><td>Kunstbloemen en blaadjes</td><td>1 zak</td><td>Ilse, Lotte, Lennart</td></tr>
+    </table></div>
   </div>
 
   <div class="card" id="winkels">
@@ -821,5 +896,6 @@ document.querySelectorAll('.check').forEach(ul => {
 </script>
 <dialog id="book" aria-label="Verhaalboek"><div class="bookin"></div></dialog>
 <script src="characters.js"></script>
+<script src="extras.js"></script>
 </body>
 </html>

@@ -4,8 +4,8 @@ const CH = {
     pages:[
       ['Het verzonken woud', 'Elowen groeide op in een woud dat zo oud was dat de bomen namen hadden. In één nacht steeg het zwarte water. Ze herinnert zich alleen de kou, en een hand die haar eruit trok.'],
       ['De vreemde mentor', 'De man in de grijze mantel leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora.'],
-      ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het water wijkt." Ze draagt hem elke dag.'],
-      ['De woudwachter', 'Aan de rand van Eikenhart zag een luide woudwachter haar elke avond verdwijnen. Hij bleef zoeken, tot zij zich liet vinden. Haar zwakte: ze vertrouwt mensen te snel. En dat weet de Vloedheer.'],
+      ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het moment dat het water moet wijken." Ze draagt hem elke dag.'],
+      ['De woudwachter', 'Aan de rand van Eikenhart zag een luide woudwachter haar elke avond verdwijnen. Hij bleef zoeken, tot zij zich liet vinden. Haar zwakte: ze vertrouwt mensen te snel. Dat kan haar nog duur komen te staan.'],
     ],
     steps:[
       ['Basis', 'Zoek een lange jurk in bosgroen of paars, het liefst fluweel met chiffon mouwen. Tweedehands op Vinted of Marktplaats, zoek op "fluwelen maxi jurk".'],
@@ -18,7 +18,7 @@ const CH = {
   chrystel: { naam:'Liora Dauwkust', wie:'Chrystel', acc:'#b8642a', img:'img/chrystel.jpg',
     pages:[
       ['De Dauwkust', 'Liora werd geboren waar het woud de zee raakt. Elke ochtend werd ze wakker voor de zonsopgang, en haar moeder leerde haar de sterren.'],
-      ['De vloed', 'Het zwarte tij nam de kust. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
+      ['De vloed', 'Het zwarte tij nam de kust. Haar moeder werd meegesleurd en is nooit gevonden. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
       ['Schaduwen', 'Ze ontdekte dat ze de toekomst kon zien in schaduwen. Sindsdien is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.'],
       ['De stem', 'In een visioen hoorde ze een luide stem lachen. In Eikenhart hoorde ze diezelfde stem: Aeron, haar broer. En in de schaduw stond nog een derde gezicht.'],
     ],
@@ -35,7 +35,7 @@ const CH = {
       ['Het gilde', 'Aeron groeide op tussen de woudwachters van Eikenhart. Hij was de luidste leerling, en de beste schutter.'],
       ['De verboden magie', 'Als hij zijn hand op een boom legt, fluistert die terug. Het gilde verbiedt magie aan krijgers, dus houdt hij het geheim. Alleen Elowen weet het.'],
       ['De schim in de schemering', 'Elke avond zag hij een elf aan de rand van het woud verdwijnen. Zijn nieuwsgierigheid won het: hij zocht net zo lang tot hij haar vond.'],
-      ['Broeders en rivalen', 'Met Roderik houdt hij de wacht, met Rowan wedt hij wie de beste verkenner is. Hij vond een zus en een broer terug. Verloren heeft hij nog niets... nog niet.'],
+      ['Broeders en rivalen', 'Roderik is zijn wapenbroeder, met Rowan wedt hij wie de beste verkenner is. Hij vond een zus terug en een broer die hij nooit had gekend. Wat er met hun moeder gebeurde, weet niemand. Verloren heeft hij nog niets... denkt hij.'],
     ],
     steps:[
       ['Basis', 'Een bosgroene tuniek tot halverwege de dij, donkere broek en bruine laarzen.'],
@@ -48,8 +48,8 @@ const CH = {
   rick: { naam:'Roderik Nachthamer', wie:'Rick', acc:'#7a2e1f', img:'img/rick.jpg',
     pages:[
       ['De smidse', 'Roderik groeide op in de heuvels als zoon van een smid. "Word beter dan ik," zei zijn vader. De hamer smeedde hij zelf voor zijn zoon.'],
-      ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het hem ooit.'],
-      ['Het zwarte water', 'Toen de vloed de heuvels bereikte, volgde Roderik hem ongezien door de nacht. Hij kende de jongen Valerian nog uit het dorp.'],
+      ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het zijn vader ooit, als dank voor een zwaard.'],
+      ['Het zwarte water', 'Toen de vloed de heuvels bereikte, volgde Roderik het zwarte water ongezien door de nacht, tot aan Eikenhart. In zijn dorp woonde ooit een jongen die Valerian heette. Hij wist nog niet dat hij hem terug zou zien.'],
       ['De nachtwacht', 'De elfen vertrouwden geen mens, dus hield hij nacht na nacht alleen de wacht, tot Aeron naast hem kwam staan. Hij laat minder zien dan hij kan.'],
     ],
     steps:[
@@ -78,7 +78,7 @@ const CH = {
   vincent: { naam:'Valerian Morgenster', wie:'Vincent', acc:'#1d3a6e', img:'img/vincent.jpg',
     pages:[
       ['Een warm huis', 'Valerian groeide op bij een liefdevol gezin in de heuvels. Hij wist niet dat ze niet zijn echte ouders waren.'],
-      ['De ketting', 'Om zijn hals hangt een ketting van zijn echte moeder. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom.'],
+      ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom.'],
       ['De dag dat het brak', 'Op een dag brak zijn kracht door de ketting heen. Iedereen vluchtte, behalve één fee: Elara. Haar licht kalmeerde de storm.'],
       ['Thuis', 'In Eikenhart herkende Liora zijn gezicht uit haar visioen. Hij vond een broer, een zus en een thuis, en werd de leider van de clan. Maar hij wil altijd meer.'],
     ],
@@ -93,7 +93,7 @@ const CH = {
   ilse: { naam:'Elara Bloesemlicht', wie:'Ilse', acc:'#9a7a2a', img:'img/ilse.jpg',
     pages:[
       ['Tussen de dieren', 'Elara groeide op in een vossenhol in de heuvels. Herten, vossen en vogels waren haar eerste familie.'],
-      ['De vogels spreken', 'De vogels vertelden haar als eerste over het zwarte water. Nu zijn ze de boodschappers van de clan.'],
+      ['De vogels spreken', 'De vogels vertelden haar als eerste in de heuvels over het zwarte water. Nu zijn ze de boodschappers van de clan.'],
       ['Het licht', 'Ze vond Valerian op zijn slechtste moment, toen zijn kracht losbrak. Ze legde haar handen op zijn borst, en haar licht maakte hem stil.'],
       ['De genezer', 'Ze houdt wacht in de middag naast Aeron: hij beschermt, zij heelt. Ze ziet het goede in iedereen, soms meer dan goed voor haar is.'],
     ],
@@ -155,6 +155,7 @@ function renderBook() {
     <button class="close" data-act="close" aria-label="Sluiten">×</button>
     ${portrait(c)}
     <div class="who">${esc(c.wie)}</div><h3 style="color:${c.acc}">${esc(c.naam)}</h3>
+    <button class="btn ghost sharebtn" data-card="${cur}">Deelkaart opslaan</button>
     <div class="tabs" role="tablist"><button role="tab" aria-selected="${tab === 'verhaal'}" data-tab="verhaal">Verhaal</button><button role="tab" aria-selected="${tab === 'stappen'}" data-tab="stappen">Zo maak je het</button></div>
     ${body}`;
 }

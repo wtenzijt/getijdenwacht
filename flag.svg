@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="1200" height="1800">
+  <path d="M0 0 H600 V780 L300 900 L0 780 Z" fill="#1f3d2b"/>
+  <path d="M24 24 H576 V764 L300 872 L24 764 Z" fill="none" stroke="#c9a24a" stroke-width="10"/>
+  <text x="300" y="120" font-family="Cinzel, Georgia, serif" font-size="50" font-weight="700" fill="#e8c35a" text-anchor="middle" textLength="500" lengthAdjust="spacingAndGlyphs">DE GETIJDENWACHT</text>
+  <g transform="translate(150 170) scale(1.5)">
+    <g fill="#c9a24a">
+      <circle cx="100" cy="88" r="30"/><circle cx="74" cy="100" r="20"/><circle cx="126" cy="100" r="20"/><circle cx="86" cy="70" r="18"/><circle cx="114" cy="70" r="18"/>
+      <path d="M94 118 L92 168 L84 176 H116 L108 168 L106 118 Z"/>
+    </g>
+    <path d="M42 186 Q56 178 70 186 T98 186 T126 186 T158 186" fill="none" stroke="#b9c3cc" stroke-width="4" stroke-linecap="round"/>
+    <path d="M52 200 Q66 192 80 200 T108 200 T136 200 T150 200" fill="none" stroke="#b9c3cc" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="40" cy="50" r="10" fill="#e8c35a"/>
+    <g stroke="#e8c35a" stroke-width="2.5" stroke-linecap="round"><path d="M40 33v-5M40 72v-5M23 50h-5M62 50h-5M28 38l-3-3M55 65l-3-3M28 62l-3 3M55 35l-3 3"/></g>
+    <path d="M162 38 a14 14 0 1 0 6 24 a11 11 0 1 1 -6 -24 Z" fill="#dfe6ec"/>
+  </g>
+  <text x="300" y="560" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="36" fill="#e9dfc6" text-anchor="middle">Van dageraad tot diepe nacht,</text>
+  <text x="300" y="606" font-family="EB Garamond, Georgia, serif" font-style="italic" font-size="36" fill="#e9dfc6" text-anchor="middle">wij houden wacht.</text>
+  <text x="300" y="700" font-family="Cinzel, Georgia, serif" font-size="22" fill="#c9a24a" text-anchor="middle" textLength="480" lengthAdjust="spacingAndGlyphs">ELOWEN · LIORA · AERON · RODERIK</text>
+  <text x="300" y="736" font-family="Cinzel, Georgia, serif" font-size="22" fill="#c9a24a" text-anchor="middle" textLength="480" lengthAdjust="spacingAndGlyphs">MAELIS · VALERIAN · ELARA · ROWAN</text>
+</svg>
