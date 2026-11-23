@@ -74,6 +74,8 @@
   .forest svg { width:100%; }
   .forest .sway { transform-origin:bottom center; transform-box:fill-box; animation:sway 5s ease-in-out infinite; }
   @keyframes sway { 50% { transform:rotate(2.5deg); } }
+  .petal { position:absolute; top:-10px; width:9px; height:9px; border-radius:0 70% 0 70%; animation:petal linear infinite; }
+  @keyframes petal { to { transform:translate(30px, 110px) rotate(360deg); } }
   .gem { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#5aa8ff; transform:rotate(45deg); box-shadow:0 0 20px 8px #3d7fe0; animation:gem 2.5s ease-in-out infinite; }
   @keyframes gem { 50% { box-shadow:0 0 50px 22px #6fb3ff; background:#a8d4ff; } }
   .rune { opacity:.2; animation:rune 3s ease-in-out infinite; filter:drop-shadow(0 0 6px #9fd3ff); }
@@ -165,7 +167,7 @@
   </svg>
   <h1>Clan Eikenhart</h1>
   <p class="motto">"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</p>
-  <p class="note">Werkversie. Lennart en Ilse schrijven we erbij zodra hun quiz binnen is.</p>
+  <p class="note">Werkversie. Lennart schrijven we erbij zodra zijn quiz binnen is.</p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -187,7 +189,7 @@
   <div class="cycle" aria-label="De vier wachten van de dag">
     <span class="orb" aria-hidden="true"></span>
     <div><b>Dageraad</b><span>Valerian (Vincent)<br>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
-    <div><b>Middag</b><span>Aeron (William)</span></div>
+    <div><b>Middag</b><span>Aeron (William)<br>Elara (Ilse)</span></div>
     <div><b>Schemering</b><span>Elowen (Lotte)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
   </div>
@@ -195,7 +197,7 @@
 
 <section id="verhaal" style="background:var(--bg2)"><div class="wrap">
   <h2>Het verhaal</h2>
-  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels en een runenlezer één clan werden.</p>
+  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels, een runenlezer en een fee één clan werden.</p>
 
   <article class="chapter">
     <div class="num">I<small>HET WOUD</small></div>
@@ -284,11 +286,22 @@
     </div>
   </article>
 
-  <article class="chapter open">
-    <div class="num">VIII<small>WORDT VERVOLGD</small></div>
+  <article class="chapter">
+    <div class="num">VIII<small>HET LICHT</small></div>
     <div>
-      <h3>Nog twee reizigers</h3>
-      <p>Het verhaal van Maelis' partner (Lennart) en van Valerian's partner (Ilse) wordt geschreven zodra zij de quiz hebben ingevuld. En wie was de mentor in de grijze mantel, wiens teken op de ring, het mes en de ketting staat?</p>
+      <h3>De fee van de heuvels</h3>
+      <div class="scene" aria-hidden="true" id="petals" style="background:linear-gradient(#f3e3b0,#b9cf9a)"></div>
+      <p>Valerian kwam niet alleen. Naast hem liep <b>Elara Bloesemlicht</b>, een fee uit de heuvels die opgroeide tussen vossen, herten en vogels. Zij was de eerste die het nieuws over de Zwarte Vloed hoorde, want de vogels vertelden het haar.</p>
+      <p>Ze vond Valerian op de dag dat zijn kracht voor het eerst door zijn ketting heen brak. Waar anderen wegvluchtten, liep zij naar hem toe en legde haar handen op zijn borst. Haar licht kalmeerde de storm. Sindsdien zijn ze samen, en zij is de enige die zijn kracht kan stillen als de ketting ooit faalt.</p>
+      <p>In de clan is Elara de genezer. Ze houdt wacht in de middag, naast Aeron: hij beschermt de clan, zij heelt wie gewond raakt. Haar vogels vliegen uit als boodschappers. Ze ziet het goede in iedereen, soms meer dan goed voor haar is.</p>
+    </div>
+  </article>
+
+  <article class="chapter open">
+    <div class="num">IX<small>WORDT VERVOLGD</small></div>
+    <div>
+      <h3>Nog één reiziger</h3>
+      <p>Het verhaal van Maelis' partner (Lennart) wordt geschreven zodra hij de quiz heeft ingevuld. En wie was de mentor in de grijze mantel, wiens teken op de ring, het mes en de ketting staat?</p>
     </div>
   </article>
 </div></section>
@@ -432,7 +445,28 @@
         <p style="font-size:15px;color:var(--muted)">Hij draagt een bril: gewoon ophouden. Een ronde of ouderwetse bril past juist goed bij een tovenaar.</p>
       </details>
     </article>
-    <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Ilse</div><h3>Reiziger</h3><p class="tag">Partner van Valerian. Wacht op haar quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
+    <article class="char" style="--acc:#9a7a2a">
+      <div class="sigil" aria-hidden="true">E</div>
+      <div class="who">Ilse</div>
+      <h3>Elara Bloesemlicht</h3>
+      <p class="tag">Fee en natuurgeest, genezer. Het mysterie van het licht.</p>
+      <ul><li>Heelt met licht, kent kruiden en leest sterren</li><li>Praat met dieren, haar vogels zijn de boodschappers van de clan</li><li>De enige die Valerian's kracht kan stillen</li><li>Zwakte: vertrouwt mensen te snel</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="ilse">
+          <li>Lange chiffon jurk in mosgroen (zoek tweedehands op "chiffon maxi jurk")</li>
+          <li>Bordeauxrood lint of sjerp om de taille</li>
+          <li>Gouden diadeem met kunstbloemen en blaadjes in bordeaux en goud</li>
+          <li>Veertjes voor in het haar of aan de kroon</li>
+          <li>Pruik of eigen haar met vlechtjes en bloemen erin</li>
+          <li>Puntoren en huidlijm</li>
+          <li>Make-up: gouden glitter, gouden sproetjes, geschilderde bloemen bij de slapen</li>
+          <li>Staf: tak, glad geschuurd en goud geverfd, met klimop, bloemen, lint en een kristal bovenop</li>
+          <li>Klein kruidenbuideltje aan de riem</li>
+          <li>Gouden of bruine ballerina's of sandalen</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Ilse schildert zelf: diadeem, staf en make-up. Houd de staf licht en zonder scherpe punten, en vervoer hem ingepakt.</p>
+      </details>
+    </article>
     <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Lennart</div><h3>Reiziger</h3><p class="tag">Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
   </div>
 </div></section>
@@ -501,7 +535,7 @@
     <p style="font-size:15px;color:var(--muted)">LARP-webshops die we gecontroleerd hebben: Celtic WebMerchant (Nederland, showroom in Sliedrecht), Battlemerchant, Andracor en Mytholon (Duitsland) en Epic Armoury (Denemarken). Prijzen gezien in november 2026, dus check altijd even.</p>
     <div class="tablewrap"><table>
       <tr><th>Wat</th><th>Voor wie</th><th>Ongeveer</th><th>Goedkoper alternatief</th></tr>
-      <tr><td>Puntoren met huidlijm</td><td>Alle elfen</td><td>€20</td><td>Huidtest eerst! Pros-Aide houdt beter dan spirit gum</td></tr>
+      <tr><td>Puntoren met huidlijm</td><td>Alle elfen en Ilse</td><td>€20</td><td>Huidtest eerst! Pros-Aide houdt beter dan spirit gum</td></tr>
       <tr><td>Gambeson</td><td>Rick</td><td>€60 (Battlemerchant, in de aanbieding)</td><td>Tweedehands op Marktplaats, zoek "gambeson"</td></tr>
       <tr><td>Mantel met kap</td><td>William</td><td>€60 (Battlemerchant)</td><td>Wollen deken of stof plus een patroon, of kringloop</td></tr>
       <tr><td>Leren onderarmbeschermers</td><td>Chrystel, William, Rick</td><td>€14 tot €35</td><td>Zelf maken van leerresten of EVA-foam</td></tr>
@@ -645,6 +679,14 @@ for (let i = 0; i < 40; i++) {
   const s = document.createElement('i');
   s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;animation-delay:${-Math.random() * 3}s`;
   sc.appendChild(s);
+}
+// Bloemblaadjes in hoofdstuk VIII
+const pe = document.getElementById('petals');
+for (let i = 0; i < 16; i++) {
+  const p = document.createElement('i');
+  p.className = 'petal';
+  p.style.cssText = `left:${Math.random() * 100}%;background:${i % 2 ? '#e8b4b8' : '#fff4c8'};animation-duration:${4 + Math.random() * 4}s;animation-delay:${-Math.random() * 6}s`;
+  pe.appendChild(p);
 }
 // Hoofdstukken verschijnen bij scrollen
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
