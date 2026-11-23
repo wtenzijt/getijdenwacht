@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Clan Eikenhart</title>
-<meta name="description" content="Het verhaal, de personages en de cosplaygids van Clan Eikenhart voor Fable & Fantasy.">
+<title>De Getijdenwacht</title>
+<meta name="description" content="Het verhaal, de personages en de cosplaygids van de Getijdenwacht voor Fable & Fantasy.">
 <link rel="icon" href="crest.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
@@ -132,6 +132,45 @@
   .grip::after { content:""; position:absolute; left:0; right:0; top:40px; height:0; background:repeating-linear-gradient(160deg, #5a3a1e 0 7px, #3e2612 7px 9px); animation:wrapit 4s ease-in-out infinite; }
   @keyframes wrapit { 0%, 10% { height:0; } 60%, 90% { height:80px; } 100% { height:0; } }
   .btn { display:inline-block; font-family:Cinzel, serif; font-size:15px; padding:10px 18px; border-radius:4px; background:var(--red); color:#fff; text-decoration:none; }
+  /* Kaart */
+  .mapwrap { display:grid; grid-template-columns:3fr 2fr; gap:18px; align-items:start; }
+  .map { width:100%; height:auto; border-radius:14px; box-shadow:0 10px 30px #0007; }
+  .map text { font-family:Cinzel, serif; font-size:13px; fill:#2b2117; text-anchor:middle; }
+  .place { cursor:pointer; transition:transform .2s; transform-box:fill-box; transform-origin:center; }
+  .place:hover, .place.on { transform:scale(1.12); }
+  .place.on text { fill:#7a2e1f; font-weight:700; }
+  .place:focus-visible { outline:none; } .place:focus-visible circle, .place:focus-visible ellipse { stroke:#e8c35a; stroke-width:4; }
+  .journey { fill:none; stroke:#7a2e1f; stroke-width:2; stroke-dasharray:6 6; opacity:.6; animation:march 1.5s linear infinite; }
+  @keyframes march { to { stroke-dashoffset:-24; } }
+  .vortex { transform-box:fill-box; transform-origin:center; animation:spin 6s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .mapinfo { min-height:160px; }
+  .cardbtns { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 4px; }
+  .cardbtns .btn { font-size:13px; padding:7px 12px; border:none; cursor:pointer; }
+  .btn.ghost { background:transparent; color:var(--red); border:2px solid var(--red) !important; }
+  .sigil.photo { background-size:cover; background-position:center 25%; width:72px; height:72px; }
+
+  /* Verhaalboek */
+  dialog#book { border:none; padding:0; background:transparent; max-width:560px; width:calc(100% - 24px); }
+  dialog#book::backdrop { background:#000b; backdrop-filter:blur(3px); }
+  .bookin { background:var(--card); color:var(--ink); border-radius:12px; padding:22px 20px; position:relative; max-height:88vh; overflow:auto; border:2px solid var(--gold); }
+  .close { position:absolute; right:10px; top:6px; font-size:30px; background:none; border:none; cursor:pointer; color:var(--ink); z-index:3; }
+  .portrait { height:230px; margin:-22px -20px 14px; border-radius:10px 10px 0 0; overflow:hidden; background:linear-gradient(135deg, var(--acc), #1b1712); position:relative; }
+  .portrait img { width:100%; height:100%; object-fit:cover; object-position:center 25%; animation:fadeIn .8s; }
+  .portrait span { display:none; }
+  .portrait.none { display:grid; place-items:center; height:110px; }
+  .portrait.none span { display:block; color:#fff9; font-family:Cinzel, serif; font-size:14px; }
+  .tabs { display:flex; gap:6px; margin:12px 0 14px; border-bottom:1px solid var(--line); }
+  .tabs button { font-family:Cinzel, serif; font-size:14px; background:none; border:none; padding:8px 10px; cursor:pointer; color:var(--muted); border-bottom:3px solid transparent; }
+  .tabs button[aria-selected="true"] { color:var(--red); border-bottom-color:var(--red); }
+  .page { animation:turn .5s ease; transform-origin:left center; }
+  @keyframes turn { from { opacity:0; transform:perspective(800px) rotateY(-25deg); } }
+  .page h4 { font-family:Cinzel, serif; font-size:19px; margin:0 0 6px; color:var(--red); }
+  .pnum { font-size:13px; color:var(--muted); letter-spacing:1px; }
+  .bnav { display:flex; justify-content:space-between; gap:10px; margin-top:16px; }
+  .bnav .btn { border:none; cursor:pointer; } .bnav .btn[disabled] { opacity:.35; cursor:default; }
+  @media (max-width:700px) { .mapwrap { grid-template-columns:1fr; } }
+
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -151,11 +190,11 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#verhaal">Verhaal</a><a href="#personages">Personages</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#personages">Personages</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a><a href="index.html">Quiz</a>
 </div></nav>
 
 <header class="hero">
-  <svg class="crest" viewBox="0 0 200 240" role="img" aria-label="Familiewapen van Clan Eikenhart: een gouden eik op groen schild, met zon, maan en golven">
+  <svg class="crest" viewBox="0 0 200 240" role="img" aria-label="Familiewapen van de Getijdenwacht: een gouden eik op groen schild, met zon, maan en golven">
     <path class="fill" d="M20 20 H180 V120 C180 178 142 208 100 230 C58 208 20 178 20 120 Z" fill="#1f3d2b"/>
     <path class="draw" d="M20 20 H180 V120 C180 178 142 208 100 230 C58 208 20 178 20 120 Z" fill="none" stroke="#c9a24a" stroke-width="6"/>
     <g class="fill" fill="#c9a24a" style="animation-delay:1.8s">
@@ -168,9 +207,9 @@
       <g stroke="#e8c35a" stroke-width="2.5" stroke-linecap="round"><path d="M48 33v-5M48 72v-5M31 50h-5M70 50h-5M36 38l-3-3M63 65l-3-3M36 62l-3 3M63 35l-3 3"/></g></g>
     <path class="fill" style="animation-delay:2.1s" d="M158 38 a14 14 0 1 0 6 24 a11 11 0 1 1 -6 -24 Z" fill="#dfe6ec"/>
   </svg>
-  <h1>Clan Eikenhart</h1>
-  <p class="motto">"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</p>
-  <p class="note">Negen leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
+  <h1>De Getijdenwacht</h1>
+  <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
+  <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -184,7 +223,7 @@
       <li><b>Zilveren golven onder de wortels:</b> de Zwarte Vloed, die de eik nooit zal laten verdrinken.</li>
       <li><b>Kleuren:</b> bosgroen, goud en zilver. Iedereen draagt minstens één van die drie.</li>
     </ul>
-    <p><a class="btn" href="crest.svg" download="clan-eikenhart-wapen.svg">Download het wapen</a></p>
+    <p><a class="btn" href="crest.svg" download="getijdenwacht-wapen.svg">Download het wapen</a></p>
     <p style="font-size:15px;color:var(--muted)">Tip: laat het wapen bij een copyshop of online als strijkapplicatie of patch maken, of print het als sticker voor op je pijlkoker of riem.</p>
   </div>
   <h3 style="text-align:center;margin-top:34px">De vier wachten</h3>
@@ -195,6 +234,27 @@
     <div><b>Middag</b><span>Aeron (William)<br>Elara (Ilse)</span></div>
     <div><b>Schemering</b><span>Elowen (Lotte)<br>Rowan (Lennart)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
+  </div>
+</div></section>
+
+<section id="kaart"><div class="wrap">
+  <h2>De kaart</h2>
+  <p class="sub">Tik op een plek om te zien wie daar vandaan komt. Alle paden leiden naar Eikenhart.</p>
+  <div class="mapwrap">
+    <svg class="map" viewBox="0 0 600 380" role="group" aria-label="Kaart van het rijk">
+      <rect width="600" height="380" rx="14" fill="#e9dcb8"/>
+      <path d="M0 0 H70 Q95 60 70 120 Q50 180 85 240 Q110 300 70 380 H0Z" fill="#9fb8c2"/>
+      <path class="journey" d="M90 300 Q180 260 300 200"/><path class="journey" d="M190 230 Q250 220 300 200"/><path class="journey" d="M470 300 Q400 250 300 200"/><path class="journey" d="M500 80 Q420 120 300 200"/>
+      <g fill="#4d6b3a"><circle cx="300" cy="185" r="62" opacity=".35"/><path d="M270 205 l12 -30 l12 30Z M300 200 l14 -38 l14 38Z M318 215 l10 -26 l10 26Z M285 225 l9 -22 l9 22Z"/></g>
+      <path d="M380 330 Q430 270 480 330 Q530 280 590 330 V380 H370Z" fill="#b9c48f"/>
+      <g class="place" data-place="eikenhart" tabindex="0" role="button" aria-label="Eikenhart"><circle cx="300" cy="185" r="26" fill="#1f3d2b" stroke="#c9a24a" stroke-width="3"/><path d="M300 172 a10 10 0 1 1 0.1 0 M297 182 h6 v12 h-6Z" fill="#c9a24a"/><text x="300" y="232">Eikenhart</text></g>
+      <g class="place" data-place="verzonken" tabindex="0" role="button" aria-label="Het Verzonken Woud"><ellipse cx="190" cy="230" rx="38" ry="20" fill="#1b2328"/><path class="ripple" d="M170 230 q20 -8 40 0" stroke="#4a5d66" fill="none" stroke-width="2"/><text x="190" y="268">Verzonken Woud</text></g>
+      <g class="place" data-place="kust" tabindex="0" role="button" aria-label="De Dauwkust"><circle cx="90" cy="300" r="16" fill="#f2c08a" stroke="#b8642a" stroke-width="3"/><text x="96" y="334">Dauwkust</text></g>
+      <g class="place" data-place="heuvels" tabindex="0" role="button" aria-label="De Glooiende Heuvels"><circle cx="470" cy="300" r="18" fill="#c7b25e" stroke="#7a2e1f" stroke-width="3"/><text x="470" y="290" dy="-24">Heuvels</text></g>
+      <g class="place" data-place="gilde" tabindex="0" role="button" aria-label="Het Runengilde"><path d="M490 60 h20 v40 h-20Z M486 60 l14 -18 l14 18Z" fill="#6f7f86" stroke="#2b2117" stroke-width="2"/><text x="500" y="122">Runengilde</text></g>
+      <g class="place" data-place="hart" tabindex="0" role="button" aria-label="Het Hart van de Vloed"><circle class="vortex" cx="160" cy="70" r="28" fill="none" stroke="#1b2328" stroke-width="6" stroke-dasharray="30 12"/><circle cx="160" cy="70" r="10" fill="#1b2328"/><text x="160" y="118">Hart van de Vloed</text></g>
+    </svg>
+    <div class="card mapinfo" id="mapinfo"><h3>Kies een plek</h3><p>Elke plek op de kaart hoort bij een deel van het verhaal.</p></div>
   </div>
 </div></section>
 
@@ -256,8 +316,8 @@
       <h3>De clan wordt geboren</h3>
       <div class="scene stars" aria-hidden="true" id="starscene"></div>
       <p>Onder de oude eik zwoeren ze een eed. Liora houdt wacht bij dageraad, Aeron in de middag, Elowen in de schemering en Roderik in de diepe nacht. Zo is er altijd iemand wakker.</p>
-      <p>Zo ontstond <b>Clan Eikenhart</b>, met één doel: het hart van de Zwarte Vloed vinden en daar het zaadje uit Elowen's ring planten. Dan groeit het verloren woud terug en verliest de Vloedheer zijn macht. Liora's amulet wijst de weg, Aeron's boog en Roderik's hamer houden hen in leven.</p>
-      <p><i>"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</i></p>
+      <p>Zo ontstond <b>de Getijdenwacht</b>: zij bewaken de getijden van de dag, en keren het tij van de vloed. Met één doel: het hart van de Zwarte Vloed vinden en daar het zaadje uit Elowen's ring planten. Dan groeit het verloren woud terug en verliest de Vloedheer zijn macht. Liora's amulet wijst de weg, Aeron's boog en Roderik's hamer houden hen in leven.</p>
+      <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
     </div>
   </article>
 
@@ -285,7 +345,7 @@
       <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 50%,#1d3a6e 0%,#0b1426 70%)"><span class="gem"></span></div>
       <p>Het derde kind uit Liora's visioen werd geboren met zo veel magie dat zijn ouders bang waren dat de Vloedheer hem zou vinden. De mentor in de grijze mantel bracht de baby naar een warm gezin in de glooiende heuvels, waar <b>Valerian Morgenster</b> opgroeide zonder te weten wie hij was. Roderik kende hem daar als kind al.</p>
       <p>Om zijn hals draagt hij een ketting van zijn echte moeder. Die houdt zijn kracht in toom, en op de sluiting staat hetzelfde teken als op Elowen's ring en Roderik's mes. Valerian is bang voor wat er gebeurt als die ketting ooit breekt.</p>
-      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig, loyaal en met het zwaard en de onderhandeling even sterk, werd hij de <b>leider van Clan Eikenhart</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
+      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig, loyaal en met het zwaard en de onderhandeling even sterk, werd hij de <b>leider van de Getijdenwacht</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
     </div>
   </article>
 
@@ -332,15 +392,15 @@
         <path fill="#1d2c33" d="M0 50 Q75 30 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z"/>
       </svg><span class="gem" style="background:#7ec46a;box-shadow:0 0 18px 6px #5aa84a;border-radius:50% 0;top:40%"></span></div>
       <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerian's kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
-      <p>Of het lukt? Dat wordt de eerste tocht van Clan Eikenhart. Die begint op Fable &amp; Fantasy.</p>
-      <p><i>"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</i></p>
+      <p>Of het lukt? Dat wordt de eerste tocht van de Getijdenwacht. Die begint op Fable &amp; Fantasy.</p>
+      <p><i>"Van dageraad tot diepe nacht, wij houden wacht."</i></p>
     </div>
   </article>
 </div></section>
 
 <section id="personages"><div class="wrap">
   <h2>De personages</h2>
-  <p class="sub">Per persoon: wie je bent, en een boodschappenlijst voor je kostuum. Vink af wat je al hebt. Dat wordt alleen op je eigen telefoon bewaard.</p>
+  <p class="sub">Tik op "Lees het verhaal" voor ieders eigen verhaal en voorbeeldportret, of op "Zo maak je het" voor een stappenplan. De boodschappenlijst kun je afvinken, dat wordt alleen op je eigen telefoon bewaard.</p>
   <div class="chars">
 
     <article class="char" style="--acc:#5b3a6e">
@@ -715,7 +775,7 @@
 
 <footer>
   <img src="crest.svg" alt="" width="48" height="58"><br>
-  Clan Eikenhart · Fable &amp; Fantasy · <a href="index.html">Naar de quiz</a>
+  De Getijdenwacht · Fable &amp; Fantasy · <a href="index.html">Naar de quiz</a>
 </footer>
 
 <script>
@@ -759,5 +819,7 @@ document.querySelectorAll('.check').forEach(ul => {
   });
 });
 </script>
+<dialog id="book" aria-label="Verhaalboek"><div class="bookin"></div></dialog>
+<script src="characters.js"></script>
 </body>
 </html>
