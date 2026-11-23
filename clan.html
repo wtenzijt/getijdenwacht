@@ -76,6 +76,9 @@
   @keyframes sway { 50% { transform:rotate(2.5deg); } }
   .petal { position:absolute; top:-10px; width:9px; height:9px; border-radius:0 70% 0 70%; animation:petal linear infinite; }
   @keyframes petal { to { transform:translate(30px, 110px) rotate(360deg); } }
+  .walker { animation:walk 9s linear infinite; }
+  @keyframes walk { to { transform:translateX(600px); } }
+  @keyframes goldglow { 50% { box-shadow:0 0 60px 30px #e8c35a; } }
   .gem { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#5aa8ff; transform:rotate(45deg); box-shadow:0 0 20px 8px #3d7fe0; animation:gem 2.5s ease-in-out infinite; }
   @keyframes gem { 50% { box-shadow:0 0 50px 22px #6fb3ff; background:#a8d4ff; } }
   .rune { opacity:.2; animation:rune 3s ease-in-out infinite; filter:drop-shadow(0 0 6px #9fd3ff); }
@@ -167,7 +170,7 @@
   </svg>
   <h1>Clan Eikenhart</h1>
   <p class="motto">"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</p>
-  <p class="note">Werkversie. Lennart schrijven we erbij zodra zijn quiz binnen is.</p>
+  <p class="note">Negen leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -176,7 +179,7 @@
   <div class="card">
     <ul>
       <li><b>Groen schild:</b> het laatste woud dat nog staat, ons thuis.</li>
-      <li><b>Gouden eik:</b> de oude eik Eikenhart, waaronder de clan is ontstaan.</li>
+      <li><b>Gouden eik:</b> de oude eik Eikenhart, waaronder de clan is ontstaan. Rowan droeg dit wapen al als baby, op een houten speld.</li>
       <li><b>Zon en maan:</b> wij houden wacht van dageraad tot diepe nacht. Er is altijd iemand wakker.</li>
       <li><b>Zilveren golven onder de wortels:</b> de Zwarte Vloed, die de eik nooit zal laten verdrinken.</li>
       <li><b>Kleuren:</b> bosgroen, goud en zilver. Iedereen draagt minstens één van die drie.</li>
@@ -190,14 +193,14 @@
     <span class="orb" aria-hidden="true"></span>
     <div><b>Dageraad</b><span>Valerian (Vincent)<br>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
     <div><b>Middag</b><span>Aeron (William)<br>Elara (Ilse)</span></div>
-    <div><b>Schemering</b><span>Elowen (Lotte)</span></div>
+    <div><b>Schemering</b><span>Elowen (Lotte)<br>Rowan (Lennart)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
   </div>
 </div></section>
 
 <section id="verhaal" style="background:var(--bg2)"><div class="wrap">
   <h2>Het verhaal</h2>
-  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels, een runenlezer en een fee één clan werden.</p>
+  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels, een runenlezer, een fee en een woudloper één clan werden.</p>
 
   <article class="chapter">
     <div class="num">I<small>HET WOUD</small></div>
@@ -269,7 +272,7 @@
         <svg class="rune" style="animation-delay:1.8s" viewBox="0 0 20 30" width="22" height="34"><path d="M4 28V2L10 10L16 2V28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
         <svg class="rune" style="animation-delay:2.4s" viewBox="0 0 20 30" width="22" height="34"><path d="M15 2L5 12L15 18L5 28" stroke="currentColor" stroke-width="2.5" fill="none"/></svg>
       </div>
-      <p>Toen de clan een week oud was, liep er bij dageraad een lange, stille elf het woud in: <b>Maelis Zilverwilg</b>, leerling van het Runengilde en bewaarder van een boek vol vergeten verhalen. Ze kwam samen met haar partner, op zoek naar antwoorden.</p>
+      <p>Toen de clan een week oud was, liep er bij dageraad een lange, stille elf het woud in: <b>Maelis Zilverwilg</b>, leerling van het Runengilde en bewaarder van een boek vol vergeten verhalen. Ze kwam samen met haar partner Rowan, op zoek naar antwoorden.</p>
       <p>In dat boek vond ze wat niemand wist. De Vloedheer is geen heer. Het is een oerwezen, een vergeten godheid die verdronk aan het begin van de tijd en nu de wereld met zich mee wil trekken. Maelis kent zijn <b>ware naam</b>. Wie die uitspreekt, kan het wezen binden, of juist helemaal wekken.</p>
       <p>Sindsdien lezen Maelis en Liora elke dageraad samen de tekenen: Liora in de schaduwen, Maelis in de runen. Maelis is slim en sluw, maar bang voor diep water. En de vraag die niemand hardop stelt: durft ze de naam uit te spreken als het moment komt?</p>
     </div>
@@ -297,11 +300,40 @@
     </div>
   </article>
 
-  <article class="chapter open">
-    <div class="num">IX<small>WORDT VERVOLGD</small></div>
+  <article class="chapter">
+    <div class="num">IX<small>DE SPELD</small></div>
     <div>
-      <h3>Nog één reiziger</h3>
-      <p>Het verhaal van Maelis' partner (Lennart) wordt geschreven zodra hij de quiz heeft ingevuld. En wie was de mentor in de grijze mantel, wiens teken op de ring, het mes en de ketting staat?</p>
+      <h3>De woudloper met de oude speld</h3>
+      <div class="scene forest" aria-hidden="true" style="background:linear-gradient(#9b5a7a,#2c3d22)"><svg viewBox="0 0 600 90" preserveAspectRatio="none">
+        <g fill="#0b120a"><path class="sway" d="M20 90 L55 15 L90 90Z"/><path class="sway" style="animation-delay:-2s" d="M150 90 L185 25 L220 90Z"/><path class="sway" style="animation-delay:-1s" d="M380 90 L420 10 L460 90Z"/><path class="sway" style="animation-delay:-3s" d="M520 90 L550 30 L580 90Z"/></g>
+        <circle class="walker" cx="0" cy="78" r="5" fill="#e8c35a"/>
+      </svg></div>
+      <p>De man die met Maelis meekwam, heet <b>Rowan Schaduwpad</b>. Hij werd als baby gevonden in het bos aan de rand van de heuvels, met maar één ding bij zich: een houten speld met een eik, een zon en een maan. Een houthakkersgezin voedde hem op, tot de Zwarte Vloed hun huis nam.</p>
+      <p>Toen Rowan het wapen van de clan zag, dat Liora uit een visioen had getekend, haalde hij zwijgend zijn speld tevoorschijn. Precies hetzelfde wapen. Alleen is zijn speld veel ouder dan de clan.</p>
+      <p>Rowan is een eenling, slim, sluw en koppig. Met zijn schaduwmagie sluipt hij weg om nieuwe paden te ontdekken, en niemand merkt dat hij weg is. Met Aeron heeft hij een vaste rivaliteit: wie is de beste verkenner? Aeron gaat luid op avontuur, Rowan stil en alleen. Stiekem respecteren ze elkaar. Hij houdt wacht in de schemering naast Elowen, en 's avonds kookt hij voor de hele clan.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">X<small>DE MENTOR</small></div>
+    <div>
+      <h3>Wie de mentor was</h3>
+      <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 100%,#c9a24a 0%,#2c3d22 45%,#10170f 80%)"><span class="gem" style="background:#e8c35a;box-shadow:0 0 30px 12px #c9a24a;border-radius:50%;transform:none;animation-name:goldglow"></span></div>
+      <p>Die nacht legden ze alles naast elkaar onder de oude eik: Elowen's ring, Roderik's mes, Valerian's ketting en Rowan's speld. Op alle vier stond hetzelfde teken. Toen begon de eik te gloeien.</p>
+      <p>De mentor in de grijze mantel was <b>Eikenhart zelf</b>, de geest van de oude eik. Lang geleden zag hij de Zwarte Vloed aankomen. Hij liep door de wereld als oude man en redde één voor één de kinderen die het laatste woud ooit zouden verdedigen. Rowan's speld is gesneden uit zijn eigen hout. De clan heeft elkaar niet toevallig gevonden. Ze waren al die tijd voor elkaar bestemd.</p>
+    </div>
+  </article>
+
+  <article class="chapter">
+    <div class="num">XI<small>DE TOCHT</small></div>
+    <div>
+      <h3>De eerste tocht</h3>
+      <div class="scene waves" aria-hidden="true" style="background:#0c1418"><svg viewBox="0 0 1200 90" preserveAspectRatio="none">
+        <path fill="#1d2c33" d="M0 50 Q75 30 150 50 T300 50 T450 50 T600 50 T750 50 T900 50 T1050 50 T1200 50 V90 H0Z"/>
+      </svg><span class="gem" style="background:#7ec46a;box-shadow:0 0 18px 6px #5aa84a;border-radius:50% 0;top:40%"></span></div>
+      <p>Nu weten ze wat ze moeten doen. <b>Liora</b> en <b>Maelis</b> lezen bij dageraad de weg naar het hart van de vloed. <b>Rowan</b> verkent het pad. <b>Aeron</b> en <b>Roderik</b> vechten zich erdoorheen. <b>Elara</b> houdt Valerian's kracht in balans, en <b>Valerian</b> laat zijn ketting los om het zwarte water open te breken. Dan spreekt <b>Maelis</b> de ware naam uit, en plant <b>Elowen</b> het laatste zaadje.</p>
+      <p>Of het lukt? Dat wordt de eerste tocht van Clan Eikenhart. Die begint op Fable &amp; Fantasy.</p>
+      <p><i>"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</i></p>
     </div>
   </article>
 </div></section>
@@ -467,7 +499,28 @@
         <p style="font-size:15px;color:var(--muted)">Ilse schildert zelf: diadeem, staf en make-up. Houd de staf licht en zonder scherpe punten, en vervoer hem ingepakt.</p>
       </details>
     </article>
-    <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Lennart</div><h3>Reiziger</h3><p class="tag">Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
+    <article class="char" style="--acc:#3b3a2a">
+      <div class="sigil" aria-hidden="true">R</div>
+      <div class="who">Lennart</div>
+      <h3>Rowan Schaduwpad</h3>
+      <p class="tag">Woudloper, verkenner en spoorzoeker. Het mysterie van de paden.</p>
+      <ul><li>Twee dolken, schaduwmagie en een slimme vechtstijl</li><li>Als baby gevonden met een houten speld met het wapen van Eikenhart</li><li>Rivaal van Aeron, partner van Maelis, kok van de clan</li><li>Zwakte: woede</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="lennart">
+          <li>Linnen tuniek in mosgroen of zwart</li>
+          <li>Bruine of zwarte broek en laarzen</li>
+          <li>Bruin leren vest of jerkin</li>
+          <li>Riem met tasjes, plus een houten lepel en kruidenzakjes</li>
+          <li>Foam onderarmbeschermers en schouderstuk met bladmotief, zelf maken</li>
+          <li>Kunstbladeren en takjes op schouders en riem</li>
+          <li>Optioneel: korte mosgroene kap of col</li>
+          <li>Twee LARP-dolken van latex in leren scheden (bot, geen metaal)</li>
+          <li>Houten schijfje met het clanwapen, zelf schilderen (zijn speld)</li>
+          <li>Make-up: camouflagestrepen, donkere schaduw, vuil, eventueel een bladpatroon</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Lennart kan met foam en verf werken, dus het pantser en de speld maakt hij zelf. Het clanwapen kun je bovenaan downloaden.</p>
+      </details>
+    </article>
   </div>
 </div></section>
 
@@ -540,6 +593,7 @@
       <tr><td>Mantel met kap</td><td>William</td><td>€60 (Battlemerchant)</td><td>Wollen deken of stof plus een patroon, of kringloop</td></tr>
       <tr><td>Leren onderarmbeschermers</td><td>Chrystel, William, Rick</td><td>€14 tot €35</td><td>Zelf maken van leerresten of EVA-foam</td></tr>
       <tr><td>Leren riemtas</td><td>Lotte, Chrystel, Rick</td><td>€45</td><td>Oude leren tasjes van de kringloop</td></tr>
+      <tr><td>Latex dolken</td><td>Lennart (twee), Rick (één)</td><td>wisselt</td><td>Tweedehands LARP-dolken</td></tr>
       <tr><td>Latex zwaard</td><td>William, Vincent</td><td>vanaf ca. €78</td><td>Tweedehands LARP-zwaard</td></tr>
       <tr><td>Latex strijdhamer</td><td>Rick</td><td>ca. €104 (Epic Armoury)</td><td>Tweedehands LARP-hamer</td></tr>
       <tr><td>Nepmaliën</td><td>William, Rick</td><td>wisselt</td><td>Breien met stug grijs garen en zilververf (gratis patroon "Chainmail Coif" op Ravelry)</td></tr>
