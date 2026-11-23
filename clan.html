@@ -74,6 +74,8 @@
   .forest svg { width:100%; }
   .forest .sway { transform-origin:bottom center; transform-box:fill-box; animation:sway 5s ease-in-out infinite; }
   @keyframes sway { 50% { transform:rotate(2.5deg); } }
+  .gem { position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px; background:#5aa8ff; transform:rotate(45deg); box-shadow:0 0 20px 8px #3d7fe0; animation:gem 2.5s ease-in-out infinite; }
+  @keyframes gem { 50% { box-shadow:0 0 50px 22px #6fb3ff; background:#a8d4ff; } }
   .rune { opacity:.2; animation:rune 3s ease-in-out infinite; filter:drop-shadow(0 0 6px #9fd3ff); }
   @keyframes rune { 50% { opacity:1; } }
   .ember { background:linear-gradient(#1b1210, #3b1e14); }
@@ -163,7 +165,7 @@
   </svg>
   <h1>Clan Eikenhart</h1>
   <p class="motto">"Van dageraad tot diepe nacht, Eikenhart houdt wacht."</p>
-  <p class="note">Werkversie. Vincent en Lennart schrijven we erbij zodra hun quiz binnen is.</p>
+  <p class="note">Werkversie. Lennart schrijven we erbij zodra zijn quiz binnen is.</p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -184,7 +186,7 @@
   <p class="sub">Elk lid hoort bij een eigen moment van de dag. Samen bewaken ze het woud de klok rond.</p>
   <div class="cycle" aria-label="De vier wachten van de dag">
     <span class="orb" aria-hidden="true"></span>
-    <div><b>Dageraad</b><span>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
+    <div><b>Dageraad</b><span>Valerian (Vincent)<br>Liora (Chrystel)<br>Maelis (Thirsa)</span></div>
     <div><b>Middag</b><span>Aeron (William)</span></div>
     <div><b>Schemering</b><span>Elowen (Lotte)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
@@ -193,7 +195,7 @@
 
 <section id="verhaal" style="background:var(--bg2)"><div class="wrap">
   <h2>Het verhaal</h2>
-  <p class="sub">Hoe een elf, twee pleegzussen, een smid uit de heuvels en een runenlezer één clan werden.</p>
+  <p class="sub">Hoe drie gescheiden kinderen, een pleegzus, een smid uit de heuvels en een runenlezer één clan werden.</p>
 
   <article class="chapter">
     <div class="num">I<small>HET WOUD</small></div>
@@ -271,12 +273,22 @@
     </div>
   </article>
 
-  <article class="chapter open">
-    <div class="num">VII<small>WORDT VERVOLGD</small></div>
+  <article class="chapter">
+    <div class="num">VII<small>HET KIND</small></div>
     <div>
-      <h3>Nog twee reizigers</h3>
-      <p>Het verloren derde kind uit Liora's visioen (Vincent) is nog onderweg, net als het verhaal van Maelis' partner (Lennart). Wie de mentor in de grijze mantel was en wat het teken op het mes betekent, ontdekken we misschien dan ook.</p>
-      <p>Hun hoofdstuk wordt geschreven zodra zij de quiz hebben ingevuld.</p>
+      <h3>Het derde kind</h3>
+      <div class="scene" aria-hidden="true" style="background:radial-gradient(circle at 50% 50%,#1d3a6e 0%,#0b1426 70%)"><span class="gem"></span></div>
+      <p>Het derde kind uit Liora's visioen werd geboren met zo veel magie dat zijn ouders bang waren dat de Vloedheer hem zou vinden. De mentor in de grijze mantel bracht de baby naar een warm gezin in de glooiende heuvels, waar <b>Valerian Morgenster</b> opgroeide zonder te weten wie hij was. Roderik kende hem daar als kind al.</p>
+      <p>Om zijn hals draagt hij een ketting van zijn echte moeder. Die houdt zijn kracht in toom, en op de sluiting staat hetzelfde teken als op Elowen's ring en Roderik's mes. Valerian is bang voor wat er gebeurt als die ketting ooit breekt.</p>
+      <p>Toen hij Eikenhart binnenliep, herkende Liora zijn gezicht, eindelijk uit de schaduw. Twee broers en een zus, voor het eerst samen. Valerian zocht een thuis en vond een familie. Rechtvaardig, loyaal en met het zwaard en de onderhandeling even sterk, werd hij de <b>leider van Clan Eikenhart</b>. Alleen zijn honger naar meer, meer macht en meer zekerheid, kan hem nog in de weg staan.</p>
+    </div>
+  </article>
+
+  <article class="chapter open">
+    <div class="num">VIII<small>WORDT VERVOLGD</small></div>
+    <div>
+      <h3>Nog één reiziger</h3>
+      <p>Het verhaal van Maelis' partner (Lennart) wordt geschreven zodra hij de quiz heeft ingevuld. En wie was de mentor in de grijze mantel, wiens teken op de ring, het mes en de ketting staat?</p>
     </div>
   </article>
 </div></section>
@@ -397,7 +409,29 @@
       </details>
     </article>
 
-    <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Vincent</div><h3>Het derde kind</h3><p class="tag">Broer van Aeron en Liora. Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
+    <article class="char" style="--acc:#1d3a6e">
+      <div class="sigil" aria-hidden="true">V</div>
+      <div class="who">Vincent</div>
+      <h3>Valerian Morgenster</h3>
+      <p class="tag">Tovenaar, leider van de clan. De epische held.</p>
+      <ul><li>Het verloren derde kind, broer van Aeron en Liora</li><li>Natuurmagie, zwaard en een scherpe onderhandelaar</li><li>Zijn ketting houdt een kracht in toom waar hij zelf bang voor is</li><li>Zwakte: hebzucht</li></ul>
+      <details><summary>Kostuum: boodschappenlijst</summary>
+        <ul class="check" data-who="vincent">
+          <li>Ivoorwit hemd met wijde mouwen</li>
+          <li>Donkerbruine broek en bruine laarzen</li>
+          <li>Lange diepblauwe fluwelen mantel of jas</li>
+          <li>Brede bruine leren riem</li>
+          <li>Leren vest of onderarmbeschermers</li>
+          <li>Eén schouderstuk van foam, zelf zilver of goud verven</li>
+          <li>Ketting met grote blauwe steen (zijn belangrijkste onderdeel)</li>
+          <li>Een paar ringen</li>
+          <li>Nep-tattoos: ranken op handen, pols en nek</li>
+          <li>LARP-zwaard van latex (geen metaal)</li>
+          <li>Een beetje make-up: wat schaduw</li>
+        </ul>
+        <p style="font-size:15px;color:var(--muted)">Hij draagt een bril: gewoon ophouden. Een ronde of ouderwetse bril past juist goed bij een tovenaar.</p>
+      </details>
+    </article>
     <article class="char unknown"><div class="sigil" aria-hidden="true">?</div><div class="who">Lennart</div><h3>Reiziger</h3><p class="tag">Wacht op zijn quiz.</p><p><a href="index.html">Vul de quiz in</a></p></article>
   </div>
 </div></section>
@@ -471,7 +505,7 @@
       <tr><td>Mantel met kap</td><td>William</td><td>€60 (Battlemerchant)</td><td>Wollen deken of stof plus een patroon, of kringloop</td></tr>
       <tr><td>Leren onderarmbeschermers</td><td>Chrystel, William, Rick</td><td>€14 tot €35</td><td>Zelf maken van leerresten of EVA-foam</td></tr>
       <tr><td>Leren riemtas</td><td>Lotte, Chrystel, Rick</td><td>€45</td><td>Oude leren tasjes van de kringloop</td></tr>
-      <tr><td>Latex zwaard</td><td>William</td><td>vanaf ca. €78</td><td>Tweedehands LARP-zwaard</td></tr>
+      <tr><td>Latex zwaard</td><td>William, Vincent</td><td>vanaf ca. €78</td><td>Tweedehands LARP-zwaard</td></tr>
       <tr><td>Latex strijdhamer</td><td>Rick</td><td>ca. €104 (Epic Armoury)</td><td>Tweedehands LARP-hamer</td></tr>
       <tr><td>Nepmaliën</td><td>William, Rick</td><td>wisselt</td><td>Breien met stug grijs garen en zilververf (gratis patroon "Chainmail Coif" op Ravelry)</td></tr>
     </table></div>
