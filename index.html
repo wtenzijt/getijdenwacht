@@ -224,6 +224,7 @@
   .hotlist { padding-left:22px; margin-top:12px; }
   .hotlist li { margin:5px 0; padding:4px 6px; border-radius:6px; transition:background .3s; }
   .hotlist li.on { background:#e8c35a66; }
+  .songplayer { width:100%; height:240px; border:0; border-radius:10px; margin:6px 0 10px; background:#1b1712; }
   .song { columns:2 260px; column-gap:28px; }
   .verse { break-inside:avoid; margin:0 0 14px; padding:8px 10px; border-radius:8px; transition:background .4s, transform .4s; }
   .verse h4 { font-family:Cinzel, serif; font-size:14px; color:var(--red); margin:0 0 4px; }
@@ -260,6 +261,7 @@
   <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
   <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
   <p class="count" id="count"></p>
+  <p style="opacity:0;animation:fadeUp 1s 4.2s forwards;margin-top:14px"><a class="btn" href="#lied">Luister naar ons clanlied</a></p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -771,7 +773,8 @@
 
   <div class="card" style="margin-top:18px" id="lied">
     <h3>Het Lied van de Getijden</h3>
-    <p class="hint">Langzaam, in de maat van een oud volksliedje (6/8). Iedereen zingt het refrein mee, de coupletten over de wachten zingen de leden van die wacht. Gitaar: couplet Am, F, C, G. Refrein F, C, G, Am.</p>
+    <iframe class="songplayer" src="https://suno.com/embed/245ecaac-1038-4ec2-9870-24351568f363" title="Het Lied van de Getijden" loading="lazy" allow="autoplay; encrypted-media"></iframe>
+    <p class="hint">Werkt de speler niet? <a href="https://suno.com/s/h1I96p8S1ZZ0epOV" style="color:var(--red)">Luister het lied op Suno</a>. Lees hieronder mee, of tik op de meezingknop zodat het couplet oplicht dat nu klinkt.</p>
     <div class="song">
       <div class="verse"><h4>Couplet 1: De eik</h4><p>Diep in het woud waar de oude eik staat,<br>waar elk blad fluistert en de wind nooit gaat,<br>daar brandt ons vuur in de schemering,<br>daar zingen wij van wat ons ooit verging.</p></div>
       <div class="verse refrein"><h4>Refrein <span>(Allemaal)</span></h4><p>Van dageraad tot diepe nacht,<br>wij houden wacht, wij houden wacht.<br>Zolang de eik zijn bladeren draagt,<br>is er een wacht die nooit versaagt.</p></div>
