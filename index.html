@@ -94,7 +94,6 @@ const S = [
   {id:'angst', type:'one', l:'Waar ben je bang voor?', other:1, o:['Vuur','Diep water','Duisternis','Alleen zijn','Spinnen','Vergeten worden','Mijn eigen kracht','Hoogtes']},
   {id:'geheim', type:'area', l:'Welk geheim draagt je personage mee?', h:'mag gek, duister of grappig zijn'},
   {id:'voorwerp', type:'text', l:'Welk voorwerp heb je altijd bij je?', p:'bijv. de ring van mijn moeder, een gebroken zwaard'},
-  {id:'dier', type:'one', l:'Heb je een dierlijke metgezel?', other:1, o:['Geen','Raaf','Wolf','Uil','Vos','Kat','Paard','Klein draakje','Hert','Slang','Vuurvliegjes']},
   {id:'inspiratie', type:'text', l:'Welke personages uit films, boeken of games spreken je aan?'},
  ]},
  { t:'Magie en wapens', i:'Hoe verdedig je jezelf en de clan?', q:[
@@ -109,23 +108,12 @@ const S = [
   {id:'extras', type:'many', max:4, l:'Welke extra\'s wil je?', h:'max 4', o:['Puntoren','Vleugels','Mantel met kap','Hoorns','Kroon of diadeem','Gezichtsverf of runen','Bijzondere lenzen','Pruik of vlechten','Sieraden','Pantserdelen','Riem met tasjes','Nep-tattoos']},
   {id:'makeup', type:'one', l:'Hoe sta je tegenover make-up?', o:['Liever niks','Een beetje mag','Alles, maak me onherkenbaar']},
   {id:'comfort', type:'one', l:'Comfort of plaatje?', o:['Comfort boven alles','Een goede balans','Plaatje gaat voor, ook als het knelt']},
-  {id:'budget', type:'one', l:'Je budget voor het kostuum', o:['Tot €50','€50 tot €150','€150 tot €300','Meer dan €300']},
   {id:'skills', type:'many', l:'Wat kun je zelf?', h:'kies alles wat klopt', o:['Naaien met de hand','Ik heb een naaimachine','Werken met foam en lijmpistool','Schilderen en verven','Ik ken iemand die dit kan','Twee linkerhanden']},
-  {id:'tijdkostuum', type:'one', l:'Hoeveel tijd wil je erin steken?', o:['Een avondje','Een paar weekenden','Ik begin vandaag']},
   {id:'kast', type:'area', l:'Wat heb je al liggen dat bruikbaar is?', h:'laarzen, mantel, riem, sieraden...'},
   {id:'rekening', type:'text', l:'Moeten we ergens rekening mee houden?', p:'bijv. bril, allergie voor latex of make-up, slecht ter been'},
  ]},
- { t:'De clan', i:'Samen bouwen we de familie: wapen, naam en verhaal.', q:[
-  {id:'clantype', type:'one', l:'Wat voor clan zijn we?', other:1, o:['Woudclan','Bergclan','Zeevaarders','Nomaden','Verbannen ridders','Orde van magiërs','Dievengilde met een erecode','Wachters van een oud geheim']},
-  {id:'waarden', type:'many', max:2, l:'Waar staat de clan voor?', h:'kies er 2', o:['Loyaliteit','Vrijheid','Eer','Kennis','Familie','De natuur','Feest en plezier','Bescherming van de zwakken','Avontuur']},
-  {id:'wapendier', type:'one', l:'Welk dier hoort op het familiewapen?', other:1, o:['Wolf','Beer','Hert','Uil','Raaf','Draak','Leeuw','Vos','Eenhoorn','Everzwijn','Adelaar','Slang']},
-  {id:'symbool', type:'one', l:'En welk symbool?', o:['Boom','Maan','Zon','Ster','Zwaard','Kroon','Berg','Golf','Vlam','Sleutel','Roos']},
-  {id:'vijand', type:'one', l:'Wie is de vijand van de clan?', other:1, o:['Een duistere heerser','Een rivaliserende clan','Een eeuwenoude vloek','Een draak','Een verrader uit eigen rijen','De tijd zelf']},
+ { t:'Het laatste woord', i:'Bijna klaar! De clan zelf (naam, wapen en verhaal) verzinnen we samen op basis van ieders antwoorden.', q:[
   {id:'band', type:'area', l:'Wat is jouw band met de anderen in de groep?', h:'noem gerust namen, bijv. "jeugdvriend van Tom, rivaal van Lisa"'},
-  {id:'clannaam', type:'text', l:'Ideeën voor de clannaam?'},
-  {id:'motto', type:'text', l:'Ideeën voor een motto of strijdkreet?'},
- ]},
- { t:'Het laatste woord', i:'Bijna klaar!', q:[
   {id:'personagenaam', type:'text', l:'Heb je al een naam voor je personage?', p:'laat leeg, dan verzinnen wij er een'},
   {id:'type', type:'one', l:'Wat voor personage wil je zijn in het verhaal?', o:['De epische held','De comic relief','Het tragische personage','Het mysterie']},
   {id:'moet', type:'area', l:'Wat moet er absoluut in je personage zitten?'},
@@ -181,11 +169,11 @@ function summary() {
 function renderEnd() {
   const txt = summary();
   card.innerHTML = `<h2>Je personage is klaar!</h2>
-    <p class="intro">Kopieer je antwoorden en plak ze in de groepsapp. Als iedereen klaar is, maken we er één verhaal van met personages, familiewapen en cosplaytips.</p>
+    <p class="intro">Kopieer je antwoorden en plak ze in de groepsapp. Als iedereen klaar is, maken we er één verhaal van met personages, familiewapen en cosplaytips. Vult iemand anders op dit apparaat in? Kopieer eerst, en tik dan op Volgende persoon.</p>
     <div class="nav" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="copy">Kopieer mijn antwoorden</button>${navigator.share ? '<button class="btn ghost" id="share">Delen</button>' : ''}</div>
     <p class="err" id="err" role="status"></p>
     <pre id="out">${esc(txt)}</pre>
-    <div class="nav"><button class="btn ghost" id="prev">Terug</button><button class="btn ghost" id="reset">Opnieuw beginnen</button></div>`;
+    <div class="nav"><button class="btn ghost" id="prev">Terug</button><button class="btn ghost" id="reset">Volgende persoon</button></div>`;
   window.scrollTo(0, 0);
 }
 
@@ -218,7 +206,7 @@ card.addEventListener('click', async e => {
     try { await navigator.clipboard.writeText(txt); err.textContent = 'Gekopieerd! Plak het nu in de groepsapp.'; }
     catch { getSelection().selectAllChildren(document.getElementById('out')); err.textContent = 'Kopiëren lukte niet automatisch. De tekst is geselecteerd, kopieer hem handmatig.'; }
   } else if (b.id === 'share') { try { await navigator.share({ text: summary() }); } catch {} }
-  else if (b.id === 'reset' && confirm('Alle antwoorden wissen?')) { A = {}; save(); cur = 0; render(); }
+  else if (b.id === 'reset' && confirm('Heb je je antwoorden gekopieerd? Ze worden nu gewist zodat de volgende persoon kan beginnen.')) { A = {}; save(); cur = 0; render(); }
 });
 
 render();
