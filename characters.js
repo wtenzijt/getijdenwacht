@@ -129,6 +129,9 @@ const PLACES = {
   kust: { t:'De Dauwkust', p:'Waar het woud de zee raakte. Door het zwarte tij verdwenen.', who:['chrystel'] },
   heuvels: { t:'De Glooiende Heuvels', p:'Smidsen, houthakkers, een warm gezin en een vossenhol. Vier leden van de clan komen hier vandaan.', who:['rick','vincent','ilse','lennart'] },
   gilde: { t:'Het Runengilde', p:'Torens vol perkament en vergeten kennis. Hier vond Maelis het boek.', who:['thirsa'] },
+  moeras: { t:'Het Moeras van Fluisteringen', p:'Mist, stemmen die je naam roepen en een vloer van slangen. Een van de drie routes naar het meer. Hier vond Rowan het Wortelpad.', who:['lennart'] },
+  kam: { t:'De Bergkam der Winden', p:'Besneeuwde toppen, een grot met een stem die liegt en het nest van de reuzenadelaars. Aerons route naar het meer.', who:['william'] },
+  rivier: { t:'De Zwarte Rivier', p:'De snelste weg naar het meer, maar over diep water. Langs de oever ligt een verdronken dorp met een oude smidse.', who:['rick'] },
   hart: { t:'Het Hart van de Vloed', p:'Diep onder het zwarte water slaapt het oerwezen. Hier moet het zaadje geplant worden. Het doel van de eerste tocht.', who:[] },
 };
 
@@ -301,7 +304,9 @@ const info = document.getElementById('mapinfo');
 function showPlace(key) {
   const pl = PLACES[key];
   document.querySelectorAll('.place').forEach(g => g.classList.toggle('on', g.dataset.place === key));
-  info.innerHTML = `<h3>${esc(pl.t)}</h3><p>${esc(pl.p)}</p>${pl.who.length ? '<div class="cardbtns">' + pl.who.map(id => `<button class="btn" data-open="${id}" style="background:${CH[id].acc}">${esc(CH[id].naam.split(' ')[0])} (${esc(CH[id].wie)})</button>`).join('') + '</div>' : '<p><i>Hier eindigt het verhaal... of begint het.</i></p>'}`;
+  document.querySelectorAll('.route').forEach(r => r.classList.toggle('on', r.classList.contains('route-' + key)));
+  const adv = ['hart', 'moeras', 'kam', 'rivier'].includes(key) ? '<a class="btn ghost" href="#avontuur">Speel het avontuur</a>' : '';
+  info.innerHTML = `<h3>${esc(pl.t)}</h3><p>${esc(pl.p)}</p>${pl.who.length ? '<div class="cardbtns">' + pl.who.map(id => `<button class="btn" data-open="${id}" style="background:${CH[id].acc}">${esc(CH[id].naam.split(' ')[0])} (${esc(CH[id].wie)})</button>`).join('') + '</div>' : '<p><i>Hier eindigt het verhaal... of begint het.</i></p>'}<div class="cardbtns">${adv}</div>`;
 }
 document.querySelectorAll('.place').forEach(g => {
   g.addEventListener('click', () => showPlace(g.dataset.place));
