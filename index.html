@@ -6,6 +6,9 @@
 <title>De Getijdenwacht</title>
 <meta name="description" content="Het verhaal, de personages en de cosplaygids van de Getijdenwacht voor Fable & Fantasy.">
 <link rel="icon" href="img/embleem.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<meta name="theme-color" content="#10170f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
@@ -108,6 +111,11 @@
   .check label { display:flex; gap:8px; align-items:flex-start; cursor:pointer; }
   .check input { margin-top:6px; accent-color:var(--red); }
   .check input:checked + span { text-decoration:line-through; color:var(--muted); }
+  .prog { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; margin:10px 0 6px; }
+  .progbar { flex:1 1 120px; height:10px; border-radius:6px; background:#d6c39b88; overflow:hidden; }
+  .progbar span { display:block; height:100%; width:0; background:var(--acc, var(--green)); transition:width .4s; }
+  .progtxt { font-size:14px; color:var(--muted); }
+  .progshare { font-size:13px; padding:6px 12px; border:1px solid var(--line); cursor:pointer; }
 
   /* Guide */
   .card { background:var(--card); color:var(--ink); border-radius:10px; padding:22px 20px; margin:0 0 18px; box-shadow:0 10px 30px #0007; }
@@ -217,6 +225,8 @@
   .spot.on { background:var(--gold2); color:var(--ink); animation:none; transform:scale(1.2); }
   @keyframes ping { 0% { box-shadow:0 0 0 0 #e8c35acc; } 80%, 100% { box-shadow:0 0 0 12px #e8c35a00; } }
   .hotlist { padding-left:22px; margin-top:12px; }
+  .omen { font-style:italic; max-width:560px; margin:6px auto 0; opacity:0; animation:fadeUp 1s 4s forwards; }
+  .omen b { font-style:normal; color:var(--gold2); }
   .hotlist li { margin:5px 0; padding:4px 6px; border-radius:6px; transition:background .3s; }
   .hotlist li.on { background:#e8c35a66; }
   .players { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
@@ -240,6 +250,11 @@
   .pskip { display:flex; gap:6px; }
   .pskip button { width:38px; height:38px; border-radius:50%; background:#ffffff14; }
   .pskip button:hover { background:#ffffff2a; }
+  .pskip .plyr[aria-expanded="true"] { background:var(--gold); color:#10170f; }
+  .plyrics { grid-column:1 / -1; max-height:340px; overflow-y:auto; padding:12px 14px; border-radius:10px; background:#0006; columns:2 240px; column-gap:24px; font-size:16px; line-height:1.5; }
+  .plyrics h4 { font-family:Cinzel, serif; font-size:13px; color:var(--gold2); margin:0 0 2px; }
+  .plyrics div, .plyrics p { margin:0 0 12px; break-inside:avoid; }
+  .plyrics a { color:var(--gold2); }
   .album { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px; }
   .album li { display:flex; align-items:center; border:1px solid var(--line); border-radius:10px; background:#fff8e8; transition:background .3s, border-color .3s; }
   .album li.on { background:#e8c35a55; border-color:var(--gold); }
@@ -316,6 +331,7 @@
   <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
   <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
   <p class="count" id="count"></p>
+  <p class="note omen" id="omen"></p>
   <p style="opacity:0;animation:fadeUp 1s 4.2s forwards;margin-top:14px"><a class="btn" href="#album">Luister naar ons album</a></p>
 </header>
 
@@ -833,8 +849,9 @@
     <div class="player">
       <button class="pp" aria-label="Afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       <div class="pinfo"><b class="ptitle">Kies een nummer</b><span class="psub">of druk op play voor het hele album</span></div>
-      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="plyr" aria-label="Liedtekst tonen" aria-expanded="false" title="Liedtekst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zM4 9h16v2H4zM4 13h10v2H4zM4 17h10v2H4zM17 13v6.2a2.5 2.5 0 1 0 2 2.4V15h2v-2z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
       <div class="pline"><span class="pcur">0:00</span><input type="range" class="pbar" min="0" max="1000" value="0" aria-label="Voortgang"><span class="pdur">0:00</span></div>
+      <div class="plyrics" hidden></div>
       <audio preload="none"></audio>
     </div>
     <ol class="album">
@@ -854,8 +871,9 @@
     <div class="player">
       <button class="pp" aria-label="Afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
       <div class="pinfo"><b class="ptitle">Kies een nummer</b><span class="psub">of druk op play voor het hele album</span></div>
-      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="plyr" aria-label="Liedtekst tonen" aria-expanded="false" title="Liedtekst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v2H4zM4 9h16v2H4zM4 13h10v2H4zM4 17h10v2H4zM17 13v6.2a2.5 2.5 0 1 0 2 2.4V15h2v-2z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
       <div class="pline"><span class="pcur">0:00</span><input type="range" class="pbar" min="0" max="1000" value="0" aria-label="Voortgang"><span class="pdur">0:00</span></div>
+      <div class="plyrics" hidden></div>
       <audio preload="none"></audio>
     </div>
     <ol class="album">
@@ -869,6 +887,17 @@
       <li data-who="lennart" data-src="audio/2-08-wortel-en-doorn.mp3"><button class="tr"><span class="nr">8</span><span class="tt"><b>Wortel en Doorn</b><span>Rowan (Lennart). De woudloper met de houten speld en twee messen, stil in het woud en warm bij het vuur.</span></span></button><a class="dl" href="audio/2-08-wortel-en-doorn.mp3" download aria-label="Download Wortel en Doorn" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
       <li data-src="audio/2-09-middag-en-schemering.mp3"><button class="tr"><span class="nr">9</span><span class="tt"><b>Middag en Schemering</b><span>Het grote rivalenduet. Licht tegen schaduw, boog tegen mes, tot ze merken dat ze samen de hele wacht zijn.</span></span></button><a class="dl" href="audio/2-09-middag-en-schemering.mp3" download aria-label="Download Middag en Schemering" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
     </ol>
+  </div>
+
+  <div class="card" style="margin-top:18px" id="offline">
+    <h3>Zet de site op je telefoon</h3>
+    <p>Op een druk evenement is het netwerk vaak slecht. Zet de site daarom als app op je beginscherm en bewaar de muziek. Dan werkt alles ook zonder internet: verhaal, kaart, avontuur, kostuums en beide albums.</p>
+    <ol class="steps">
+      <li><b>iPhone:</b> open de site in Safari, tik op het deelicoon en kies "Zet op beginscherm".</li>
+      <li><b>Android:</b> open de site in Chrome, tik op de drie puntjes en kies "Toevoegen aan startscherm" of "App installeren".</li>
+      <li>Tik hieronder op de knop om alle 15 nummers op te slaan (ongeveer 70 MB, doe het op wifi).</li>
+    </ol>
+    <p><button class="btn" id="savemusic" style="border:none;cursor:pointer">Bewaar de muziek offline</button> <span id="savestatus" class="hint"></span></p>
   </div>
 
   <div class="card" style="margin-top:18px" id="lied">
@@ -978,10 +1007,11 @@
       <tr><th>Wat</th><th>Aantal</th><th>Voor wie</th></tr>
       <tr><td>Puntoren</td><td>5 paar</td><td>Lotte, Chrystel, William, Thirsa, Ilse</td></tr>
       <tr><td>Pros-Aide huidlijm en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
-      <tr><td>Recurvebogen, bijvoorbeeld Discovery 100 (Decathlon, ca. €28 per stuk)</td><td>3</td><td>Lotte, Chrystel, William</td></tr>
-      <tr><td>PVC-buis van 1,50 m en koord voor een zelfgemaakte longbow</td><td>1</td><td>Thirsa</td></tr>
+      <tr><td>Korte recurveboog Discovery 100 (Decathlon, €27,99)</td><td>1</td><td>Lotte</td></tr>
+      <tr><td>Recurveboog Core Shift Club (Decathlon, €74,99 per stuk): 62 inch voor Chrystel, 68 inch voor William</td><td>2</td><td>Chrystel, William</td></tr>
+      <tr><td>PVC-buis van 1,60 m en koord voor een zelfgemaakte longbow</td><td>1</td><td>Thirsa</td></tr>
       <tr><td>LARP-pijlen met zachte kop</td><td>12 (3 per boog)</td><td>De vier boogschutters</td></tr>
-      <tr><td>Epic Armoury Royal Elf Sword 85 cm en Footman Sword 85 cm, met 2 leren zwaardlussen</td><td>2</td><td>William, Vincent</td></tr>
+      <tr><td>Twee latex zwaarden met leren zwaardlussen: 90 tot 100 cm voor William, 100 tot 110 cm voor Vincent</td><td>2</td><td>William, Vincent</td></tr>
       <tr><td>Epic Armoury Warhammer 85 cm met leren hamerlus</td><td>1</td><td>Rick</td></tr>
       <tr><td>Epic Armoury RFB Knight Dagger 40 cm met leren dolkhouder</td><td>3</td><td>Lennart (2), Rick (1)</td></tr>
       <tr><td>Nepmaliën of maliënkraag</td><td>2</td><td>William, Rick</td></tr>
@@ -1045,16 +1075,35 @@
     <p>Een startpunt, geen verplichting. Bij de bogen staat steeds de goedkoopste optie van het goede type, want versieren doen jullie zelf. Prijzen gezien in november 2026.</p>
     <div class="tablewrap"><table class="vast">
       <tr><th>Wie</th><th>Wapen</th><th>Suggestie</th><th>Versiering</th><th>Zo draag je het</th></tr>
-      <tr><td><b>Lotte</b></td><td>Schemerzang</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen met ronde kop</td><td>Paars verven, 6 foam bladeren op de uiteinden en het middenstuk, greep in bruin suèdekoord</td><td>In je hand. Handen nodig? Schuin over je schouder, pees over je borst. Pijlkoker op de rug.</td></tr>
-      <tr><td><b>Chrystel</b></td><td>Ochtendvonk</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen met ronde kop</td><td>Goud verven, foam zonnestralen op de uiteinden, greep in bruin leer</td><td>Zoals Lotte. Pijlkoker op de rug.</td></tr>
-      <tr><td><b>William</b></td><td>Eikenfluister en Groenwacht</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen. Zwaard: <a href="https://epicarmoury.com/products/1917-royal-elf-sword" style="color:var(--red)">Epic Armoury Royal Elf Sword, 85 cm</a> met een leren zwaardlus</td><td>Boog zilver verven met foam eikenbladeren op de uiteinden en het middenstuk</td><td>Zwaard links in de zwaardlus, boog in de hand, pijlkoker op de rug</td></tr>
-      <tr><td><b>Thirsa</b></td><td>Woordloos</td><td>Longbow: zelf maken van PVC-buis van 1,50 m (een paar euro), plus 3 LARP-pijlen. Liever kant-en-klaar: Agincourt 58 inch bij <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a> (€99,99)</td><td>Lichtgrijs verven, runen met zilverstift over de hele lengte, greep in grijs suèdekoord</td><td>In de hand, pijlkoker op de rug</td></tr>
+      <tr><td><b>Lotte</b></td><td>Schemerzang</td><td>Korte recurve: Discovery 100 van <a href="https://www.decathlon.nl/p/boog-discovery-100-zwart/302259/c381m8505665" style="color:var(--red)">Decathlon</a> (€27,99), plus 3 LARP-pijlen met ronde kop</td><td>Paars verven, 6 foam bladeren op de uiteinden en het middenstuk, greep in bruin suèdekoord</td><td>In je hand. Handen nodig? Schuin over je schouder, pees over je borst. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>Chrystel</b></td><td>Ochtendvonk</td><td>Recurve: Core Shift Club van <a href="https://www.decathlon.nl/p/boogschietboog-core-shift-club-beginners-rechtshandig-hout-glasvezel-werparmen/378684/m8991608" style="color:var(--red)">Decathlon</a>, maat 62 inch (1,57 m), met houten greep (€74,99), plus 3 LARP-pijlen met ronde kop</td><td>Goud verven, foam zonnestralen op de uiteinden, greep in bruin leer</td><td>Zoals Lotte. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>William</b></td><td>Eikenfluister en Groenwacht</td><td>Lange recurve: Core Shift Club van <a href="https://www.decathlon.nl/p/boogschietboog-core-shift-club-beginners-rechtshandig-hout-glasvezel-werparmen/378684/m8991608" style="color:var(--red)">Decathlon</a>, maat 68 inch (1,73 m), met houten greep (€74,99), plus 3 LARP-pijlen. Zwaard: <a href="https://epicarmoury.com/products/1917-royal-elf-sword" style="color:var(--red)">Epic Armoury Royal Elf Sword, 85 cm</a> met een leren zwaardlus. Bij zijn lengte oogt 90 tot 100 cm beter, als je die vindt.</td><td>Boog zilver verven met foam eikenbladeren op de uiteinden en het middenstuk</td><td>Zwaard links in de zwaardlus, boog in de hand, pijlkoker op de rug</td></tr>
+      <tr><td><b>Thirsa</b></td><td>Woordloos</td><td>Longbow: zelf maken van PVC-buis van 1,60 m (een paar euro), plus 3 LARP-pijlen. Liever kant-en-klaar: Agincourt 58 inch bij <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a> (€99,99)</td><td>Lichtgrijs verven, runen met zilverstift over de hele lengte, greep in grijs suèdekoord</td><td>In de hand, pijlkoker op de rug</td></tr>
       <tr><td><b>Rick</b></td><td>Vadershand en Eikenteken</td><td><a href="https://epicarmoury.com/products/1597-warhammer-85cm" style="color:var(--red)">Epic Armoury Warhammer, 85 cm</a> (ca. €104) met een leren hamerlus. Dolk: <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met een leren dolkhouder</td><td>Clanembleem als sticker op de dolkhouder</td><td>Hamer links in de hamerlus, op de schouder voor foto's. Dolk rechts aan de riem.</td></tr>
-      <tr><td><b>Vincent</b></td><td>Dauwbreker</td><td><a href="https://epicarmoury.com/products/1934-footman-sword" style="color:var(--red)">Epic Armoury Footman Sword, 85 cm</a> met een leren zwaardlus</td><td>Donkerblauw satijnen lint strak om de greep, de uiteinden laten hangen</td><td>Links in de zwaardlus</td></tr>
+      <tr><td><b>Vincent</b></td><td>Dauwbreker</td><td><a href="https://epicarmoury.com/products/1934-footman-sword" style="color:var(--red)">Epic Armoury Footman Sword, 85 cm</a> met een leren zwaardlus. Liever een langer zwaard van 100 tot 110 cm, want bij zijn lengte lijkt 85 cm klein.</td><td>Donkerblauw satijnen lint strak om de greep, de uiteinden laten hangen</td><td>Links in de zwaardlus</td></tr>
       <tr><td><b>Ilse</b></td><td>Lentehart</td><td>Bamboestok van 150 cm (tuincentrum), rubber stoelpootdop, acrylkristal van 4 cm, tweecomponentenlijm</td><td>Op kinhoogte afzagen, goud verven, kunstklimop, bordeauxrode bloemen en lint eromheen met binddraad, kristal bovenop lijmen</td><td>Als wandelstaf in je rechterhand</td></tr>
       <tr><td><b>Lennart</b></td><td>Wortel en Doorn</td><td>2× <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met 2 leren dolkhouders</td><td>Om de greep van Wortel een bruine leren veter, om Doorn een groene</td><td>Eén op elke heup</td></tr>
     </table></div>
     <p class="hint">Pijlkokers: zelf maken van een posterkoker, zie "Pijlen en pijlkoker" verderop. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
+  </div>
+
+  <div class="card" id="wapenmaten">
+    <h3>Welke maat past bij jou?</h3>
+    <p>Een wapen moet passen bij je lengte, anders ziet het er op foto's te klein of te groot uit. Welke winkel je kiest maakt niet uit: zoek op type en lengte, en neem de goedkoopste die je mooi vindt.</p>
+    <div class="tablewrap"><table>
+      <tr><th>Wie</th><th>Wapen</th><th>Goede lengte</th><th>Waarom</th></tr>
+      <tr><td><b>Lotte</b></td><td>Recurveboog</td><td>1,20 tot 1,40 m</td><td>Tot ongeveer je borst of schouder. Een kinder- of beginnersboog is groot genoeg.</td></tr>
+      <tr><td><b>Ilse</b></td><td>Staf</td><td>1,30 tot 1,40 m</td><td>Tot ongeveer je kin. Langer wordt onhandig in de drukte.</td></tr>
+      <tr><td><b>Chrystel</b></td><td>Recurveboog</td><td>1,50 tot 1,60 m</td><td>Een kinderboog is te klein voor haar lengte. Kies een volwassen recurve, bijvoorbeeld 62 inch.</td></tr>
+      <tr><td><b>Thirsa</b></td><td>Longbow</td><td>1,55 tot 1,70 m</td><td>Een longbow mag bijna zo lang zijn als jij. Zelf maken van PVC-buis? Neem dan 1,60 m.</td></tr>
+      <tr><td><b>William</b></td><td>Recurveboog</td><td>1,65 tot 1,75 m</td><td>Bij zijn lengte valt een korte boog weg. Kies 66 of 68 inch.</td></tr>
+      <tr><td><b>William</b></td><td>Zwaard</td><td>90 tot 100 cm</td><td>Een standaard LARP-zwaard van 85 cm mag ook, maar oogt aan de kleine kant.</td></tr>
+      <tr><td><b>Lennart</b></td><td>Twee dolken</td><td>40 tot 50 cm</td><td>Dolken mogen kort blijven, ook bij een lang iemand. 45 cm oogt bij zijn lengte iets steviger.</td></tr>
+      <tr><td><b>Vincent</b></td><td>Zwaard</td><td>100 tot 110 cm</td><td>Als langste van de clan heeft hij een langer zwaard nodig. Een zwaard van 85 cm lijkt bij hem een dolk.</td></tr>
+      <tr><td><b>Rick</b></td><td>Strijdhamer</td><td>70 tot 90 cm</td><td>Op de schouder voor de foto, in een lus aan de riem om te lopen.</td></tr>
+      <tr><td><b>Rick</b></td><td>Dolk</td><td>35 tot 45 cm</td><td>Past in een leren dolkhouder aan de riem.</td></tr>
+    </table></div>
+    <p class="hint">Zoektermen die goed werken: "LARP recurve bow 62 inch", "LARP longsword 100 cm", "LARP dagger 45 cm", "LARP warhammer". Altijd latex of foam, nooit metaal. Kijk vlak voor het evenement ook de wapenregels nog eens na.</p>
   </div>
 
   <div class="card" id="boogvergelijk">
@@ -1062,17 +1111,18 @@
     <p>Jullie versieren zelf, dus de goedkoopste boog van het goede type is prima. Hieronder wat we online vonden. Prijzen gezien in november 2026.</p>
     <div class="tablewrap"><table class="bowcmp">
       <tr><th>Boog</th><th>Type</th><th>Lengte</th><th>Prijs</th><th>Goed om te weten</th></tr>
-      <tr><td><b>Discovery 100</b>, <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a></td><td>Recurve</td><td>ca. 1,35 m</td><td>ca. €28</td><td><b>Goedkoopste recurve.</b> Eén maat voor iedereen vanaf 8 jaar. Ziet er sportief en plastic uit, maar met verf, een leren greep en foam versieringen wordt het een elfenboog.</td></tr>
+      <tr><td><b>Discovery 100</b>, <a href="https://www.decathlon.nl/p/boog-discovery-100-zwart/302259/c381m8505665" style="color:var(--red)">Decathlon</a></td><td>Recurve</td><td>niet vermeld</td><td>€27,99</td><td><b>Goedkoopste recurve.</b> Een beginnersboog met een treklengte tot 66 cm. Qua formaat past hij het best bij wie tot ongeveer 1,65 m lang is. Ziet er sportief uit, maar met verf, een leren greep en foam versieringen wordt het een elfenboog.</td></tr>
+      <tr><td><b>Core Shift Club</b>, <a href="https://www.decathlon.nl/p/boogschietboog-core-shift-club-beginners-rechtshandig-hout-glasvezel-werparmen/378684/m8991608" style="color:var(--red)">Decathlon</a></td><td>Recurve</td><td>62, 66 of 68 inch (1,57, 1,68 of 1,73 m)</td><td>€74,99</td><td><b>Voor lange mensen.</b> Echte houten greep, dus hij ziet er al uit als een elfenboog. Kies de maat die bij je lengte past.</td></tr>
       <tr><td><b>Recurve bow medium</b>, <a href="https://www.celticwebmerchant.co.uk/epic-armoury-recurve-bow-medium.html" style="color:var(--red)">Celtic WebMerchant</a></td><td>Recurve</td><td>ca. 1,18 m</td><td>ca. €117</td><td>Een LARP-boog met een houtlook. "Medium" betekent hier ongeveer 1,18 m: tot je borst. Er is ook een kleinere "Squire" van 96 cm.</td></tr>
-      <tr><td><b>Zelf maken van PVC-buis</b>, bouwmarkt</td><td>Longbow</td><td>op maat, bijv. 1,50 m</td><td>een paar euro</td><td><b>Goedkoopste longbow.</b> Rechte PVC-buis, met een heteluchtpistool licht gebogen, met een koord als pees. Daarna verven: perfect voor runen.</td></tr>
+      <tr><td><b>Zelf maken van PVC-buis</b>, bouwmarkt</td><td>Longbow</td><td>op maat, bijv. 1,60 m</td><td>een paar euro</td><td><b>Goedkoopste longbow.</b> Rechte PVC-buis, met een heteluchtpistool licht gebogen, met een koord als pees. Daarna verven: perfect voor runen.</td></tr>
       <tr><td><b>Longbow Agincourt 58 inch</b>, <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a></td><td>Longbow</td><td>ca. 1,47 m</td><td>€99,99</td><td>Goedkoopste kant-en-klare LARP-longbow die we vonden.</td></tr>
       <tr><td><b>Longbow Varang</b>, <a href="https://www.andracor.com/en/p/longbow-vulder-173-cm--607002" style="color:var(--red)">Andracor</a></td><td>Longbow</td><td>1,73 m</td><td>€169,90</td><td>Echte houten longbow, mooi zonder verf, maar lang en duurder.</td></tr>
     </table></div>
     <h4 class="h4c">Welke maat past?</h4>
     <ul>
       <li><b>Tot je borst (ca. 1,20 m):</b> handig in de drukte, makkelijk op de rug. Bijvoorbeeld de recurve medium.</li>
-      <li><b>Tot je schouder (ca. 1,35 tot 1,50 m):</b> het mooiste formaat voor een elf, en nog goed te dragen. Bijvoorbeeld de Discovery 100 of een PVC-longbow van 1,50 m.</li>
-      <li><b>Zo lang als jij (1,70 m en meer):</b> indrukwekkend op foto's, maar onhandig de hele dag.</li>
+      <li><b>Tot je schouder (ca. 1,35 tot 1,50 m):</b> het mooiste formaat voor een elf, en nog goed te dragen. Bijvoorbeeld een PVC-longbow van 1,50 m.</li>
+      <li><b>Zo lang als jij (1,70 m en meer):</b> indrukwekkend op foto's, maar onhandig de hele dag. Voor wie zelf erg lang is, zoals William, is dit juist de goede maat: bijvoorbeeld de Core Shift Club van 68 inch.</li>
     </ul>
   </div>
 
@@ -1080,14 +1130,14 @@
     <h3>De wapenkamer</h3>
     <p>Elk wapen van de Getijdenwacht heeft een naam en een verhaal. Tik op een wapen voor het advies.</p>
     <div class="armory">
-      <details class="weapon" style="--acc:#5b3a6e"><summary><span class="wtype">Recurveboog</span><b>Schemerzang</b><span class="wwho">Elowen (Lotte)</span></summary><p class="wlore">Gesneden uit de laatste tak die boven het verzonken woud uitstak. Als de pees trilt, zingt hij zacht.</p><p><b>Advies:</b> Recurve, want de bladeren komen op de gebogen uiteinden en het middenstuk. Rond de 1,35 m past goed bij een lange jurk.</p></details>
+      <details class="weapon" style="--acc:#5b3a6e"><summary><span class="wtype">Recurveboog</span><b>Schemerzang</b><span class="wwho">Elowen (Lotte)</span></summary><p class="wlore">Gesneden uit de laatste tak die boven het verzonken woud uitstak. Als de pees trilt, zingt hij zacht.</p><p><b>Advies:</b> Recurve, want de bladeren komen op de gebogen uiteinden en het middenstuk. Een korte recurve past goed bij haar lengte en een lange jurk.</p></details>
       <details class="weapon" style="--acc:#b8642a"><summary><span class="wtype">Recurveboog</span><b>Ochtendvonk</b><span class="wwho">Liora (Chrystel)</span></summary><p class="wlore">Haar moeder gaf hem haar aan de kust. Bij dageraad vangt het goud het eerste licht.</p><p><b>Advies:</b> Recurve, met zonnestralen van goud geverfd foam op de uiteinden. De zusterboog van Schemerzang: zelfde vorm, andere kleur.</p></details>
-      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een recurve van rond de 1,35 m of groter, passend bij zijn brede bouw. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
-      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Zwaard</span><b>Groenwacht</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Het zwaard van het gilde der woudwachters. Je krijgt het pas als je het woud trouw zweert.</p><p><b>Advies:</b> Latex eenhandszwaard van 85 tot 90 cm met een bladvormig lemmet. Draag het in een leren zwaardlus aan de riem, zodat je handen vrij zijn voor de boog.</p></details>
+      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een lange recurve van rond de 1,70 m, passend bij zijn lengte van 1,94 m. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
+      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Zwaard</span><b>Groenwacht</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Het zwaard van het gilde der woudwachters. Je krijgt het pas als je het woud trouw zweert.</p><p><b>Advies:</b> Latex eenhandszwaard van 90 tot 100 cm met een bladvormig lemmet. Draag het in een leren zwaardlus aan de riem, zodat je handen vrij zijn voor de boog.</p></details>
       <details class="weapon" style="--acc:#6f7f86"><summary><span class="wtype">Longbow</span><b>Woordloos</b><span class="wwho">Maelis (Thirsa)</span></summary><p class="wlore">Op het hout staan runen die niemand hardop durft te lezen. Zolang Maelis zwijgt, spreekt de boog voor haar.</p><p><b>Advies:</b> Longbow: een rechte, slanke stok is het perfecte doek voor runen over de hele lengte. Geen bevestigde versieringen nodig, en dat past bij haar strakke, etherische stijl.</p></details>
       <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Strijdhamer</span><b>Vadershand</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Gesmeed door zijn vader, met maar één zin erbij: word beter dan ik.</p><p><b>Advies:</b> Latex strijdhamer van 70 tot 90 cm. In een leren hamerlus links aan de riem, en op de schouder voor de foto.</p></details>
       <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Dolk</span><b>Eikenteken</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Het kleine mes uit verre landen, met het teken van de eik op het heft. Het enige wat zijn vader niet zelf maakte.</p><p><b>Advies:</b> Latex dolk van 40 cm in een leren dolkhouder rechts aan de riem. Plak het clanteken op de schede, niet op het latex. Het echte mes blijft thuis.</p></details>
-      <details class="weapon" style="--acc:#1d3a6e"><summary><span class="wtype">Zwaard</span><b>Dauwbreker</b><span class="wwho">Valerian (Vincent)</span></summary><p class="wlore">Het zwaard van de leider. In het gevest zit een blauwe steen die gloeit bij dageraad, net als zijn ketting.</p><p><b>Advies:</b> Latex ridderzwaard met een kruisgevest, 85 tot 95 cm. Bind een donkerblauw satijnen lint strak om de greep. Aan de linkerheup als je rechtshandig bent.</p></details>
+      <details class="weapon" style="--acc:#1d3a6e"><summary><span class="wtype">Zwaard</span><b>Dauwbreker</b><span class="wwho">Valerian (Vincent)</span></summary><p class="wlore">Het zwaard van de leider. In het gevest zit een blauwe steen die gloeit bij dageraad, net als zijn ketting.</p><p><b>Advies:</b> Latex ridderzwaard met een kruisgevest, 100 tot 110 cm, passend bij zijn lengte. Bind een donkerblauw satijnen lint strak om de greep. Aan de linkerheup als je rechtshandig bent.</p></details>
       <details class="weapon" style="--acc:#9a7a2a"><summary><span class="wtype">Staf</span><b>Lentehart</b><span class="wwho">Elara (Ilse)</span></summary><p class="wlore">Niet gesneden maar gegroeid: een tak die de eik haar gaf. Waar zij hem neerzet, bloeit het gras.</p><p><b>Advies:</b> Een lichte staf tot ongeveer je kin, met ronde uiteinden en een rubber dopje onderaan. Het kristal stevig vastlijmen, zonder scherpe punten.</p></details>
       <details class="weapon" style="--acc:#3b3a2a"><summary><span class="wtype">Twee dolken</span><b>Wortel en Doorn</b><span class="wwho">Rowan (Lennart)</span></summary><p class="wlore">Twee messen van hetzelfde hout als zijn speld. Wortel houdt vast, Doorn prikt.</p><p><b>Advies:</b> Twee latex dolken van 40 cm, één op elke heup in een leren dolkhouder. Zo kun je ook gewoon zitten in de trein.</p></details>
     </div>
@@ -1101,7 +1151,7 @@
       <tr><td>Bladeren, vlammetjes of ornamenten op de boog vastmaken</td><td><b>Recurve</b></td><td>De gebogen uiteinden en het brede middenstuk geven houvast. Een longbow is te dun en buigt, dan scheurt of valt je versiering eraf.</td></tr>
       <tr><td>Zo simpel en goedkoop mogelijk</td><td><b>Longbow</b></td><td>Eén stuk, weinig te maken. Verf en een leren greep zijn genoeg.</td></tr>
       <tr><td>Het meest elfachtige, sierlijke silhouet</td><td><b>Recurve</b></td><td>De naar voren gebogen uiteinden zijn het klassieke elfenbeeld.</td></tr>
-      <tr><td>Makkelijk de hele dag in de drukte</td><td><b>Korte recurve</b></td><td>Rond de 1,35 m blijft minder haken dan een lange longbow.</td></tr>
+      <tr><td>Makkelijk de hele dag in de drukte</td><td><b>Korte recurve</b></td><td>Een korte recurve blijft minder haken dan een lange longbow.</td></tr>
     </table></div>
     <div class="twocol">
       <div>
@@ -1271,18 +1321,41 @@ document.querySelectorAll('.chapter').forEach(c => io.observe(c));
 let done = {};
 try { done = JSON.parse(localStorage.getItem('clan-check') || '{}'); } catch {}
 document.querySelectorAll('.check').forEach(ul => {
-  ul.querySelectorAll('li').forEach((li, i) => {
+  const items = [...ul.querySelectorAll('li')];
+  const prog = document.createElement('div');
+  prog.className = 'prog';
+  prog.innerHTML = '<div class="progbar"><span></span></div><span class="progtxt"></span><button class="btn ghost progshare">Deel mijn voortgang</button>';
+  ul.after(prog);
+  const update = () => {
+    const n = items.filter(li => li.querySelector('input').checked).length;
+    prog.querySelector('.progbar span').style.width = (n / items.length * 100) + '%';
+    prog.querySelector('.progtxt').textContent = n === items.length ? 'Alles klaar!' : `${n} van ${items.length} klaar`;
+  };
+  items.forEach((li, i) => {
     const key = ul.dataset.who + i;
     li.innerHTML = `<label><input type="checkbox" ${done[key] ? 'checked' : ''}><span>${li.innerHTML}</span></label>`;
     li.querySelector('input').addEventListener('change', e => {
       done[key] = e.target.checked;
       try { localStorage.setItem('clan-check', JSON.stringify(done)); } catch {}
+      update();
     });
+  });
+  update();
+  // Voortgang als tekst voor de groepsapp: wat klaar is en wat nog mist
+  prog.querySelector('.progshare').addEventListener('click', async e => {
+    const card = ul.closest('.char'), naam = card.querySelector('h3').textContent, wie = card.querySelector('.who').textContent;
+    const todo = items.filter(li => !li.querySelector('input').checked).map(li => '- ' + li.textContent.trim());
+    const n = items.length - todo.length;
+    const text = `${naam} (${wie}): ${n} van ${items.length} kostuumstukken klaar.` + (todo.length ? `\nNog te doen:\n${todo.join('\n')}` : '\nHelemaal klaar!');
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch { return; }
+    try { await navigator.clipboard.writeText(text); e.target.textContent = 'Gekopieerd, plak in de groepsapp'; }
+    catch { prompt('Kopieer deze tekst:', text); }
   });
 });
 </script>
 <dialog id="book" aria-label="Verhaalboek"><div class="bookin"></div></dialog>
 <script src="characters.js"></script>
+<script src="lyrics.js"></script>
 <script src="extras.js"></script>
 <script src="adventure.js"></script>
 <script src="map.js"></script>

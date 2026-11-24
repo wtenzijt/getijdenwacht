@@ -5,6 +5,27 @@
   const el = document.getElementById('count');
   const days = Math.ceil((new Date(2027, 5, 26) - new Date()) / 864e5);
   el.textContent = days > 1 ? `Nog ${days} dagen tot Fable & Fantasy` : days === 1 ? 'Morgen is het zover!' : days === 0 ? 'Vandaag is het zover!' : '';
+  // Elke week een nieuwe boodschap van de eik, met een tip die past bij hoe ver het nog is
+  const omens = [
+    'De eik ruist: het zwarte water slaapt, maar het slaapt niet voor altijd.',
+    'Een uil zag acht schaduwen bij de oude eik. Zijn jullie al compleet?',
+    'In het moeras fluistert iets je naam. Luister niet, de wacht gaat voor.',
+    'De wind over de bergkam draagt een lied. Ken jij het refrein al?',
+    'Aan de zwarte oever brandt een vuurtje. Rowan roert de soep.',
+    'Roderik slaat het ijzer heet. Word beter dan ik, klinkt het bij elke slag.',
+    'Liora zag iets in het zeeglas: acht gezichten, lachend in de zon.',
+    'De runen op Woordloos gloeien zwak. Maelis zwijgt, maar ze weet het.',
+    'De blauwe steen van Valerian werd vanochtend warm. Het begint.',
+    'Waar Elara loopt, bloeit het gras, in elk seizoen.'
+  ];
+  const tip = days > 180 ? 'Tijd om te dromen: kies je stoffen en wapens.'
+    : days > 90 ? 'Tijd om te bestellen en te bouwen: begin met het grootste kostuumstuk.'
+    : days > 30 ? 'Tijd voor een paspop-dag: trek alles een keer aan, samen.'
+    : days > 7 ? 'De laatste weken: test de make-up en maak het reparatiezakje klaar.'
+    : days > 0 ? 'Bijna! Pak je tas, laad je telefoon op en oefen de eed.' : '';
+  const week = Math.floor(Date.now() / 6048e5);
+  const om = document.getElementById('omen');
+  if (om && days > 0) om.innerHTML = `"${omens[week % omens.length]}"<br><b>${tip}</b>`;
 })();
 
 // Eed oefenen: regel voor regel
@@ -62,9 +83,23 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
   const fmt = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
   const players = [];
   document.querySelectorAll('.player').forEach(p => {
-    const audio = p.querySelector('audio'), items = [...p.nextElementSibling.querySelectorAll('li')];
+    const audio = p.querySelector('audio'), items = [...p.parentElement.querySelectorAll('.album li')];
     const bar = p.querySelector('.pbar'), pp = p.querySelector('.pp');
+    const lyrBtn = p.querySelector('.plyr'), lyr = p.querySelector('.plyrics');
     let cur = -1, seeking = false;
+    const showLyrics = () => {
+      const key = cur < 0 ? '' : items[cur].dataset.src.replace(/^audio\/|\.mp3$/g, '');
+      const secs = typeof LYRICS !== 'undefined' && LYRICS[key];
+      lyr.innerHTML = cur < 0 ? '<p>Kies eerst een nummer.</p>'
+        : secs ? secs.map(([h, ...l]) => `<div><h4>${h}</h4>${l.join("<br>")}</div>`).join('')
+        : '<p>De tekst van het clanlied staat hieronder, met een meezingknop. <a href="#lied">Naar de tekst</a></p>';
+      lyr.scrollTop = 0;
+    };
+    lyrBtn.addEventListener('click', () => {
+      const open = lyr.hidden;
+      lyr.hidden = !open; lyrBtn.setAttribute('aria-expanded', open);
+      if (open) showLyrics();
+    });
     const load = i => {
       cur = (i + items.length) % items.length;
       const li = items[cur];
@@ -72,6 +107,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
       p.querySelector('.ptitle').textContent = li.querySelector('.tt b').textContent;
       p.querySelector('.psub').textContent = li.querySelector('.tt span').textContent;
       items.forEach(x => x.classList.toggle('on', x === li));
+      if (!lyr.hidden) showLyrics();
     };
     const play = i => { if (i !== undefined || cur < 0) load(i ?? 0); audio.play(); };
     pp.addEventListener('click', () => audio.paused ? play() : audio.pause());
@@ -95,7 +131,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-song]'); if (!b) return;
     const li = document.querySelector(`#album2 li[data-who="${b.dataset.song}"]`); if (!li) return;
-    const ol = li.parentElement, p = ol.previousElementSibling;
+    const ol = li.parentElement, p = ol.parentElement.querySelector('.player');
     p.scrollIntoView({ block:'center', behavior:'smooth' });
     p.playTrack([...ol.children].indexOf(li));
   });
@@ -110,5 +146,29 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
     vs.forEach((v, j) => v.classList.toggle('on', j === i));
     if (vs[i]) vs[i].scrollIntoView({ block:'center', behavior:'smooth' });
     b.textContent = i === vs.length ? 'Opnieuw' : i === vs.length - 1 ? 'Klaar!' : 'Volgende couplet';
+  });
+})();
+
+// Offline: service worker registreren en op verzoek alle muziek opslaan
+(() => {
+  const btn = document.getElementById('savemusic'), st = document.getElementById('savestatus');
+  if (!('serviceWorker' in navigator) || !('caches' in window)) { if (btn) { btn.disabled = true; st.textContent = 'Deze browser kan niets offline bewaren.'; } return; }
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+  if (!btn) return;
+  const urls = [...new Set([...document.querySelectorAll('.album li[data-src]')].map(li => new URL(li.dataset.src, location.href).href))];
+  caches.open('getijden-muziek-v1').then(c => c.keys()).then(k => {
+    if (k.length >= urls.length) { st.textContent = 'Alle muziek staat al op dit toestel.'; btn.textContent = 'Muziek opnieuw opslaan'; }
+  });
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    const c = await caches.open('getijden-muziek-v1');
+    let done = 0, failed = 0;
+    for (const u of urls) {
+      st.textContent = `Bezig: ${done + 1} van ${urls.length}...`;
+      try { if (!(await c.match(u))) { const r = await fetch(u); if (!r.ok) throw 0; await c.put(u, r); } done++; }
+      catch { failed++; }
+    }
+    st.textContent = failed ? `${done} nummers opgeslagen, ${failed} mislukt. Probeer het opnieuw op wifi.` : 'Klaar: alle muziek staat op dit toestel en werkt zonder internet.';
+    btn.disabled = false;
   });
 })();

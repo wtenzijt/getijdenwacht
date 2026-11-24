@@ -1,0 +1,16 @@
+{
+  "name": "De Getijdenwacht",
+  "short_name": "Getijdenwacht",
+  "description": "Onze clan voor Fable & Fantasy: verhaal, personages, kostuums, wapens en muziek.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#10170f",
+  "theme_color": "#10170f",
+  "lang": "nl",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
