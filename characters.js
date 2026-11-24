@@ -6,6 +6,7 @@ const CH = {
       ['De vreemde mentor', 'De man in de grijze mantel leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora.'],
       ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het moment dat het water moet wijken." Ze draagt hem elke dag.'],
       ['De woudwachter', 'Aan de rand van Eikenhart zag een luide woudwachter haar elke avond verdwijnen. Hij bleef zoeken, tot zij zich liet vinden. Haar zwakte: ze vertrouwt mensen te snel. Dat kan haar nog duur komen te staan.'],
+      ['Wat de Vloedheer fluistert', 'Hij wil het zaadje. Hij roept haar met de stem van haar oude woud: de bomen die haar naam kenden. "Geef het me, en alles wordt weer zoals het was." Ze weet dat het een leugen is. Toch luistert ze elke keer net iets te lang.'],
     ],
     steps:[
       ['Basis', 'Een lange fluwelen jurk in bosgroen met paarse panelen en paarse chiffon mouwen. Zoek tweedehands op Vinted op "fluwelen maxi jurk".'],
@@ -21,6 +22,7 @@ const CH = {
       ['De vloed', 'Het zwarte tij nam de kust. Haar moeder werd meegesleurd en is nooit gevonden. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
       ['Schaduwen', 'Ze ontdekte dat ze de toekomst kon zien in schaduwen. Sindsdien is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.'],
       ['De stem', 'In een visioen hoorde ze een luide stem lachen. In Eikenhart hoorde ze diezelfde stem: Aeron, haar broer. En in de schaduw stond nog een derde gezicht.'],
+      ['Wat de Vloedheer fluistert', 'In de schaduwen hoort ze soms haar moeder roepen, vanuit het zwarte water. De Vloedheer weet dat ze haar nog altijd zoekt. Is het een leugen, of leeft haar moeder ergens in de diepte? Dat is de vraag die haar wakker houdt.'],
     ],
     steps:[
       ['Basis', 'Een mosgroene linnen jurk. Zoek tweedehands op "linnen maxi jurk groen".'],
@@ -36,6 +38,7 @@ const CH = {
       ['De verboden magie', 'Als hij zijn hand op een boom legt, fluistert die terug. Het gilde verbiedt magie aan krijgers, dus houdt hij het geheim. Alleen Elowen weet het.'],
       ['De schim in de schemering', 'Elke avond zag hij een elf aan de rand van het woud verdwijnen. Zijn nieuwsgierigheid won het: hij zocht net zo lang tot hij haar vond.'],
       ['Broeders en rivalen', 'Roderik is zijn wapenbroeder, met Rowan wedt hij wie de beste verkenner is. Hij vond een zus terug en een broer die hij nooit had gekend. Wat er met hun moeder gebeurde, weet niemand. Verloren heeft hij nog niets... denkt hij.'],
+      ['Wat de Vloedheer fluistert', 'Bij Aeron hoeft de Vloedheer niet te fluisteren. Hij wacht. Wie altijd vooraan staat, loopt als eerste het water in. De bomen waarschuwen hem al, als hij zijn hand op de bast legt: het water komt voor jou het eerst.'],
     ],
     steps:[
       ['Basis', 'Een bosgroene tuniek tot halverwege de dij, donkere broek en bruine laarzen.'],
@@ -51,6 +54,7 @@ const CH = {
       ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het zijn vader ooit, als dank voor een zwaard.'],
       ['Het zwarte water', 'Toen de vloed de heuvels bereikte, volgde Roderik het zwarte water ongezien door de nacht, tot aan Eikenhart. In zijn dorp woonde ooit een jongen die Valerian heette. Hij wist nog niet dat hij hem terug zou zien.'],
       ['De nachtwacht', 'De elfen vertrouwden geen mens, dus hield hij nacht na nacht alleen de wacht, tot Aeron naast hem kwam staan. Hij laat minder zien dan hij kan.'],
+      ['Wat de Vloedheer fluistert', 'In het zwarte water zag Roderik zijn dorp verdwijnen, en de smidse van zijn vader. Soms hoort hij in de nacht het geluid van een hamer op een aambeeld, diep onder het water. "Word beter dan ik," klinkt het. Maar het is niet zijn vader die praat.'],
     ],
     steps:[
       ['Gambeson', 'Een bordeauxrode gambeson (gewatteerde wapenrok) bij Battlemerchant.'],
@@ -66,6 +70,7 @@ const CH = {
       ['Het boek', 'Diep in het archief vond ze een boek dat niemand kon lezen. Zij wel. Ze heeft het sindsdien nooit meer weggelegd.'],
       ['De ware naam', 'In het boek staat wie de Vloedheer echt is: een verdronken oerwezen. En zijn ware naam. Uitspreken kan het binden, of juist helemaal wekken.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte een stille woudloper soep voor haar: Rowan. Samen volgden ze het boek naar Eikenhart. Maar als het moment komt, durft ze dan?'],
+      ['Wat de Vloedheer fluistert', 'De Vloedheer weet dat zij zijn naam kent. Daarom is ze de enige die hij echt vreest. Elke nacht droomt ze van diep water dat tot haar keel stijgt. Hij wil dat ze zwijgt, en angst is zijn sterkste wapen.'],
     ],
     steps:[
       ['Jurk', 'Een lange mosgroene chiffon jurk met wijde mouwen. Zoek tweedehands op "chiffon maxi jurk".'],
@@ -81,6 +86,7 @@ const CH = {
       ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom.'],
       ['De dag dat het brak', 'Op een dag brak zijn kracht door de ketting heen. Iedereen vluchtte, behalve één fee: Elara. Haar licht kalmeerde de storm.'],
       ['Thuis', 'In Eikenhart herkende Liora zijn gezicht uit haar visioen. Hij vond een broer, een zus en een thuis, en werd de leider van de clan. Maar hij wil altijd meer.'],
+      ['Wat de Vloedheer fluistert', 'Hij biedt Valerian wat hij het meest wil: macht. "Breek je ketting, en het water gehoorzaamt jou." Valerian voelt de blauwe steen warm worden als hij eraan denkt. Zijn ouders verborgen hem ooit voor de Vloedheer. Nu heeft die hem gevonden.'],
     ],
     steps:[
       ['Basis', 'Een ivoorwit hemd met wijde mouwen, donkerbruine broek en bruine laarzen.'],
@@ -96,6 +102,7 @@ const CH = {
       ['De vogels spreken', 'De vogels vertelden haar als eerste in de heuvels over het zwarte water. Nu zijn ze de boodschappers van de clan.'],
       ['Het licht', 'Ze vond Valerian op zijn slechtste moment, toen zijn kracht losbrak. Ze legde haar handen op zijn borst, en haar licht maakte hem stil.'],
       ['De genezer', 'Ze houdt wacht in de middag naast Aeron: hij beschermt, zij heelt. Ze ziet het goede in iedereen, soms meer dan goed voor haar is.'],
+      ['Wat de Vloedheer fluistert', 'Haar vogels vliegen niet meer over het zwarte water. Wie het probeerde, kwam niet terug. Toch denkt Elara dat zelfs de Vloedheer ooit iets anders was, voordat hij verdronk. Ze vraagt zich af of je hem kunt helen in plaats van verslaan.'],
     ],
     steps:[
       ['Jurk', 'Een lange mosgroene chiffon jurk met gouden details. Zoek tweedehands op "chiffon maxi jurk groen".'],
@@ -111,6 +118,7 @@ const CH = {
       ['De houthakkers', 'Een arm maar warm houthakkersgezin voedde hem op, tot de vloed hun huis nam. Sindsdien zwerft hij, op zoek naar een thuis.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte hij soep voor een vreemde elf met een boek: Maelis. Ze reisden samen verder, naar Eikenhart.'],
       ['De speld', 'Het wapen van de clan bleek precies gelijk aan zijn speld, die veel ouder is. Hij sluipt nog steeds weg om nieuwe paden te ontdekken, en daagt Aeron uit wie de beste verkenner is.'],
+      ['Wat de Vloedheer fluistert', 'De vloed nam het huis van zijn houthakkersgezin. In het riet hoort hij soms hun stemmen: "Kom thuis, Rowan." Een eenling is makkelijk te roepen. Daarom sluipt hij nooit meer zo ver weg dat hij de soeppan van de clan niet meer ruikt.'],
     ],
     steps:[
       ['Basis', 'Een mosgroene linnen tuniek, zwarte broek en zwarte hoge laarzen.'],

@@ -16,7 +16,11 @@
     'Liora zag iets in het zeeglas: acht gezichten, lachend in de zon.',
     'De runen op Woordloos gloeien zwak. Maelis zwijgt, maar ze weet het.',
     'De blauwe steen van Valerian werd vanochtend warm. Het begint.',
-    'Waar Elara loopt, bloeit het gras, in elk seizoen.'
+    'Waar Elara loopt, bloeit het gras, in elk seizoen.',
+    'De put bij Eikenhart is vannacht zwart gekleurd. De Vloedheer komt dichterbij.',
+    'In het riet roept een stem je naam. Het klinkt als iemand die je mist. Loop niet mee.',
+    'Diep in het Hart van de Vloed gaat een oog open. Het zoekt het licht van de eik.',
+    'Het zwarte water biedt een ruil. Wie toegeeft, wordt zelf een stem in het riet.'
   ];
   const tip = days > 180 ? 'Tijd om te dromen: kies je stoffen en wapens.'
     : days > 90 ? 'Tijd om te bestellen en te bouwen: begin met het grootste kostuumstuk.'
