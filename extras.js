@@ -57,6 +57,15 @@ async function makeCard(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) makeCard(b.dataset.card); });
 
+// Album: één nummer tegelijk, daarna automatisch het volgende
+(() => {
+  const tracks = [...document.querySelectorAll('.album audio')];
+  tracks.forEach((a, k) => {
+    a.addEventListener('play', () => tracks.forEach((o, j) => { if (j !== k) o.pause(); o.closest('li').classList.toggle('on', j === k); }));
+    a.addEventListener('ended', () => { const n = tracks[k + 1]; if (n) n.play(); });
+  });
+})();
+
 // Meezingen: couplet voor couplet oplichten
 (() => {
   const vs = [...document.querySelectorAll('#lied .verse')], b = document.getElementById('singbtn');

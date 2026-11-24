@@ -227,6 +227,15 @@
   .players { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
   .plabel { font-family:Cinzel, serif; color:var(--red); margin:0 0 4px; font-size:15px; }
   .songplayer { width:100%; height:200px; border:0; border-radius:10px; margin:6px 0 10px; background:#1b1712; }
+  .album { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
+  .album li { display:grid; grid-template-columns:34px 1fr auto; gap:4px 12px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff8e8; transition:background .3s, border-color .3s; }
+  .album li.on { background:#e8c35a55; border-color:var(--gold); }
+  .album .nr { font-family:Cinzel, serif; font-size:20px; color:var(--red); text-align:center; }
+  .album .tt b { font-family:Cinzel, serif; display:block; }
+  .album .tt span { color:var(--muted); font-size:14px; }
+  .album .dl { color:var(--red); font-size:14px; white-space:nowrap; }
+  .album audio { grid-column:2 / 4; width:100%; height:40px; }
+  @media (max-width:520px) { .album li { grid-template-columns:28px 1fr; } .album .dl { grid-column:2; } .album audio { grid-column:1 / -1; } }
   .song { columns:2 260px; column-gap:28px; }
   .verse { break-inside:avoid; margin:0 0 14px; padding:8px 10px; border-radius:8px; transition:background .4s, transform .4s; }
   .verse h4 { font-family:Cinzel, serif; font-size:14px; color:var(--red); margin:0 0 4px; }
@@ -290,7 +299,7 @@
   <p class="motto">"Van dageraad tot diepe nacht, wij houden wacht."</p>
   <p class="note">Acht leden, één clan. De eerste tocht begint op Fable &amp; Fantasy.</p>
   <p class="count" id="count"></p>
-  <p style="opacity:0;animation:fadeUp 1s 4.2s forwards;margin-top:14px"><a class="btn" href="#lied">Luister naar ons clanlied</a></p>
+  <p style="opacity:0;animation:fadeUp 1s 4.2s forwards;margin-top:14px"><a class="btn" href="#album">Luister naar ons album</a></p>
 </header>
 
 <section id="wapen"><div class="wrap">
@@ -798,6 +807,19 @@
       <tr><td>Lennart</td><td>Zijn eigen houten speld op de borst: het origineel</td></tr>
     </table></div>
     <p><a class="btn" href="img/embleem.jpg" download="getijdenwacht-embleem.jpg">Download het embleem</a></p>
+  </div>
+
+  <div class="card" style="margin-top:18px" id="album">
+    <h3>Het album: De Getijdenwacht</h3>
+    <p>Zes liedjes over onze clan en de eerste tocht, van het clanlied tot het eindlied. Druk op play bij het eerste nummer, dan speelt het hele album achter elkaar.</p>
+    <ol class="album">
+      <li><span class="nr">1</span><span class="tt"><b>Het Lied van de Getijden</b><span>Het clanlied, waar het begon</span></span><a class="dl" href="audio/01-het-lied-van-de-getijden.mp3" download>Download</a><audio controls preload="none" src="audio/01-het-lied-van-de-getijden.mp3"></audio></li>
+      <li><span class="nr">2</span><span class="tt"><b>De Eerste Tocht</b><span>Het hele avontuur in één lied</span></span><a class="dl" href="audio/02-de-eerste-tocht.mp3" download>Download</a><audio controls preload="none" src="audio/02-de-eerste-tocht.mp3"></audio></li>
+      <li><span class="nr">3</span><span class="tt"><b>Het Moeras van Fluisteringen</b><span>Luister niet naar het water</span></span><a class="dl" href="audio/03-het-moeras-van-fluisteringen.mp3" download>Download</a><audio controls preload="none" src="audio/03-het-moeras-van-fluisteringen.mp3"></audio></li>
+      <li><span class="nr">4</span><span class="tt"><b>De Bergkam der Winden</b><span>Het marslied, zing mee met Hey!</span></span><a class="dl" href="audio/04-de-bergkam-der-winden.mp3" download>Download</a><audio controls preload="none" src="audio/04-de-bergkam-der-winden.mp3"></audio></li>
+      <li><span class="nr">5</span><span class="tt"><b>Aan de Zwarte Oever</b><span>De ballade bij het kampvuur</span></span><a class="dl" href="audio/05-aan-de-zwarte-oever.mp3" download>Download</a><audio controls preload="none" src="audio/05-aan-de-zwarte-oever.mp3"></audio></li>
+      <li><span class="nr">6</span><span class="tt"><b>Het Woud Zingt Weer</b><span>Het eindlied: acht stemmen, één naam</span></span><a class="dl" href="audio/06-het-woud-zingt-weer.mp3" download>Download</a><audio controls preload="none" src="audio/06-het-woud-zingt-weer.mp3"></audio></li>
+    </ol>
   </div>
 
   <div class="card" style="margin-top:18px" id="lied">
