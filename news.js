@@ -1,0 +1,44 @@
+// Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
+// Nieuwe update? Zet hem bovenaan, met een hoger id.
+const NEWS = [
+  { id:12, datum:'24 nov', tekst:'Het avontuur kan nu ook mislukken: in drie nieuwe eindes wint de Vloedheer.', link:'#avontuur' },
+  { id:11, datum:'24 nov', tekst:'De Vloedheer fluistert mee in het avontuur. Luister je naar hem, dan ziet zijn oog je beter.', link:'#avontuur' },
+  { id:10, datum:'24 nov', tekst:'Nieuw hoofdstuk over de Vloedheer, en in elk verhaalboek een pagina over wat hij jou toefluistert.', link:'#verhaal' },
+  { id:9, datum:'24 nov', tekst:'Per persoon staat erbij welke wapenmaat bij je lengte past.', link:'#wapenmaten' },
+  { id:8, datum:'24 nov', tekst:'Zet de site op je telefoon en bewaar alle muziek offline.', link:'#offline' },
+  { id:7, datum:'24 nov', tekst:'Album 2: een eigen lied voor elk personage, met de liedtekst in de speler.', link:'#album2' },
+  { id:6, datum:'24 nov', tekst:'Album 1: zes liedjes over de eerste tocht.', link:'#album' },
+  { id:5, datum:'24 nov', tekst:'Het tabblad wapens: namen, keuzehulp en tips per wapen.', link:'#wapens' },
+  { id:4, datum:'23 nov', tekst:'Het clanlied, met meezingknop en Engelse versie.', link:'#lied' },
+  { id:3, datum:'23 nov', tekst:'Het grote kies-je-pad avontuur en de kaart met reizen.', link:'#avontuur' },
+];
+
+(() => {
+  const KEY = 'getijden-nieuws', latest = NEWS[0].id;
+  let seen = null;
+  try { seen = localStorage.getItem(KEY); } catch {}
+  // Wie nog geen nieuws-sleutel heeft maar de site wel eerder gebruikte, krijgt de laatste updates te zien
+  let returning = false;
+  try { returning = seen === null && !!(localStorage.getItem('clan-check') || localStorage.getItem('getijden-eindes')); } catch {}
+  const since = seen !== null ? Number(seen) : returning ? latest - 3 : latest;
+  const save = () => { try { localStorage.setItem(KEY, String(latest)); } catch {} };
+
+  const box = document.createElement('aside');
+  box.className = 'news';
+  box.setAttribute('aria-live', 'polite');
+  const show = (items, title) => {
+    box.innerHTML = `<button class="newsx" aria-label="Sluiten">×</button><h4>${title}</h4>
+      <ul>${items.map(n => `<li><span>${n.datum}</span> <a href="${n.link}">${n.tekst}</a></li>`).join('')}</ul>`;
+    box.hidden = false;
+  };
+  box.addEventListener('click', e => { if (e.target.closest('.newsx, a')) { box.hidden = true; save(); } });
+  document.body.appendChild(box);
+  box.hidden = true;
+
+  const fresh = NEWS.filter(n => n.id > since).slice(0, 5);
+  if (fresh.length) setTimeout(() => show(fresh, 'Nieuw sinds je vorige bezoek'), 3500);
+  else save();
+
+  const btn = document.getElementById('newsbtn');
+  if (btn) btn.addEventListener('click', () => show(NEWS, 'Alle updates'));
+})();

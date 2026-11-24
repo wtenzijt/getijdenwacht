@@ -12,6 +12,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
+  .news { position:fixed; z-index:50; left:16px; right:16px; bottom:16px; max-width:420px; margin-left:auto; background:var(--card); color:var(--ink); border-top:5px solid var(--gold); border-radius:10px; padding:14px 16px 10px; box-shadow:0 12px 36px #000a; animation:fadeUp .5s; max-height:60vh; overflow:auto; }
+  .news h4 { margin:0 28px 8px 0; font-family:Cinzel, serif; color:var(--red); font-size:17px; }
+  .news ul { margin:0; padding:0; list-style:none; }
+  .news li { padding:6px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.35; }
+  .news li span { color:var(--muted); font-size:13px; font-family:Cinzel, serif; }
+  .news a { color:var(--ink); }
+  .newsx { position:absolute; top:6px; right:8px; background:none; border:0; font-size:26px; line-height:1; color:var(--muted); cursor:pointer; padding:4px 8px; }
+  .newsbtn { margin-top:8px; background:none; border:1px solid var(--gold); color:var(--gold2); border-radius:20px; padding:5px 14px; font:inherit; font-size:13px; cursor:pointer; }
   :root { --bg:#10170f; --bg2:#1a2418; --card:#f3e7cc; --ink:#2b2117; --muted:#6e5b44; --gold:#c9a24a; --gold2:#e8c35a; --silver:#b9c3cc; --red:#7a2e1f; --green:#1f3d2b; --line:#d6c39b; --light:#e9dfc6; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; scroll-padding-top:60px; }
@@ -1301,7 +1309,7 @@
 
 <footer>
   <img src="img/embleem.jpg" alt="" width="64" height="64" class="emb"><br>
-  De Getijdenwacht · Fable &amp; Fantasy<br><span style="font-size:13px">Komt er iemand bij? <a href="quiz.html">Vul de clanquiz in</a></span>
+  De Getijdenwacht · Fable &amp; Fantasy<br><span style="font-size:13px">Komt er iemand bij? <a href="quiz.html">Vul de clanquiz in</a></span><br><button id="newsbtn" class="newsbtn">Wat is er nieuw?</button>
 </footer>
 
 <script>
@@ -1373,5 +1381,6 @@ document.querySelectorAll('.check').forEach(ul => {
 <script src="extras.js"></script>
 <script src="adventure.js"></script>
 <script src="map.js"></script>
+<script src="news.js"></script>
 </body>
 </html>

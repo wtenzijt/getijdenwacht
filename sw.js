@@ -1,7 +1,7 @@
 // Laat de site ook zonder internet werken. Pagina's: eerst online proberen, anders de opgeslagen versie.
 // Muziek komt pas in de cache als iemand op "Bewaar de muziek offline" tikt.
-const CORE = 'getijden-core-v1', MUSIC = 'getijden-muziek-v1';
-const FILES = ['./', 'index.html', 'characters.js', 'lyrics.js', 'extras.js', 'adventure.js', 'map.js', 'flag.svg', 'manifest.webmanifest',
+const CORE = 'getijden-core-v2', MUSIC = 'getijden-muziek-v1';
+const FILES = ['./', 'index.html', 'characters.js', 'lyrics.js', 'extras.js', 'adventure.js', 'map.js', 'news.js', 'flag.svg', 'manifest.webmanifest',
   'img/embleem.jpg', 'img/icon-192.png', 'img/icon-512.png', 'img/lotte.jpg', 'img/chrystel.jpg', 'img/william.jpg', 'img/rick.jpg',
   'img/thirsa.jpg', 'img/vincent.jpg', 'img/ilse.jpg', 'img/lennart.webp'];
 
