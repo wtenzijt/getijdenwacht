@@ -234,6 +234,18 @@
   .verse p { margin:0; font-style:italic; }
   .verse.refrein { background:#e9dcb8; }
   .verse.on { background:var(--gold2); transform:scale(1.02); }
+  .armory { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:10px; }
+  .weapon { background:#fffaf0; border:1px solid var(--line); border-left:6px solid var(--acc); border-radius:8px; padding:10px 12px; }
+  .weapon summary { cursor:pointer; list-style:none; display:grid; }
+  .weapon summary::-webkit-details-marker { display:none; }
+  .weapon summary b { font-family:Cinzel, serif; font-size:18px; color:var(--acc); }
+  .wtype { font-size:12px; letter-spacing:1px; text-transform:uppercase; color:var(--muted); }
+  .wwho { font-size:14px; font-style:italic; color:var(--muted); }
+  .weapon[open] { background:#fff; box-shadow:0 4px 14px #0002; }
+  .wlore { font-style:italic; margin:8px 0 6px; }
+  .weapon p { font-size:15px; margin:6px 0 0; }
+  .twocol { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:12px; }
+  .h4c { font-family:Cinzel, serif; color:var(--red); margin:6px 0; }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -254,7 +266,7 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem, lied &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Bogen</a><a href="#wapens">Wapenregels</a>
+  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem, lied &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Wapens</a><a href="#wapens">Wapenregels</a>
 </div></nav>
 
 <header class="hero">
@@ -938,8 +950,60 @@
 </div></section>
 
 <section id="bogen"><div class="wrap">
-  <h2>Welke boog kies je?</h2>
-  <p class="sub">Vier van ons dragen een boog. Zo kies je er een die mooi is, betaalbaar, en de hele dag mee te sjouwen.</p>
+  <h2>Wapens van de clan</h2>
+  <p class="sub">Elk clanlid draagt een wapen met een eigen naam. Hier lees je welk wapen, waarom, en hoe je het kiest, maakt en draagt. Altijd latex of rubber, nooit metaal.</p>
+
+  <div class="card">
+    <h3>De wapenkamer</h3>
+    <p>Elk wapen van de Getijdenwacht heeft een naam en een verhaal. Tik op een wapen voor het advies.</p>
+    <div class="armory">
+      <details class="weapon" style="--acc:#5b3a6e"><summary><span class="wtype">Recurveboog</span><b>Schemerzang</b><span class="wwho">Elowen (Lotte)</span></summary><p class="wlore">Gesneden uit de laatste tak die boven het verzonken woud uitstak. Als de pees trilt, zingt hij zacht.</p><p><b>Advies:</b> Recurve, want de bladeren komen op de gebogen uiteinden en het middenstuk. Een korte recurve van rond de 1,40 m past bij een lange jurk.</p></details>
+      <details class="weapon" style="--acc:#b8642a"><summary><span class="wtype">Recurveboog</span><b>Ochtendvonk</b><span class="wwho">Liora (Chrystel)</span></summary><p class="wlore">Haar moeder gaf hem haar aan de kust. Bij dageraad vangt het goud het eerste licht.</p><p><b>Advies:</b> Recurve, met zonnestralen van goud geverfd foam op de uiteinden. De zusterboog van Schemerzang: zelfde vorm, andere kleur.</p></details>
+      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een grotere recurve van rond de 1,60 m, passend bij zijn brede bouw. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
+      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Zwaard</span><b>Groenwacht</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Het zwaard van het gilde der woudwachters. Je krijgt het pas als je het woud trouw zweert.</p><p><b>Advies:</b> Latex eenhandszwaard van 85 tot 90 cm met een bladvormig lemmet. Draag het in een leren zwaardlus aan de riem, zodat je handen vrij zijn voor de boog.</p></details>
+      <details class="weapon" style="--acc:#6f7f86"><summary><span class="wtype">Longbow</span><b>Woordloos</b><span class="wwho">Maelis (Thirsa)</span></summary><p class="wlore">Op het hout staan runen die niemand hardop durft te lezen. Zolang Maelis zwijgt, spreekt de boog voor haar.</p><p><b>Advies:</b> Longbow: een rechte, slanke stok is het perfecte doek voor runen over de hele lengte. Geen bevestigde versieringen nodig, en dat past bij haar strakke, etherische stijl.</p></details>
+      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Strijdhamer</span><b>Vadershand</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Gesmeed door zijn vader, met maar één zin erbij: word beter dan ik.</p><p><b>Advies:</b> Latex strijdhamer van 70 tot 90 cm. Op de schouder voor foto's, en in een hamerlus aan de riem als je je handen nodig hebt.</p></details>
+      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Dolk</span><b>Eikenteken</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Het kleine mes uit verre landen, met het teken van de eik op het heft. Het enige wat zijn vader niet zelf maakte.</p><p><b>Advies:</b> Korte latex dolk van 25 tot 35 cm in een leren schede. Plak het clanteken op de schede, niet op het latex. Het echte mes blijft thuis.</p></details>
+      <details class="weapon" style="--acc:#1d3a6e"><summary><span class="wtype">Zwaard</span><b>Dauwbreker</b><span class="wwho">Valerian (Vincent)</span></summary><p class="wlore">Het zwaard van de leider. In het gevest zit een blauwe steen die gloeit bij dageraad, net als zijn ketting.</p><p><b>Advies:</b> Latex ridderzwaard met een kruisgevest, 85 tot 95 cm. Kies er een met blauw in het gevest, of bind er een blauw lint om. Aan de linkerheup als je rechtshandig bent.</p></details>
+      <details class="weapon" style="--acc:#9a7a2a"><summary><span class="wtype">Staf</span><b>Lentehart</b><span class="wwho">Elara (Ilse)</span></summary><p class="wlore">Niet gesneden maar gegroeid: een tak die de eik haar gaf. Waar zij hem neerzet, bloeit het gras.</p><p><b>Advies:</b> Een lichte staf tot ongeveer je kin, met ronde uiteinden en een rubber dopje onderaan. Het kristal stevig vastlijmen, zonder scherpe punten.</p></details>
+      <details class="weapon" style="--acc:#3b3a2a"><summary><span class="wtype">Twee dolken</span><b>Wortel en Doorn</b><span class="wwho">Rowan (Lennart)</span></summary><p class="wlore">Twee messen van hetzelfde hout als zijn speld. Wortel houdt vast, Doorn prikt.</p><p><b>Advies:</b> Twee latex dolken van 35 tot 45 cm, gekruist op de rug in een leren draagtuig, of één op elke heup. Dat laatste is makkelijker zitten in de trein.</p></details>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Longbow of recurve? De keuzehulp</h3>
+    <div class="tablewrap"><table>
+      <tr><th>Wil je...</th><th>Kies</th><th>Waarom</th></tr>
+      <tr><td>Runen of patronen over de hele boog schilderen</td><td><b>Longbow</b></td><td>Een rechte, gladde stok is een makkelijk doek om op te schilderen.</td></tr>
+      <tr><td>Bladeren, vlammetjes of ornamenten op de boog vastmaken</td><td><b>Recurve</b></td><td>De gebogen uiteinden en het brede middenstuk geven houvast. Een longbow is te dun en buigt, dan scheurt of valt je versiering eraf.</td></tr>
+      <tr><td>Zo simpel en goedkoop mogelijk</td><td><b>Longbow</b></td><td>Eén stuk, weinig te maken. Verf en een leren greep zijn genoeg.</td></tr>
+      <tr><td>Het meest elfachtige, sierlijke silhouet</td><td><b>Recurve</b></td><td>De naar voren gebogen uiteinden zijn het klassieke elfenbeeld.</td></tr>
+      <tr><td>Makkelijk de hele dag in de drukte</td><td><b>Korte recurve</b></td><td>1,30 tot 1,50 m blijft minder haken dan een longbow van 1,70 m.</td></tr>
+    </table></div>
+    <div class="twocol">
+      <div>
+        <h4 class="h4c">Zo versier je een recurve</h4>
+        <ol class="steps">
+          <li>Knip blaadjes, vlammetjes of stralen uit dun EVA-foam (2 mm).</li>
+          <li>Buig ze met een föhn of heteluchtpistool in een natuurlijke krul.</li>
+          <li>Sealen en verven: paars, goud of zilver, met een donkere wash in de nerven.</li>
+          <li>Plak ze met contactlijm op de uiteinden en het middenstuk. Niet op de delen die buigen.</li>
+          <li>Zet ze extra vast door er dun koord of draad omheen te wikkelen.</li>
+        </ol>
+      </div>
+      <div>
+        <h4 class="h4c">Zo versier je een longbow</h4>
+        <ol class="steps">
+          <li>Schuur licht en geef de boog een grondkleur, bijvoorbeeld lichtgrijs.</li>
+          <li>Teken de runen eerst met potlood, of gebruik afplaktape als sjabloon.</li>
+          <li>Trek ze over met een gouden of zilveren acrylstift. Dat gaat strakker dan een kwastje.</li>
+          <li>Een laag blanke lak erover, zodat het niet afgeeft.</li>
+          <li>Wikkel het midden in suèdekoord als greep.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
   <div class="card bows">
     <h3>Lengte gaat om je lichaam, niet om man of vrouw</h3>
     <svg viewBox="0 0 500 220" role="img" aria-label="Vergelijking van boogtypes naast een persoon van 1,80 meter">
@@ -952,24 +1016,14 @@
     </svg>
     <div class="bowlabels"><span><b>Jij</b>1,80 m</span><span><b>Longbow</b>ca. 1,70 m+</span><span><b>Recurve</b>ca. 1,50 m</span><span><b>Korte boog</b>ca. 1,20 m</span><span><b>Kruisboog</b>niet doen</span></div>
     <ul style="margin-top:16px">
-      <li><b>Longbow:</b> lang, slank en recht. Ziet er het meest elfachtig uit, maar is in de drukte lastig. Hij blijft overal haken.</li>
-      <li><b>Recurve:</b> de uiteinden buigen naar voren. Sierlijk en elegant, en korter dan een longbow. Mooi voor een elf.</li>
+      <li><b>Longbow:</b> lang, slank en recht. Simpel, en ideaal om op te schilderen, maar er is geen plek om versieringen vast te maken. In de drukte blijft hij sneller haken.</li>
+      <li><b>Recurve:</b> de uiteinden buigen naar voren. Sierlijk en korter dan een longbow, en op de uiteinden en het middenstuk kun je bladeren en ornamenten vastmaken.</li>
       <li><b>Korte boog:</b> ongeveer 1,20 tot 1,50 m. Licht, makkelijk op de rug, en de hele dag mee te sjouwen. Het meest praktisch.</li>
       <li><b>Kruisboog:</b> niet elfachtig, zwaar, en lastig van latex te krijgen. Niet doen.</li>
     </ul>
     <p>Bij een echte boog hangt de juiste lengte af van je armspanwijdte, niet van of je man of vrouw bent. Maar jullie schieten niet, de boog is een kostuumonderdeel. Kies dus vooral wat je fijn vindt om te dragen: een boog tot ongeveer je schouder is ideaal.</p>
   </div>
 
-  <div class="card">
-    <h3>Ons advies per persoon</h3>
-    <table>
-      <tr><th>Wie</th><th>Boog</th><th>Waarom</th></tr>
-      <tr><td>Lotte</td><td>Korte recurve, paars met bladeren</td><td>Elegant en etherisch, en licht genoeg bij een lange jurk.</td></tr>
-      <tr><td>Chrystel</td><td>Korte recurve, goud met zonnestralen</td><td>Snel en sierlijk, past bij het zusterpaar met Lotte.</td></tr>
-      <tr><td>William</td><td>Iets langere boog (longbow-stijl), zilver met eikenbladeren</td><td>De schutter van de clan. Breed postuur, dus een langere boog staat goed.</td></tr>
-      <tr><td>Thirsa</td><td>Slanke longbow, lichtgrijs met zilveren runen</td><td>Lang en slank, en een elegante lange boog zoals Legolas. Lichter van kleur dan die van William, zodat ze verschillen.</td></tr>
-    </table>
-  </div>
 
   <div class="card">
     <h3>Waar koop je een boog?</h3>
@@ -988,7 +1042,7 @@
       <div class="grip" aria-hidden="true"></div>
       <ol class="steps" style="flex:1;min-width:240px">
         <li><b>Schuren:</b> schuur de boog licht op, dan hecht de verf beter.</li>
-        <li><b>Kleur:</b> beits hem bruin, of verf hem in jouw kleur: paars voor Lotte, goud voor Chrystel, zilver voor William, lichtgrijs met runen voor Thirsa.</li>
+        <li><b>Kleur:</b> beits hem bruin, of verf hem in jouw kleur: paars voor Schemerzang, goud voor Ochtendvonk, zilver voor Eikenfluister, lichtgrijs met runen voor Woordloos.</li>
         <li><b>Versieren:</b> schilder met acrylverf ranken, bladeren of zonnestralen langs de boog.</li>
         <li><b>Lakken:</b> een laagje blanke lak erover, dan blijft je verf heel.</li>
         <li><b>Leren greep:</b> wikkel het midden strak in met suèdekoord of een leren reep. Zet begin en eind vast met een druppel lijm. Dit maakt een speelgoedboog meteen echt.</li>
@@ -1006,6 +1060,68 @@
       <li><b>Pijlkoker kopen:</b> een leren koker kost ongeveer €45 tot €60 bij LARP-winkels.</li>
       <li><b>Pijlkoker zelf maken:</b> een kartonnen posterkoker, bekleed met nepleer of een oude leren jas, met een riem van een oude tas. Plak het clanwapen erop.</li>
     </ul>
+  </div>
+
+  <div class="card">
+    <h3>Zwaarden</h3>
+    <p class="hint">Groenwacht (Aeron) en Dauwbreker (Valerian)</p>
+    <ul>
+      <li><b>Kies latex:</b> een LARP-zwaard van latex met een foamkern. Nooit hout of metaal.</li>
+      <li><b>Lengte:</b> een eenhandszwaard van 75 tot 95 cm. Een tweehandszwaard is te groot voor de drukte.</li>
+      <li><b>Vorm:</b> bladvormig en sierlijk voor een elf, recht met een kruisgevest voor een leider of ridder.</li>
+      <li><b>Dragen:</b> een leren zwaardlus aan de riem is goedkoper en lichter dan een schede. Draag het aan de kant tegenover je schrijfhand.</li>
+      <li><b>Niet zelf verven:</b> gewone acrylverf barst op latex. Koop het zwaard in de goede kleur, en versier liever het gevest met lint of leer.</li>
+      <li><b>Onderhoud:</b> af en toe siliconenspray, en nooit in de volle zon of een hete auto laten liggen.</li>
+      <li><b>Kosten:</b> nieuw ongeveer €70 tot €130 bij LARP-winkels. Tweedehands op Marktplaats is vaak de helft.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Dolken en messen</h3>
+    <p class="hint">Eikenteken (Roderik) en Wortel en Doorn (Rowan)</p>
+    <ul>
+      <li><b>Altijd latex:</b> echte messen mogen niet, ook niet bot. Roderiks echte mes blijft dus thuis.</li>
+      <li><b>Lengte:</b> 25 tot 45 cm. Kort genoeg om de hele dag te dragen.</li>
+      <li><b>Zachtst:</b> dolken zonder harde kern (coreless) zijn het veiligst in de drukte.</li>
+      <li><b>Dragen:</b> in een leren schede schuin op de heup, of gekruist op de rug in een draagtuig.</li>
+      <li><b>Versieren:</b> zet het clanteken of een lint op de schede, niet op het latex.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Strijdhamer</h3>
+    <p class="hint">Vadershand (Roderik)</p>
+    <ul>
+      <li><b>Latex:</b> een LARP-strijdhamer van 70 tot 90 cm. Licht genoeg om de hele dag te dragen.</li>
+      <li><b>Pose:</b> op de schouder voor foto's. Dat staat stoer en niemand loopt ertegenaan.</li>
+      <li><b>Dragen:</b> een leren hamerlus aan de riem, of aan een riem over de rug.</li>
+      <li><b>Niet zwaaien:</b> in de drukte blijft hij op de schouder of in de lus.</li>
+      <li><b>Kosten:</b> rond €100 nieuw, bijvoorbeeld bij Epic Armoury of Celtic WebMerchant.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Staf</h3>
+    <p class="hint">Lentehart (Elara)</p>
+    <ul>
+      <li><b>Licht materiaal:</b> bamboe, PVC-buis of een lichte, droge tak. Geen zware eiken stok.</li>
+      <li><b>Lengte:</b> tot ongeveer je kin. Hoger blijft haken in takken en tentdoek.</li>
+      <li><b>Veilig:</b> ronde uiteinden en een rubber stoelpootdopje onderaan. Dan loopt hij ook niet weg op stenen.</li>
+      <li><b>Het kristal:</b> een glazen bol of acrylkristal, stevig vastgezet met tweecomponentenlijm. Geen scherpe punten.</li>
+      <li><b>Versieren:</b> klimop, kunstbloemen en linten met dun binddraad, en goudverf in de groeven van het hout.</li>
+      <li><b>Regels:</b> een staf kan als slagwapen gelden. Draag hem als wandelstaf, houd hem licht en bot, en vraag het bij twijfel na bij de organisatie.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>Voor alle wapens</h3>
+    <ol class="steps">
+      <li>Altijd latex of rubber, nooit metaal en nooit scherp.</li>
+      <li>Vervoer alles samen in een dichte tas, ingepakt in een doek: minstens drie handelingen om het eruit te halen.</li>
+      <li>Nooit mee zwaaien in de drukte. Een wapen is voor de foto en het verhaal.</li>
+      <li>Zet je naam op een stukje tape aan de binnenkant van de schede of lus. Op een festival lijkt alles op elkaar.</li>
+      <li>Bewaar latex koel en droog, en hang het op in plaats van het neer te leggen. Dan blijft het recht.</li>
+    </ol>
   </div>
 </div></section>
 

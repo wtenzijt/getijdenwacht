@@ -1,6 +1,6 @@
 // Verhaalboek per personage, stappenplannen en de interactieve kaart.
 const CH = {
-  lotte: { naam:'Elowen Schemerblad', wie:'Lotte', acc:'#5b3a6e', img:'img/lotte.jpg',
+  lotte: { wapen:'Schemerzang (recurveboog)', naam:'Elowen Schemerblad', wie:'Lotte', acc:'#5b3a6e', img:'img/lotte.jpg',
     pages:[
       ['Het verzonken woud', 'Elowen groeide op in een woud dat zo oud was dat de bomen namen hadden. In één nacht steeg het zwarte water. Ze herinnert zich alleen de kou, en een hand die haar eruit trok.'],
       ['De vreemde mentor', 'De man in de grijze mantel leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora.'],
@@ -15,7 +15,7 @@ const CH = {
       ['Proefdag', 'Oefen een keer thuis met puntoren, huidlijm en make-up: gouden en bronzen runen bij de slapen. Eerst lenzen in, verf weg van de ogen.'],
       ['Op de dag', 'Volgorde: lenzen, make-up, oren, jurk, korset, riem, diadeem, boog en koker. Laarzen met bruine suède repen. Neem huidlijm mee in een tasje.'],
     ]},
-  chrystel: { naam:'Liora Dauwkust', wie:'Chrystel', acc:'#b8642a', img:'img/chrystel.jpg',
+  chrystel: { wapen:'Ochtendvonk (recurveboog)', naam:'Liora Dauwkust', wie:'Chrystel', acc:'#b8642a', img:'img/chrystel.jpg',
     pages:[
       ['De Dauwkust', 'Liora werd geboren waar het woud de zee raakt. Elke ochtend werd ze wakker voor de zonsopgang, en haar moeder leerde haar de sterren.'],
       ['De vloed', 'Het zwarte tij nam de kust. Haar moeder werd meegesleurd en is nooit gevonden. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
@@ -30,7 +30,7 @@ const CH = {
       ['Boog', 'Korte recurve of kinderboog, goud geverfd met zonnestralen, greep in leer.'],
       ['Op de dag', 'Volgorde: make-up (roest en goud, gouden sproetjes), nep-tattoos, oren, kleding, riem, haar met vlechtjes, schelpjes en gouden draad, diadeem, boog.'],
     ]},
-  william: { naam:'Aeron Eikenschild', wie:'William', acc:'#2e5e3a', img:'img/william.jpg',
+  william: { wapen:'Eikenfluister (recurveboog) en Groenwacht (zwaard)', naam:'Aeron Eikenschild', wie:'William', acc:'#2e5e3a', img:'img/william.jpg',
     pages:[
       ['Het gilde', 'Aeron groeide op tussen de woudwachters van Eikenhart. Hij was de luidste leerling, en de beste schutter.'],
       ['De verboden magie', 'Als hij zijn hand op een boom legt, fluistert die terug. Het gilde verbiedt magie aan krijgers, dus houdt hij het geheim. Alleen Elowen weet het.'],
@@ -42,10 +42,10 @@ const CH = {
       ['Maliën', 'Koop een maliënkraag of korte nepmaliënkolder, of brei er een met stug grijs garen en dep er zilververf op.'],
       ['Foam-pantser', 'Maak schouderstukken en onderarmbeschermers van EVA-foam: patroon, snijden, verwarmen, sealen, zilver verven en een zwarte wash in de naden.'],
       ['Mantel', 'Een mosgroene wollen mantel met kap. Verweer de rand met thee of koffie en wat schuurpapier. Vastzetten met een eikenbladspeld.'],
-      ['Wapens', 'Een langere boog in zilver met eikenbladeren, plus een LARP-zwaard van latex.'],
+      ['Wapens', 'Eikenfluister: een grote recurveboog in zilver met foam eikenbladeren. Groenwacht: een latex bladzwaard in een zwaardlus.'],
       ['Op de dag', 'Volgorde: kleding, maliën, pantser, riem, pruik met vlechten, oren erin onder de pruik, wat bruine schaduw, mantel, wapens.'],
     ]},
-  rick: { naam:'Roderik Nachthamer', wie:'Rick', acc:'#7a2e1f', img:'img/rick.jpg',
+  rick: { wapen:'Vadershand (strijdhamer) en Eikenteken (dolk)', naam:'Roderik Nachthamer', wie:'Rick', acc:'#7a2e1f', img:'img/rick.jpg',
     pages:[
       ['De smidse', 'Roderik groeide op in de heuvels als zoon van een smid. "Word beter dan ik," zei zijn vader. De hamer smeedde hij zelf voor zijn zoon.'],
       ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het zijn vader ooit, als dank voor een zwaard.'],
@@ -60,7 +60,7 @@ const CH = {
       ['Wapens', 'Een LARP-strijdhamer van latex en een latex dolk in een leren schede. Het echte mes blijft thuis.'],
       ['Op de dag', 'Volgorde: zwarte broek en laarzen, gambeson, maliën, pantser, riem, wat schaduw en vuil, nepletterlitteken, hamer.'],
     ]},
-  thirsa: { naam:'Maelis Zilverwilg', wie:'Thirsa', acc:'#6f7f86', img:'img/thirsa.jpg',
+  thirsa: { wapen:'Woordloos (longbow)', naam:'Maelis Zilverwilg', wie:'Thirsa', acc:'#6f7f86', img:'img/thirsa.jpg',
     pages:[
       ['Het Runengilde', 'Maelis groeide op tussen rollen perkament. Ze kon runen lezen voordat ze kon praten.'],
       ['Het boek', 'Diep in het archief vond ze een boek dat niemand kon lezen. Zij wel. Ze heeft het sindsdien nooit meer weggelegd.'],
@@ -71,11 +71,11 @@ const CH = {
       ['Jurk', 'Een lange mosgroene chiffon jurk met wijde mouwen. Zoek tweedehands op "chiffon maxi jurk".'],
       ['Sjaal en riem', 'Een lichte zilvergrijze chiffon sjaal over de schouders en een smalle zilveren riem of koord.'],
       ['Het boek', 'Koop een oud boek bij de kringloop. Verf de kaft donker en schilder er zilveren runen op. Draag het aan een leren riempje.'],
-      ['Boog', 'Een slanke langere boog, lichtgrijs geverfd met zilveren runen en een grijze suède greep.'],
+      ['Boog', 'Woordloos: een slanke longbow, lichtgrijs, met runen in zilverstift en een grijze suède greep.'],
       ['Proefdag', 'Oefen thuis met de puntoren en huidlijm. Doe eerst een huidtest.'],
       ['Op de dag', 'Volgorde: zilveren highlight en kleine runen bij de slaap, oren, jurk, sjaal, riem, dunne vlechtjes, boek, boog. Comfortabele laarsjes.'],
     ]},
-  vincent: { naam:'Valerian Morgenster', wie:'Vincent', acc:'#1d3a6e', img:'img/vincent.jpg',
+  vincent: { wapen:'Dauwbreker (zwaard)', naam:'Valerian Morgenster', wie:'Vincent', acc:'#1d3a6e', img:'img/vincent.jpg',
     pages:[
       ['Een warm huis', 'Valerian groeide op bij een liefdevol gezin in de heuvels. Hij wist niet dat ze niet zijn echte ouders waren.'],
       ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom.'],
@@ -90,7 +90,7 @@ const CH = {
       ['Zwaard', 'Een LARP-zwaard van latex, geen metaal.'],
       ['Op de dag', 'Volgorde: nep-tattoos op handen, pols en nek, kleding, riem, pantser, jas, ketting en ringen, zwaard. Bril gewoon op.'],
     ]},
-  ilse: { naam:'Elara Bloesemlicht', wie:'Ilse', acc:'#9a7a2a', img:'img/ilse.jpg',
+  ilse: { wapen:'Lentehart (staf)', naam:'Elara Bloesemlicht', wie:'Ilse', acc:'#9a7a2a', img:'img/ilse.jpg',
     pages:[
       ['Tussen de dieren', 'Elara groeide op in een vossenhol in de heuvels. Herten, vossen en vogels waren haar eerste familie.'],
       ['De vogels spreken', 'De vogels vertelden haar als eerste in de heuvels over het zwarte water. Nu zijn ze de boodschappers van de clan.'],
@@ -105,7 +105,7 @@ const CH = {
       ['Proefdag', 'Oefen de make-up: gouden glitter, gouden sproetjes en geschilderde bloemen bij de slapen. Test de huidlijm voor de oren.'],
       ['Op de dag', 'Volgorde: make-up, oren, jurk, sjerp, haar met vlechtjes en bloemen, kroon, kruidenbuideltje, staf. Gouden ballerina\'s of sandalen.'],
     ]},
-  lennart: { naam:'Rowan Schaduwpad', wie:'Lennart', acc:'#3b3a2a', img:'img/lennart.webp',
+  lennart: { wapen:'Wortel en Doorn (twee dolken)', naam:'Rowan Schaduwpad', wie:'Lennart', acc:'#3b3a2a', img:'img/lennart.webp',
     pages:[
       ['Gevonden', 'Rowan werd als baby gevonden in het bos aan de rand van de heuvels, met alleen een houten speld met een eik, een zon en een maan.'],
       ['De houthakkers', 'Een arm maar warm houthakkersgezin voedde hem op, tot de vloed hun huis nam. Sindsdien zwerft hij, op zoek naar een thuis.'],
@@ -143,7 +143,7 @@ const HOT = {
     [50,24,'Korset','Bruin leren onderborstkorset over de jurk. Laat het passend maken.'],
     [44,40,'Jurk en mouwen','Lange jurk van bosgroen en paars fluweel met chiffon mouwen. Zoek tweedehands op "fluwelen maxi jurk".'],
     [49,43,'Riem met tasjes','Leren riem met kleine tasjes voor haar kruiden.'],
-    [58,40,'Boog','Korte recurve of kinderboog, paars geverfd met bladeren, greep in suèdekoord.'],
+    [58,40,'Schemerzang','Korte recurveboog, paars geverfd, met foam bladeren op de uiteinden en een greep van suèdekoord.'],
     [40,8,'Pijlkoker','Koker op de rug met 3 tot 4 LARP-pijlen met zachte kop.'],
     [47,92,'Laarzen','Haar eigen zwarte laarzen, omwikkeld met bruine suède repen.'],
     [46,32,'Clanembleem','Houten speldje met het wapen, links op het korset.'],
@@ -155,7 +155,7 @@ const HOT = {
     [43,55,'Dageraadlaag','Chiffon in roest en oranje over een mosgroene linnen jurk. Zoom onregelmatig knippen en laten rafelen.'],
     [47,42,'Riem met tasjes','Brede leren riem met een paar tasjes.'],
     [41,46,'Onderarmbeschermers','Leren onderarmbeschermers, passen bij de boog.'],
-    [62,55,'Boog','Korte recurve, goud geverfd met zonnestralen.'],
+    [62,55,'Ochtendvonk','Korte recurveboog, goud geverfd, met zonnestralen van foam op de uiteinden.'],
     [50,96,'Voeten','Op de foto blootsvoets, maar neem op het festival bruine sandalen of laarsjes.'],
     [55,35,'Clanembleem','Houten speldje met het wapen aan de riem of op de schouder.'],
   ],
@@ -164,8 +164,8 @@ const HOT = {
     [52,19,'Mantelspeld','Zilveren speld in de vorm van een eikenblad, houdt de mantel dicht.'],
     [43,31,'Maliën','Gebreide nepmaliën, zilver gedept. Lichter dan echt metaal.'],
     [42,48,'Onderarmbeschermers','EVA-foam, verwarmd in vorm, gesealed, zilver geverfd met zwarte wash.'],
-    [51,40,'Riem en zwaard','Brede leren riem met een latex LARP-zwaard. Nooit metaal.'],
-    [62,50,'Boog','Langere boog, zilver geverfd met eikenbladeren.'],
+    [51,40,'Groenwacht','Zijn zwaard: latex, bladvormig lemmet, in een leren zwaardlus aan de brede riem.'],
+    [62,50,'Eikenfluister','Grote recurveboog, zilver, met foam eikenbladeren op de uiteinden en het middenstuk.'],
     [57,9,'Pijlkoker','Koker op de rug met LARP-pijlen.'],
     [40,60,'Mantel','Mosgroene wollen mantel met kap, verweerd met thee en schuurpapier.'],
     [46,85,'Laarzen','Bruine laarzen, eventueel omwikkeld met leren repen.'],
@@ -173,11 +173,11 @@ const HOT = {
   ],
   rick: [
     [48,12,'Gezicht','Een beetje schaduw, wat vuil en een nepletterlitteken door de wenkbrauw.'],
-    [60,6,'Strijdhamer','LARP-strijdhamer van latex op de schouder.'],
+    [60,6,'Vadershand','Zijn latex strijdhamer, gesmeed door zijn vader. Op de schouder voor de foto.'],
     [55,20,'Schouders','Zwart leer of foam met gouden randen.'],
     [49,30,'Gambeson','Bordeauxrode gewatteerde wapenrok, kant-en-klaar te koop.'],
     [48,42,'Riem met tasjes','Brede zwarte riem met gouden gesp en tasjes.'],
-    [54,52,'Dolk','Latex dolk in een leren schede. Het echte mes blijft thuis.'],
+    [54,52,'Eikenteken','Korte latex dolk in een leren schede, met het clanteken op de schede.'],
     [59,45,'Onderarmbeschermers','Zwart leer met gouden randen.'],
     [47,88,'Laarzen','Zwarte hoge laarzen.'],
     [45,25,'Clanembleem','Patch met het wapen op de borst van de gambeson.'],
@@ -187,7 +187,7 @@ const HOT = {
     [45,21,'Vlechtjes','Dunne vlechten aan de zijkant, eventueel met een zilveren sieraad.'],
     [42,40,'Sjaal','Lichte zilvergrijze chiffon sjaal over de schouders.'],
     [51,37,'Het boek','Oud boek van de kringloop. Kaft donker verven en er zilveren runen of een boom op schilderen.'],
-    [58,26,'Boog','Slanke langere boog, lichtgrijs met zilveren runen.'],
+    [58,26,'Woordloos','Slanke longbow, lichtgrijs, met runen in zilverstift over de hele lengte.'],
     [55,75,'Jurk','Lange mosgroene chiffon jurk met wijde mouwen.'],
     [49,95,'Laarsjes','Comfortabele bruine of grijze laarsjes.'],
     [52,27,'Clanembleem','Houten speldje met het wapen op de sjaal, als sluiting.'],
@@ -199,14 +199,14 @@ const HOT = {
     [57,25,'Schouderstuk','Eén schouderstuk van foam, zilver geverfd.'],
     [43,50,'Fluwelen jas','Lange diepblauwe fluwelen jas of mantel.'],
     [48,37,'Riem en vest','Brede bruine leren riem en vest.'],
-    [56,52,'Zwaard','LARP-zwaard van latex.'],
+    [56,52,'Dauwbreker','Latex ridderzwaard met kruisgevest en een blauwe steen of blauw lint.'],
     [47,80,'Laarzen','Bruine laarzen.'],
     [44,24,'Clanembleem','Speld met het wapen op de kraag van de jas.'],
   ],
   ilse: [
     [52,6,'Bloemenkroon','Gouden diadeem met kunstbloemen, blaadjes en veertjes in bordeaux en goud.'],
     [56,14,'Make-up en oren','Gouden glitter en sproetjes, geschilderde bloemen bij de slapen, puntoren met huidlijm.'],
-    [38,8,'Staf','Tak glad schuren, goud verven, klimop, bloemen en lint eromheen, kristal bovenop. Licht en zonder punten.'],
+    [38,8,'Lentehart','Haar staf: lichte tak, goud geverfd, met klimop, bloemen en lint, een kristal bovenop en een rubber dopje onderaan.'],
     [54,38,'Sjerp','Bordeauxrood lint of sjerp om de taille.'],
     [47,48,'Kruidenbuideltje','Klein leren of stoffen buideltje.'],
     [57,72,'Jurk','Lange mosgroene chiffon jurk met gouden details.'],
@@ -221,7 +221,7 @@ const HOT = {
     [46,51,'Riem met tasjes','Riem vol tasjes en kruidenzakjes.'],
     [54,56,'Houten lepel','Hij is de kok van de clan.'],
     [52,62,'Tuniek','Mosgroene linnen tuniek.'],
-    [57,40,'Dolken','Twee latex dolken gekruist op de rug (niet op de foto).'],
+    [57,40,'Wortel en Doorn','Twee latex dolken, gekruist op de rug of op elke heup één (niet op de foto).'],
     [46,88,'Laarzen','Zwarte hoge laarzen.'],
   ],
 };
@@ -289,6 +289,8 @@ document.querySelectorAll('.check').forEach(ul => {
     s.dataset.open = id; s.dataset.t = 'kostuum'; s.title = 'Bekijk het kostuum';
   };
   img.src = c.img;
+  const wl = card.querySelector('ul:not(.check)');
+  if (wl && c.wapen) { const li = document.createElement('li'); li.innerHTML = '<b>Wapen:</b> ' + esc(c.wapen); wl.appendChild(li); }
   const btn = document.createElement('div');
   btn.className = 'cardbtns';
   btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="kostuum">Bekijk het kostuum</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button>`;
