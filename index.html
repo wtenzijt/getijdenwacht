@@ -246,6 +246,15 @@
   .weapon p { font-size:15px; margin:6px 0 0; }
   .twocol { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:16px; margin-top:12px; }
   .h4c { font-family:Cinzel, serif; color:var(--red); margin:6px 0; }
+  @media (max-width:600px) {
+    .vast tr:first-child { display:none; }
+    .vast tr { display:block; border:1px solid var(--line); border-radius:8px; margin:0 0 10px; padding:6px 10px; background:#fffaf0; }
+    .vast td { display:block; border:none; padding:3px 0; }
+    .vast td:nth-child(2)::before { content:"Wapen: "; font-weight:600; }
+    .vast td:nth-child(3)::before { content:"Koop: "; font-weight:600; }
+    .vast td:nth-child(4)::before { content:"Maak: "; font-weight:600; }
+    .vast td:nth-child(5)::before { content:"Dragen: "; font-weight:600; }
+  }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
 
@@ -561,7 +570,7 @@
       <ul><li>Natuurmagie, boog en een slimme vechtstijl</li><li>Kan opgaan in bladeren en schaduw</li><li>Draagt de ring met het laatste zaadje van haar woud</li><li>Zwakte: vertrouwt mensen te snel</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="lotte">
-          <li>Lange jurk in bosgroen of paars, fluweel met chiffon mouwen</li>
+          <li>Lange fluwelen jurk in bosgroen met paarse panelen en paarse chiffon mouwen</li>
           <li>Bruin leren onderborstkorset</li>
           <li>Riem met tasjes voor kruiden</li>
           <li>Diadeem met blaadjes, zelf antiek brons verven</li>
@@ -584,17 +593,17 @@
       <ul><li>Leest sterren, ziet de toekomst in schaduwen</li><li>Beheerst schaduwmagie, maar is bang voor het donker</li><li>Draagt een amulet van zeeglas dat oplicht bij dageraad</li><li>Zus van Aeron, pleegzus van Elowen</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="chrystel">
-          <li>Linnen tuniek of jurk in mosgroen</li>
+          <li>Mosgroene linnen jurk</li>
           <li>Chiffon overlaag in roest en oranje, gerafelde zoom</li>
           <li>Leren riem met tasjes</li>
           <li>Leren onderarmbeschermers</li>
           <li>Gouden diadeem, zelf versieren met zeeglas</li>
           <li>Gouden nep-tattoos (sterrenbeelden) en donkere ranken</li>
           <li>Puntoren en huidlijm</li>
-          <li>Hanger met zeeglas of kristal (haar amulet)</li>
+          <li>Hanger met een groen stukje zeeglas aan een leren koord (haar amulet)</li>
           <li>Boog in goud met zonnestralen</li>
           <li>Schelpjes en gouden draad voor in het haar</li>
-          <li>Clanembleem: aan de riem of op de schouder</li>
+          <li>Clanembleem: aan de riem</li>
         </ul>
       </details>
     </article>
@@ -609,7 +618,7 @@
         <ul class="check" data-who="william">
           <li>Bosgroene tuniek tot halverwege de dij</li>
           <li>Donkere broek en bruine laarzen</li>
-          <li>Nepmaliën of maliënkraag (gebreid, zilver)</li>
+          <li>Maliënkraag met schouderstukken, gebreid en zilver gedept</li>
           <li>EVA-foam voor schouders en onderarmen, zelf maken</li>
           <li>Brede leren riem, pijlkoker, zwaardriem</li>
           <li>Mosgroene mantel met kap, verweerd</li>
@@ -633,13 +642,13 @@
         <ul class="check" data-who="rick">
           <li>Gambeson (gewatteerde wapenrok) in bordeauxrood</li>
           <li>Zwarte broek en zwarte laarzen</li>
-          <li>Nepmaliënkolder of maliënkraag</li>
-          <li>Schouders en onderarmen van zwart leer of foam met gouden randen</li>
+          <li>Korte nepmaliënkolder tot de heup</li>
+          <li>Schouderstukken en onderarmbeschermers van zwart leer met gouden randen</li>
           <li>Brede zwarte riem met gouden gesp en tasjes</li>
           <li>LARP-strijdhamer van latex</li>
           <li>LARP-dolk van latex in een leren schede (niet het echte mes)</li>
           <li>Een beetje make-up: schaduw, vuil, nepletterlitteken</li>
-          <li>Gouden hamer- of aambeeldsymbool op riem of gambeson</li>
+          <li>Gouden aambeeldsymbool op de riem</li>
           <li>Clanembleem: als patch op de gambeson</li>
         </ul>
       </details>
@@ -653,16 +662,16 @@
       <ul><li>Leest runen, spreekt spreuken en schiet met de boog</li><li>Kent de ware naam van het oerwezen achter de Zwarte Vloed</li><li>Draagt altijd haar boek met vergeten kennis</li><li>Zwakte: lafheid op het verkeerde moment</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="thirsa">
-          <li>Lange jurk in mosgroen, van chiffon of iets dat op zijde lijkt, met wijde mouwen (zoek tweedehands op "chiffon maxi jurk")</li>
-          <li>Lichte zilvergrijze chiffon sjaal of cape over de schouders</li>
-          <li>Smalle zilveren riem of gevlochten koord om de taille</li>
+          <li>Lange mosgroene chiffon jurk met wijde mouwen (zoek tweedehands op "chiffon maxi jurk")</li>
+          <li>Lichte zilvergrijze chiffon sjaal over de schouders</li>
+          <li>Smalle zilveren riem om de taille</li>
           <li>Puntoren en huidlijm</li>
           <li>Oud boek van de kringloop, kaft zelf beschilderen met zilveren runen</li>
-          <li>Leren riempje of tasje om het boek aan te dragen</li>
+          <li>Leren riempje om het boek aan de riem te hangen</li>
           <li>Make-up: zilveren highlight en een paar kleine runen bij de slaap</li>
           <li>Boog in lichtgrijs met zilveren runen, grijze suède greep</li>
           <li>Dunne vlechtjes in het haar, eventueel met een zilveren haarsieraad</li>
-          <li>Comfortabele grijze of bruine laarsjes</li>
+          <li>Comfortabele bruine laarsjes</li>
           <li>Clanembleem: als sluiting van de sjaal</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Thirsa schildert zelf: boek, boog en runen. Haar lange, slanke bouw past perfect bij een lange chiffon jurk.</p>
@@ -679,10 +688,10 @@
         <ul class="check" data-who="vincent">
           <li>Ivoorwit hemd met wijde mouwen</li>
           <li>Donkerbruine broek en bruine laarzen</li>
-          <li>Lange diepblauwe fluwelen mantel of jas</li>
+          <li>Lange diepblauwe fluwelen jas zonder mouwen, zoals op zijn portret</li>
           <li>Brede bruine leren riem</li>
-          <li>Leren vest of onderarmbeschermers</li>
-          <li>Eén schouderstuk van foam, zelf zilver of goud verven</li>
+          <li>Bruin leren vest en leren onderarmbeschermers</li>
+          <li>Eén schouderstuk van foam, zelf zilver verven</li>
           <li>Ketting met grote blauwe steen (zijn belangrijkste onderdeel)</li>
           <li>Een paar ringen</li>
           <li>Nep-tattoos: ranken op handen, pols en nek</li>
@@ -702,16 +711,16 @@
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="ilse">
           <li>Lange chiffon jurk in mosgroen (zoek tweedehands op "chiffon maxi jurk")</li>
-          <li>Bordeauxrood lint of sjerp om de taille</li>
+          <li>Bordeauxrode sjerp om de taille</li>
           <li>Gouden diadeem met kunstbloemen en blaadjes in bordeaux en goud</li>
-          <li>Veertjes voor in het haar of aan de kroon</li>
-          <li>Pruik of eigen haar met vlechtjes en bloemen erin</li>
+          <li>Kleine veertjes aan de kroon</li>
+          <li>Eigen haar in golven, met dunne vlechtjes en bloemen erin</li>
           <li>Puntoren en huidlijm</li>
           <li>Make-up: gouden glitter, gouden sproetjes, geschilderde bloemen bij de slapen</li>
           <li>Staf: tak, glad geschuurd en goud geverfd, met klimop, bloemen, lint en een kristal bovenop</li>
           <li>Klein kruidenbuideltje aan de riem</li>
-          <li>Gouden of bruine ballerina's of sandalen</li>
-          <li>Clanembleem: aan de sjerp of ketting</li>
+          <li>Bruine leren sandalen</li>
+          <li>Clanembleem: aan de sjerp</li>
         </ul>
         <p style="font-size:15px;color:var(--muted)">Ilse schildert zelf: diadeem, staf en make-up. Houd de staf licht en zonder scherpe punten, en vervoer hem ingepakt.</p>
       </details>
@@ -724,13 +733,13 @@
       <ul><li>Twee dolken, schaduwmagie en een slimme vechtstijl</li><li>Als baby gevonden met een houten speld met het wapen van de Getijdenwacht</li><li>Rivaal van Aeron, partner van Maelis, kok van de clan</li><li>Zwakte: woede</li></ul>
       <details><summary>Kostuum: boodschappenlijst</summary>
         <ul class="check" data-who="lennart">
-          <li>Linnen tuniek in mosgroen of zwart</li>
-          <li>Bruine of zwarte broek en laarzen</li>
-          <li>Bruin leren vest of jerkin</li>
+          <li>Mosgroene linnen tuniek</li>
+          <li>Zwarte broek en zwarte hoge laarzen</li>
+          <li>Bruin leren vest</li>
           <li>Riem met tasjes, plus een houten lepel en kruidenzakjes</li>
           <li>Foam onderarmbeschermers en schouderstuk met bladmotief, zelf maken</li>
           <li>Kunstbladeren en takjes op schouders en riem</li>
-          <li>Optioneel: korte mosgroene kap of col</li>
+          <li>Korte mosgroene kap over de schouders</li>
           <li>Twee LARP-dolken van latex in leren scheden (bot, geen metaal)</li>
           <li>Houten schijfje met het clanwapen, zelf schilderen (zijn speld)</li>
           <li>Make-up: camouflagestrepen, donkere schaduw, vuil, eventueel een bladpatroon</li>
@@ -751,8 +760,8 @@
       <h3>De vlag laten maken</h3>
       <ol class="steps">
         <li>Download de vlag hieronder. Het is een vectorbestand, dus hij blijft scherp op elk formaat.</li>
-        <li>Laat hem online drukken als banier of vlag op stof, bijvoorbeeld 60 bij 90 cm. Zoek op "vlag laten drukken" of "banner op stof".</li>
-        <li>Naai of lijm een tunnel aan de bovenkant en schuif er een houten stok door. Twee touwtjes eraan, klaar.</li>
+        <li>Laat hem online drukken als banier op stof van 60 bij 90 cm. Zoek op "banner op stof laten drukken".</li>
+        <li>Lijm met textiellijm een tunnel aan de bovenkant en schuif er een houten stok van 70 cm door. Een koord eraan, klaar.</li>
         <li>Wie de vlag draagt? De leider: Valerian.</li>
       </ol>
       <p><a class="btn" href="flag.svg" download="getijdenwacht-vlag.svg">Download de vlag</a></p>
@@ -867,7 +876,7 @@
     <h3>4. Puntoren en make-up</h3>
     <ol class="steps">
       <li>Kies oren die je huidskleur zo goed mogelijk benaderen. Pas ze thuis en knip waar nodig bij.</li>
-      <li>Plak ze met speciale huidlijm (spirit gum of prosthetic adhesive), niet met gewone lijm. Test eerst op je arm of je huid ertegen kan.</li>
+      <li>Plak ze met Pros-Aide huidlijm, niet met gewone lijm. Test eerst een avond op je arm of je huid ertegen kan.</li>
       <li>Werk de overgang tussen oor en huid weg met dezelfde foundation als op je gezicht.</li>
       <li>Draag je lenzen? Doe ze in voordat je make-up opdoet, en haal ze uit voordat je de make-up eraf haalt. Houd glitter en verf weg bij de ogen.</li>
       <li>Gekleurde fantasielenzen? Alleen met CE-markering, het liefst via een opticien. Goedkope kostuumlenzen kunnen je ogen beschadigen.</li>
@@ -891,12 +900,13 @@
     <div class="tablewrap"><table>
       <tr><th>Wat</th><th>Aantal</th><th>Voor wie</th></tr>
       <tr><td>Puntoren</td><td>5 paar</td><td>Lotte, Chrystel, William, Thirsa, Ilse</td></tr>
-      <tr><td>Huidlijm (Pros-Aide of spirit gum) en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
-      <tr><td>Bogen</td><td>4</td><td>Lotte, Chrystel, William, Thirsa</td></tr>
-      <tr><td>LARP-pijlen met zachte kop</td><td>12 tot 16 (3 tot 4 per boog)</td><td>De vier boogschutters</td></tr>
-      <tr><td>Latex zwaard</td><td>2</td><td>William, Vincent</td></tr>
-      <tr><td>Latex strijdhamer</td><td>1</td><td>Rick</td></tr>
-      <tr><td>Latex dolk</td><td>3</td><td>Lennart (2), Rick (1)</td></tr>
+      <tr><td>Pros-Aide huidlijm en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
+      <tr><td>LARP-recurvebogen: 2× Squire 118 cm, 1× Medium (Celtic WebMerchant)</td><td>3</td><td>Lotte, Chrystel, William</td></tr>
+      <tr><td>LARP-longbow Agincourt 58 inch (Battlemerchant)</td><td>1</td><td>Thirsa</td></tr>
+      <tr><td>LARP-pijlen met zachte kop</td><td>12 (3 per boog)</td><td>De vier boogschutters</td></tr>
+      <tr><td>Epic Armoury Royal Elf Sword 85 cm en Footman Sword 85 cm, met 2 leren zwaardlussen</td><td>2</td><td>William, Vincent</td></tr>
+      <tr><td>Epic Armoury Warhammer 85 cm met leren hamerlus</td><td>1</td><td>Rick</td></tr>
+      <tr><td>Epic Armoury RFB Knight Dagger 40 cm met leren dolkhouder</td><td>3</td><td>Lennart (2), Rick (1)</td></tr>
       <tr><td>Nepmaliën of maliënkraag</td><td>2</td><td>William, Rick</td></tr>
       <tr><td>EVA-foam (rol of platen)</td><td>1 rol, samen delen</td><td>William, Lennart, Vincent, Rick</td></tr>
       <tr><td>Heteluchtpistool</td><td>1, rondgeven</td><td>Iedereen die met foam werkt</td></tr>
@@ -930,7 +940,7 @@
     <h3>Een mantel ouder laten lijken</h3>
     <ol class="steps">
       <li>Werkt alleen op katoen, linnen of wol, niet op polyester.</li>
-      <li>Dep sterke thee of koffie met een spons op de zoom, de kraag en de schouders. Laat drogen.</li>
+      <li>Dep sterke zwarte thee met een spons op de zoom, de kraag en de schouders. Laat drogen.</li>
       <li>Schuur de randen een beetje met schuurpapier, en knip hier en daar een klein rafeltje.</li>
       <li>Een beetje bruine verf, verdund met water, onderaan geeft het effect van modder van een lange reis.</li>
     </ol>
@@ -942,8 +952,8 @@
       <li>Maak een patroon van papier of tape om je arm of schouder, knip het uit en teken het over op het foam.</li>
       <li>Snijd met een scherp breekmes. Vervang het mesje vaak, dan blijven de randen strak.</li>
       <li>Verwarm het foam met een heteluchtpistool. Dan kun je het buigen in de vorm van je lichaam.</li>
-      <li>Verlijm de delen met contactlijm of een lijmpistool.</li>
-      <li>Seal het foam met een primer (bijv. Plasti Dip of flexibele houtlijm). Anders zuigt het je verf op.</li>
+      <li>Verlijm de delen met contactlijm.</li>
+      <li>Seal het foam met Plasti Dip uit de spuitbus. Anders zuigt het je verf op.</li>
       <li>Verf het in de basiskleur, bijvoorbeeld zilver, en wrijf daarna wat zwarte of bruine verf in de naden en veeg het meeste weer af. Zo lijkt het oud metaal.</li>
     </ol>
   </div>
@@ -951,7 +961,24 @@
 
 <section id="bogen"><div class="wrap">
   <h2>Wapens van de clan</h2>
-  <p class="sub">Elk clanlid draagt een wapen met een eigen naam. Hier lees je welk wapen, waarom, en hoe je het kiest, maakt en draagt. Altijd latex of rubber, nooit metaal.</p>
+  <p class="sub">Elk clanlid draagt een wapen met een eigen naam. De keuzes zijn gemaakt: hieronder staat per persoon wat je koopt, maakt en hoe je het draagt. Altijd latex, nooit metaal.</p>
+
+  <div class="card" id="vastgelegd">
+    <h3>Vastgelegd: dit koopt en maakt iedereen</h3>
+    <p>Geen keuzes meer: dit is per persoon het plan. Bestel precies dit, maak dit, en draag het zo. Prijzen gezien in november 2026, check ze bij het bestellen.</p>
+    <div class="tablewrap"><table class="vast">
+      <tr><th>Wie</th><th>Wapen</th><th>Koop dit</th><th>Maak en versier</th><th>Zo draag je het</th></tr>
+      <tr><td><b>Lotte</b></td><td>Schemerzang</td><td>LARP-recurveboog <i>Squire 118 cm</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen met ronde kop</td><td>Paars verven, 6 foam bladeren op de uiteinden en het middenstuk, greep in bruin suèdekoord</td><td>In je hand. Handen nodig? Schuin over je schouder, pees over je borst. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>Chrystel</b></td><td>Ochtendvonk</td><td>LARP-recurveboog <i>Squire 118 cm</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen met ronde kop</td><td>Goud verven, foam zonnestralen op de uiteinden, greep in bruin leer</td><td>Zoals Lotte. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>William</b></td><td>Eikenfluister en Groenwacht</td><td>LARP-recurveboog <i>Medium</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen. Zwaard: <a href="https://epicarmoury.com/products/1917-royal-elf-sword" style="color:var(--red)">Epic Armoury Royal Elf Sword, 85 cm</a> met een leren zwaardlus</td><td>Boog zilver verven met foam eikenbladeren op de uiteinden en het middenstuk</td><td>Zwaard links in de zwaardlus, boog in de hand, pijlkoker op de rug</td></tr>
+      <tr><td><b>Thirsa</b></td><td>Woordloos</td><td>LARP-longbow <i>Agincourt 58 inch</i> (ca. 1,47 m, €99,99) bij <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a>, plus 3 LARP-pijlen</td><td>Lichtgrijs verven, runen met zilverstift over de hele lengte, greep in grijs suèdekoord</td><td>In de hand, pijlkoker op de rug</td></tr>
+      <tr><td><b>Rick</b></td><td>Vadershand en Eikenteken</td><td><a href="https://epicarmoury.com/products/1597-warhammer-85cm" style="color:var(--red)">Epic Armoury Warhammer, 85 cm</a> (ca. €104) met een leren hamerlus. Dolk: <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met een leren dolkhouder</td><td>Clanembleem als sticker op de dolkhouder</td><td>Hamer links in de hamerlus, op de schouder voor foto's. Dolk rechts aan de riem.</td></tr>
+      <tr><td><b>Vincent</b></td><td>Dauwbreker</td><td><a href="https://epicarmoury.com/products/1934-footman-sword" style="color:var(--red)">Epic Armoury Footman Sword, 85 cm</a> met een leren zwaardlus</td><td>Donkerblauw satijnen lint strak om de greep, de uiteinden laten hangen</td><td>Links in de zwaardlus</td></tr>
+      <tr><td><b>Ilse</b></td><td>Lentehart</td><td>Bamboestok van 150 cm (tuincentrum), rubber stoelpootdop, acrylkristal van 4 cm, tweecomponentenlijm</td><td>Op kinhoogte afzagen, goud verven, kunstklimop, bordeauxrode bloemen en lint eromheen met binddraad, kristal bovenop lijmen</td><td>Als wandelstaf in je rechterhand</td></tr>
+      <tr><td><b>Lennart</b></td><td>Wortel en Doorn</td><td>2× <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met 2 leren dolkhouders</td><td>Om de greep van Wortel een bruine leren veter, om Doorn een groene</td><td>Eén op elke heup</td></tr>
+    </table></div>
+    <p class="hint">Pijlkokers: iedere boogschutter maakt er zelf een van een posterkoker, zie "Pijlen en pijlkoker" verderop. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
+  </div>
 
   <div class="card">
     <h3>De wapenkamer</h3>
@@ -962,11 +989,11 @@
       <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een grotere recurve van rond de 1,60 m, passend bij zijn brede bouw. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
       <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Zwaard</span><b>Groenwacht</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Het zwaard van het gilde der woudwachters. Je krijgt het pas als je het woud trouw zweert.</p><p><b>Advies:</b> Latex eenhandszwaard van 85 tot 90 cm met een bladvormig lemmet. Draag het in een leren zwaardlus aan de riem, zodat je handen vrij zijn voor de boog.</p></details>
       <details class="weapon" style="--acc:#6f7f86"><summary><span class="wtype">Longbow</span><b>Woordloos</b><span class="wwho">Maelis (Thirsa)</span></summary><p class="wlore">Op het hout staan runen die niemand hardop durft te lezen. Zolang Maelis zwijgt, spreekt de boog voor haar.</p><p><b>Advies:</b> Longbow: een rechte, slanke stok is het perfecte doek voor runen over de hele lengte. Geen bevestigde versieringen nodig, en dat past bij haar strakke, etherische stijl.</p></details>
-      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Strijdhamer</span><b>Vadershand</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Gesmeed door zijn vader, met maar één zin erbij: word beter dan ik.</p><p><b>Advies:</b> Latex strijdhamer van 70 tot 90 cm. Op de schouder voor foto's, en in een hamerlus aan de riem als je je handen nodig hebt.</p></details>
-      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Dolk</span><b>Eikenteken</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Het kleine mes uit verre landen, met het teken van de eik op het heft. Het enige wat zijn vader niet zelf maakte.</p><p><b>Advies:</b> Korte latex dolk van 25 tot 35 cm in een leren schede. Plak het clanteken op de schede, niet op het latex. Het echte mes blijft thuis.</p></details>
-      <details class="weapon" style="--acc:#1d3a6e"><summary><span class="wtype">Zwaard</span><b>Dauwbreker</b><span class="wwho">Valerian (Vincent)</span></summary><p class="wlore">Het zwaard van de leider. In het gevest zit een blauwe steen die gloeit bij dageraad, net als zijn ketting.</p><p><b>Advies:</b> Latex ridderzwaard met een kruisgevest, 85 tot 95 cm. Kies er een met blauw in het gevest, of bind er een blauw lint om. Aan de linkerheup als je rechtshandig bent.</p></details>
+      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Strijdhamer</span><b>Vadershand</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Gesmeed door zijn vader, met maar één zin erbij: word beter dan ik.</p><p><b>Advies:</b> Latex strijdhamer van 70 tot 90 cm. In een leren hamerlus links aan de riem, en op de schouder voor de foto.</p></details>
+      <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Dolk</span><b>Eikenteken</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Het kleine mes uit verre landen, met het teken van de eik op het heft. Het enige wat zijn vader niet zelf maakte.</p><p><b>Advies:</b> Latex dolk van 40 cm in een leren dolkhouder rechts aan de riem. Plak het clanteken op de schede, niet op het latex. Het echte mes blijft thuis.</p></details>
+      <details class="weapon" style="--acc:#1d3a6e"><summary><span class="wtype">Zwaard</span><b>Dauwbreker</b><span class="wwho">Valerian (Vincent)</span></summary><p class="wlore">Het zwaard van de leider. In het gevest zit een blauwe steen die gloeit bij dageraad, net als zijn ketting.</p><p><b>Advies:</b> Latex ridderzwaard met een kruisgevest, 85 tot 95 cm. Bind een donkerblauw satijnen lint strak om de greep. Aan de linkerheup als je rechtshandig bent.</p></details>
       <details class="weapon" style="--acc:#9a7a2a"><summary><span class="wtype">Staf</span><b>Lentehart</b><span class="wwho">Elara (Ilse)</span></summary><p class="wlore">Niet gesneden maar gegroeid: een tak die de eik haar gaf. Waar zij hem neerzet, bloeit het gras.</p><p><b>Advies:</b> Een lichte staf tot ongeveer je kin, met ronde uiteinden en een rubber dopje onderaan. Het kristal stevig vastlijmen, zonder scherpe punten.</p></details>
-      <details class="weapon" style="--acc:#3b3a2a"><summary><span class="wtype">Twee dolken</span><b>Wortel en Doorn</b><span class="wwho">Rowan (Lennart)</span></summary><p class="wlore">Twee messen van hetzelfde hout als zijn speld. Wortel houdt vast, Doorn prikt.</p><p><b>Advies:</b> Twee latex dolken van 35 tot 45 cm, gekruist op de rug in een leren draagtuig, of één op elke heup. Dat laatste is makkelijker zitten in de trein.</p></details>
+      <details class="weapon" style="--acc:#3b3a2a"><summary><span class="wtype">Twee dolken</span><b>Wortel en Doorn</b><span class="wwho">Rowan (Lennart)</span></summary><p class="wlore">Twee messen van hetzelfde hout als zijn speld. Wortel houdt vast, Doorn prikt.</p><p><b>Advies:</b> Twee latex dolken van 40 cm, één op elke heup in een leren dolkhouder. Zo kun je ook gewoon zitten in de trein.</p></details>
     </div>
   </div>
 
@@ -985,18 +1012,18 @@
         <h4 class="h4c">Zo versier je een recurve</h4>
         <ol class="steps">
           <li>Knip blaadjes, vlammetjes of stralen uit dun EVA-foam (2 mm).</li>
-          <li>Buig ze met een föhn of heteluchtpistool in een natuurlijke krul.</li>
+          <li>Buig ze met het heteluchtpistool in een natuurlijke krul.</li>
           <li>Sealen en verven: paars, goud of zilver, met een donkere wash in de nerven.</li>
           <li>Plak ze met contactlijm op de uiteinden en het middenstuk. Niet op de delen die buigen.</li>
-          <li>Zet ze extra vast door er dun koord of draad omheen te wikkelen.</li>
+          <li>Zet ze extra vast door er dun koord omheen te wikkelen, in dezelfde kleur als de greep.</li>
         </ol>
       </div>
       <div>
         <h4 class="h4c">Zo versier je een longbow</h4>
         <ol class="steps">
           <li>Schuur licht en geef de boog een grondkleur, bijvoorbeeld lichtgrijs.</li>
-          <li>Teken de runen eerst met potlood, of gebruik afplaktape als sjabloon.</li>
-          <li>Trek ze over met een gouden of zilveren acrylstift. Dat gaat strakker dan een kwastje.</li>
+          <li>Teken de runen eerst met potlood.</li>
+          <li>Trek ze over met een zilveren acrylstift. Dat gaat strakker dan een kwastje.</li>
           <li>Een laag blanke lak erover, zodat het niet afgeeft.</li>
           <li>Wikkel het midden in suèdekoord als greep.</li>
         </ol>
@@ -1026,14 +1053,14 @@
 
 
   <div class="card">
-    <h3>Waar koop je een boog?</h3>
+    <h3>Waarom deze bogen?</h3>
     <p style="font-size:15px;color:var(--muted)">Prijzen gezien in november 2026. Ze kunnen veranderen, dus check altijd even de webshop.</p>
     <ol class="steps">
-      <li><b>Goedkoopst: een beginnersboog of kinderboog als basis</b> en die zelf opknappen met verf en leer (zie hieronder). Bijvoorbeeld de Discovery-bogen bij <a href="https://www.decathlon.nl/p/boog-voor-kinderen-discovery-rood/111827/c221m8343601" style="color:var(--red)">Decathlon</a> (vanaf ongeveer €20 tot €28) of een houten junior boog van 100 cm met 3 pijlen (ongeveer €28, <a href="https://indenolifant.be/en/products/junior-pijl-en-boog-en-3-pijlen-100-cm" style="color:var(--red)">In de Olifant</a>). Kijk in de winkel of de lengte bij je past.</li>
-      <li><b>Middenweg: een LARP-boog.</b> Gemaakt voor kostuums en evenementen, met lage spanning. Bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a> (showroom in Sliedrecht, dan kun je ze eerst vasthouden) of bij Battlemerchant (longbow van 58 inch, ongeveer 1,47 m, voor ongeveer €100).</li>
-      <li><b>Zelf maken: een propboog van PVC-buis.</b> PVC-buis met een heteluchtpistool in vorm buigen, daarna verven en met leer omwikkelen. Er staan handleidingen op <a href="https://instructables.com/PVC-Roman-Bow-Prop" style="color:var(--red)">Instructables</a>. Heel goedkoop, en geen echte spanning.</li>
+      <li><b>LARP-bogen, geen speelgoed:</b> ze zijn gemaakt voor kostuumevenementen, hebben een lage spanning (maximaal 25 lbs) en zien er echt uit. Een kinderboog is goedkoper, maar te kort en te plastic voor deze kostuums.</li>
+      <li><b>Samen naar Sliedrecht:</b> Celtic WebMerchant heeft daar een showroom. Ga met Lotte, Chrystel en William samen kijken, dan kun je de recurves eerst vasthouden. Thirsa bestelt haar longbow bij Battlemerchant.</li>
+      <li><b>Versieren doe je zelf:</b> de bogen komen in hout of zwart. De kleur en de bladeren, stralen of runen breng je zelf aan, met de stappen hieronder.</li>
     </ol>
-    <p><b>Tip:</b> koop geen sterke echte boog. Schieten mag toch alleen op de schietbaan, en een slappe pees ziet er net zo echt uit.</p>
+    <p><b>Belangrijk:</b> schieten mag alleen op de schietbaan. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
   </div>
 
   <div class="card">
@@ -1067,12 +1094,12 @@
     <p class="hint">Groenwacht (Aeron) en Dauwbreker (Valerian)</p>
     <ul>
       <li><b>Kies latex:</b> een LARP-zwaard van latex met een foamkern. Nooit hout of metaal.</li>
-      <li><b>Lengte:</b> een eenhandszwaard van 75 tot 95 cm. Een tweehandszwaard is te groot voor de drukte.</li>
-      <li><b>Vorm:</b> bladvormig en sierlijk voor een elf, recht met een kruisgevest voor een leider of ridder.</li>
-      <li><b>Dragen:</b> een leren zwaardlus aan de riem is goedkoper en lichter dan een schede. Draag het aan de kant tegenover je schrijfhand.</li>
+      <li><b>Lengte:</b> allebei 85 cm. Lang genoeg om indruk te maken, kort genoeg voor de drukte.</li>
+      <li><b>Vorm:</b> Groenwacht is bladvormig en sierlijk (elf), Dauwbreker is recht met een kruisgevest (leider).</li>
+      <li><b>Dragen:</b> in een leren zwaardlus links aan de riem. Lichter en goedkoper dan een schede.</li>
       <li><b>Niet zelf verven:</b> gewone acrylverf barst op latex. Koop het zwaard in de goede kleur, en versier liever het gevest met lint of leer.</li>
       <li><b>Onderhoud:</b> af en toe siliconenspray, en nooit in de volle zon of een hete auto laten liggen.</li>
-      <li><b>Kosten:</b> nieuw ongeveer €70 tot €130 bij LARP-winkels. Tweedehands op Marktplaats is vaak de helft.</li>
+      <li><b>Bestellen:</b> beide bij Epic Armoury, samen met de dolken en de hamer. Dat scheelt verzendkosten.</li>
     </ul>
   </div>
 
@@ -1081,10 +1108,9 @@
     <p class="hint">Eikenteken (Roderik) en Wortel en Doorn (Rowan)</p>
     <ul>
       <li><b>Altijd latex:</b> echte messen mogen niet, ook niet bot. Roderiks echte mes blijft dus thuis.</li>
-      <li><b>Lengte:</b> 25 tot 45 cm. Kort genoeg om de hele dag te dragen.</li>
-      <li><b>Zachtst:</b> dolken zonder harde kern (coreless) zijn het veiligst in de drukte.</li>
-      <li><b>Dragen:</b> in een leren schede schuin op de heup, of gekruist op de rug in een draagtuig.</li>
-      <li><b>Versieren:</b> zet het clanteken of een lint op de schede, niet op het latex.</li>
+      <li><b>Lengte:</b> alle drie de dolken zijn dezelfde: de RFB Knight Dagger van 40 cm.</li>
+            <li><b>Dragen:</b> in een leren dolkhouder aan de riem. Rowan één op elke heup, Roderik rechts.</li>
+      <li><b>Versieren:</b> het clanembleem als sticker op de dolkhouder, en een leren veter om de greep. Niet verven op het latex.</li>
     </ul>
   </div>
 
@@ -1092,11 +1118,11 @@
     <h3>Strijdhamer</h3>
     <p class="hint">Vadershand (Roderik)</p>
     <ul>
-      <li><b>Latex:</b> een LARP-strijdhamer van 70 tot 90 cm. Licht genoeg om de hele dag te dragen.</li>
+      <li><b>Welke:</b> de Epic Armoury Warhammer van 85 cm. Licht genoeg om de hele dag te dragen.</li>
       <li><b>Pose:</b> op de schouder voor foto's. Dat staat stoer en niemand loopt ertegenaan.</li>
-      <li><b>Dragen:</b> een leren hamerlus aan de riem, of aan een riem over de rug.</li>
+      <li><b>Dragen:</b> in een leren hamerlus links aan de riem.</li>
       <li><b>Niet zwaaien:</b> in de drukte blijft hij op de schouder of in de lus.</li>
-      <li><b>Kosten:</b> rond €100 nieuw, bijvoorbeeld bij Epic Armoury of Celtic WebMerchant.</li>
+      <li><b>Kosten:</b> ongeveer €104 bij Epic Armoury.</li>
     </ul>
   </div>
 
@@ -1104,10 +1130,10 @@
     <h3>Staf</h3>
     <p class="hint">Lentehart (Elara)</p>
     <ul>
-      <li><b>Licht materiaal:</b> bamboe, PVC-buis of een lichte, droge tak. Geen zware eiken stok.</li>
-      <li><b>Lengte:</b> tot ongeveer je kin. Hoger blijft haken in takken en tentdoek.</li>
+      <li><b>Materiaal:</b> een bamboestok van 150 cm uit het tuincentrum. Licht, recht en goedkoop.</li>
+      <li><b>Lengte:</b> afzagen op de hoogte van je kin. Hoger blijft haken in takken en tentdoek.</li>
       <li><b>Veilig:</b> ronde uiteinden en een rubber stoelpootdopje onderaan. Dan loopt hij ook niet weg op stenen.</li>
-      <li><b>Het kristal:</b> een glazen bol of acrylkristal, stevig vastgezet met tweecomponentenlijm. Geen scherpe punten.</li>
+      <li><b>Het kristal:</b> een acrylkristal van 4 cm met ronde randen, vastgezet met tweecomponentenlijm.</li>
       <li><b>Versieren:</b> klimop, kunstbloemen en linten met dun binddraad, en goudverf in de groeven van het hout.</li>
       <li><b>Regels:</b> een staf kan als slagwapen gelden. Draag hem als wandelstaf, houd hem licht en bot, en vraag het bij twijfel na bij de organisatie.</li>
     </ul>
