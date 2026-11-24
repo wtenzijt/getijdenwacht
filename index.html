@@ -254,6 +254,12 @@
     .vast td:nth-child(3)::before { content:"Koop: "; font-weight:600; }
     .vast td:nth-child(4)::before { content:"Maak: "; font-weight:600; }
     .vast td:nth-child(5)::before { content:"Dragen: "; font-weight:600; }
+    .bowcmp tr:first-child { display:none; }
+    .bowcmp tr { display:block; border:1px solid var(--line); border-radius:8px; margin:0 0 10px; padding:6px 10px; background:#fffaf0; }
+    .bowcmp td { display:block; border:none; padding:3px 0; }
+    .bowcmp td:nth-child(2)::before { content:"Type: "; font-weight:600; }
+    .bowcmp td:nth-child(3)::before { content:"Lengte: "; font-weight:600; }
+    .bowcmp td:nth-child(4)::before { content:"Prijs: "; font-weight:600; }
   }
   footer { text-align:center; padding:40px 16px 60px; color:#8d8268; font-size:15px; }
   :focus-visible { outline:3px solid var(--gold2); outline-offset:2px; }
@@ -901,8 +907,8 @@
       <tr><th>Wat</th><th>Aantal</th><th>Voor wie</th></tr>
       <tr><td>Puntoren</td><td>5 paar</td><td>Lotte, Chrystel, William, Thirsa, Ilse</td></tr>
       <tr><td>Pros-Aide huidlijm en remover</td><td>2 potjes, samen delen</td><td>Iedereen met oren</td></tr>
-      <tr><td>LARP-recurvebogen: 2× Squire 118 cm, 1× Medium (Celtic WebMerchant)</td><td>3</td><td>Lotte, Chrystel, William</td></tr>
-      <tr><td>LARP-longbow Agincourt 58 inch (Battlemerchant)</td><td>1</td><td>Thirsa</td></tr>
+      <tr><td>Recurvebogen, bijvoorbeeld Discovery 100 (Decathlon, ca. €28 per stuk)</td><td>3</td><td>Lotte, Chrystel, William</td></tr>
+      <tr><td>PVC-buis van 1,50 m en koord voor een zelfgemaakte longbow</td><td>1</td><td>Thirsa</td></tr>
       <tr><td>LARP-pijlen met zachte kop</td><td>12 (3 per boog)</td><td>De vier boogschutters</td></tr>
       <tr><td>Epic Armoury Royal Elf Sword 85 cm en Footman Sword 85 cm, met 2 leren zwaardlussen</td><td>2</td><td>William, Vincent</td></tr>
       <tr><td>Epic Armoury Warhammer 85 cm met leren hamerlus</td><td>1</td><td>Rick</td></tr>
@@ -961,32 +967,51 @@
 
 <section id="bogen"><div class="wrap">
   <h2>Wapens van de clan</h2>
-  <p class="sub">Elk clanlid draagt een wapen met een eigen naam. De keuzes zijn gemaakt: hieronder staat per persoon wat je koopt, maakt en hoe je het draagt. Altijd latex, nooit metaal.</p>
+  <p class="sub">Elk clanlid draagt een wapen met een eigen naam. Hieronder onze suggesties per persoon, een vergelijking van bogen met maat en prijs, en tips per wapen. Altijd latex, nooit metaal.</p>
 
   <div class="card" id="vastgelegd">
-    <h3>Vastgelegd: dit koopt en maakt iedereen</h3>
-    <p>Geen keuzes meer: dit is per persoon het plan. Bestel precies dit, maak dit, en draag het zo. Prijzen gezien in november 2026, check ze bij het bestellen.</p>
+    <h3>Onze suggestie per persoon</h3>
+    <p>Een startpunt, geen verplichting. Bij de bogen staat steeds de goedkoopste optie van het goede type, want versieren doen jullie zelf. Prijzen gezien in november 2026.</p>
     <div class="tablewrap"><table class="vast">
-      <tr><th>Wie</th><th>Wapen</th><th>Koop dit</th><th>Maak en versier</th><th>Zo draag je het</th></tr>
-      <tr><td><b>Lotte</b></td><td>Schemerzang</td><td>LARP-recurveboog <i>Squire 118 cm</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen met ronde kop</td><td>Paars verven, 6 foam bladeren op de uiteinden en het middenstuk, greep in bruin suèdekoord</td><td>In je hand. Handen nodig? Schuin over je schouder, pees over je borst. Pijlkoker op de rug.</td></tr>
-      <tr><td><b>Chrystel</b></td><td>Ochtendvonk</td><td>LARP-recurveboog <i>Squire 118 cm</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen met ronde kop</td><td>Goud verven, foam zonnestralen op de uiteinden, greep in bruin leer</td><td>Zoals Lotte. Pijlkoker op de rug.</td></tr>
-      <tr><td><b>William</b></td><td>Eikenfluister en Groenwacht</td><td>LARP-recurveboog <i>Medium</i> bij <a href="https://www.celticwebmerchant.com/en/larp-store/archery/" style="color:var(--red)">Celtic WebMerchant</a>, plus 3 LARP-pijlen. Zwaard: <a href="https://epicarmoury.com/products/1917-royal-elf-sword" style="color:var(--red)">Epic Armoury Royal Elf Sword, 85 cm</a> met een leren zwaardlus</td><td>Boog zilver verven met foam eikenbladeren op de uiteinden en het middenstuk</td><td>Zwaard links in de zwaardlus, boog in de hand, pijlkoker op de rug</td></tr>
-      <tr><td><b>Thirsa</b></td><td>Woordloos</td><td>LARP-longbow <i>Agincourt 58 inch</i> (ca. 1,47 m, €99,99) bij <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a>, plus 3 LARP-pijlen</td><td>Lichtgrijs verven, runen met zilverstift over de hele lengte, greep in grijs suèdekoord</td><td>In de hand, pijlkoker op de rug</td></tr>
+      <tr><th>Wie</th><th>Wapen</th><th>Suggestie</th><th>Versiering</th><th>Zo draag je het</th></tr>
+      <tr><td><b>Lotte</b></td><td>Schemerzang</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen met ronde kop</td><td>Paars verven, 6 foam bladeren op de uiteinden en het middenstuk, greep in bruin suèdekoord</td><td>In je hand. Handen nodig? Schuin over je schouder, pees over je borst. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>Chrystel</b></td><td>Ochtendvonk</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen met ronde kop</td><td>Goud verven, foam zonnestralen op de uiteinden, greep in bruin leer</td><td>Zoals Lotte. Pijlkoker op de rug.</td></tr>
+      <tr><td><b>William</b></td><td>Eikenfluister en Groenwacht</td><td>Recurve: Discovery 100 van <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a> (ca. 1,35 m, ca. €28), plus 3 LARP-pijlen. Zwaard: <a href="https://epicarmoury.com/products/1917-royal-elf-sword" style="color:var(--red)">Epic Armoury Royal Elf Sword, 85 cm</a> met een leren zwaardlus</td><td>Boog zilver verven met foam eikenbladeren op de uiteinden en het middenstuk</td><td>Zwaard links in de zwaardlus, boog in de hand, pijlkoker op de rug</td></tr>
+      <tr><td><b>Thirsa</b></td><td>Woordloos</td><td>Longbow: zelf maken van PVC-buis van 1,50 m (een paar euro), plus 3 LARP-pijlen. Liever kant-en-klaar: Agincourt 58 inch bij <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a> (€99,99)</td><td>Lichtgrijs verven, runen met zilverstift over de hele lengte, greep in grijs suèdekoord</td><td>In de hand, pijlkoker op de rug</td></tr>
       <tr><td><b>Rick</b></td><td>Vadershand en Eikenteken</td><td><a href="https://epicarmoury.com/products/1597-warhammer-85cm" style="color:var(--red)">Epic Armoury Warhammer, 85 cm</a> (ca. €104) met een leren hamerlus. Dolk: <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met een leren dolkhouder</td><td>Clanembleem als sticker op de dolkhouder</td><td>Hamer links in de hamerlus, op de schouder voor foto's. Dolk rechts aan de riem.</td></tr>
       <tr><td><b>Vincent</b></td><td>Dauwbreker</td><td><a href="https://epicarmoury.com/products/1934-footman-sword" style="color:var(--red)">Epic Armoury Footman Sword, 85 cm</a> met een leren zwaardlus</td><td>Donkerblauw satijnen lint strak om de greep, de uiteinden laten hangen</td><td>Links in de zwaardlus</td></tr>
       <tr><td><b>Ilse</b></td><td>Lentehart</td><td>Bamboestok van 150 cm (tuincentrum), rubber stoelpootdop, acrylkristal van 4 cm, tweecomponentenlijm</td><td>Op kinhoogte afzagen, goud verven, kunstklimop, bordeauxrode bloemen en lint eromheen met binddraad, kristal bovenop lijmen</td><td>Als wandelstaf in je rechterhand</td></tr>
       <tr><td><b>Lennart</b></td><td>Wortel en Doorn</td><td>2× <a href="https://www.celticwebmerchant.co.uk/rfb-knight-dagger-larp.html" style="color:var(--red)">Epic Armoury RFB Knight Dagger, 40 cm</a> met 2 leren dolkhouders</td><td>Om de greep van Wortel een bruine leren veter, om Doorn een groene</td><td>Eén op elke heup</td></tr>
     </table></div>
-    <p class="hint">Pijlkokers: iedere boogschutter maakt er zelf een van een posterkoker, zie "Pijlen en pijlkoker" verderop. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
+    <p class="hint">Pijlkokers: zelf maken van een posterkoker, zie "Pijlen en pijlkoker" verderop. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
+  </div>
+
+  <div class="card" id="boogvergelijk">
+    <h3>Bogen vergelijken: type, maat en prijs</h3>
+    <p>Jullie versieren zelf, dus de goedkoopste boog van het goede type is prima. Hieronder wat we online vonden. Prijzen gezien in november 2026.</p>
+    <div class="tablewrap"><table class="bowcmp">
+      <tr><th>Boog</th><th>Type</th><th>Lengte</th><th>Prijs</th><th>Goed om te weten</th></tr>
+      <tr><td><b>Discovery 100</b>, <a href="https://www.decathlon.nl/sporten/boogschieten/handbogen-voor-kinderen" style="color:var(--red)">Decathlon</a></td><td>Recurve</td><td>ca. 1,35 m</td><td>ca. €28</td><td><b>Goedkoopste recurve.</b> Eén maat voor iedereen vanaf 8 jaar. Ziet er sportief en plastic uit, maar met verf, een leren greep en foam versieringen wordt het een elfenboog.</td></tr>
+      <tr><td><b>Recurve bow medium</b>, <a href="https://www.celticwebmerchant.co.uk/epic-armoury-recurve-bow-medium.html" style="color:var(--red)">Celtic WebMerchant</a></td><td>Recurve</td><td>ca. 1,18 m</td><td>ca. €117</td><td>Een LARP-boog met een houtlook. "Medium" betekent hier ongeveer 1,18 m: tot je borst. Er is ook een kleinere "Squire" van 96 cm.</td></tr>
+      <tr><td><b>Zelf maken van PVC-buis</b>, bouwmarkt</td><td>Longbow</td><td>op maat, bijv. 1,50 m</td><td>een paar euro</td><td><b>Goedkoopste longbow.</b> Rechte PVC-buis, met een heteluchtpistool licht gebogen, met een koord als pees. Daarna verven: perfect voor runen.</td></tr>
+      <tr><td><b>Longbow Agincourt 58 inch</b>, <a href="https://www.battlemerchant.com/en/larp-arrow-round-headed-various-colours?c=191" style="color:var(--red)">Battlemerchant</a></td><td>Longbow</td><td>ca. 1,47 m</td><td>€99,99</td><td>Goedkoopste kant-en-klare LARP-longbow die we vonden.</td></tr>
+      <tr><td><b>Longbow Varang</b>, <a href="https://www.andracor.com/en/p/longbow-vulder-173-cm--607002" style="color:var(--red)">Andracor</a></td><td>Longbow</td><td>1,73 m</td><td>€169,90</td><td>Echte houten longbow, mooi zonder verf, maar lang en duurder.</td></tr>
+    </table></div>
+    <h4 class="h4c">Welke maat past?</h4>
+    <ul>
+      <li><b>Tot je borst (ca. 1,20 m):</b> handig in de drukte, makkelijk op de rug. Bijvoorbeeld de recurve medium.</li>
+      <li><b>Tot je schouder (ca. 1,35 tot 1,50 m):</b> het mooiste formaat voor een elf, en nog goed te dragen. Bijvoorbeeld de Discovery 100 of een PVC-longbow van 1,50 m.</li>
+      <li><b>Zo lang als jij (1,70 m en meer):</b> indrukwekkend op foto's, maar onhandig de hele dag.</li>
+    </ul>
   </div>
 
   <div class="card">
     <h3>De wapenkamer</h3>
     <p>Elk wapen van de Getijdenwacht heeft een naam en een verhaal. Tik op een wapen voor het advies.</p>
     <div class="armory">
-      <details class="weapon" style="--acc:#5b3a6e"><summary><span class="wtype">Recurveboog</span><b>Schemerzang</b><span class="wwho">Elowen (Lotte)</span></summary><p class="wlore">Gesneden uit de laatste tak die boven het verzonken woud uitstak. Als de pees trilt, zingt hij zacht.</p><p><b>Advies:</b> Recurve, want de bladeren komen op de gebogen uiteinden en het middenstuk. Een korte recurve van rond de 1,40 m past bij een lange jurk.</p></details>
+      <details class="weapon" style="--acc:#5b3a6e"><summary><span class="wtype">Recurveboog</span><b>Schemerzang</b><span class="wwho">Elowen (Lotte)</span></summary><p class="wlore">Gesneden uit de laatste tak die boven het verzonken woud uitstak. Als de pees trilt, zingt hij zacht.</p><p><b>Advies:</b> Recurve, want de bladeren komen op de gebogen uiteinden en het middenstuk. Rond de 1,35 m past goed bij een lange jurk.</p></details>
       <details class="weapon" style="--acc:#b8642a"><summary><span class="wtype">Recurveboog</span><b>Ochtendvonk</b><span class="wwho">Liora (Chrystel)</span></summary><p class="wlore">Haar moeder gaf hem haar aan de kust. Bij dageraad vangt het goud het eerste licht.</p><p><b>Advies:</b> Recurve, met zonnestralen van goud geverfd foam op de uiteinden. De zusterboog van Schemerzang: zelfde vorm, andere kleur.</p></details>
-      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een grotere recurve van rond de 1,60 m, passend bij zijn brede bouw. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
+      <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Recurveboog</span><b>Eikenfluister</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Als Aeron hem spant, fluisteren de bomen mee. Zijn geheime magie zit in het hout.</p><p><b>Advies:</b> Een recurve van rond de 1,35 m of groter, passend bij zijn brede bouw. Foam eikenbladeren op de uiteinden en langs het middenstuk, zoals op zijn portret.</p></details>
       <details class="weapon" style="--acc:#2e5e3a"><summary><span class="wtype">Zwaard</span><b>Groenwacht</b><span class="wwho">Aeron (William)</span></summary><p class="wlore">Het zwaard van het gilde der woudwachters. Je krijgt het pas als je het woud trouw zweert.</p><p><b>Advies:</b> Latex eenhandszwaard van 85 tot 90 cm met een bladvormig lemmet. Draag het in een leren zwaardlus aan de riem, zodat je handen vrij zijn voor de boog.</p></details>
       <details class="weapon" style="--acc:#6f7f86"><summary><span class="wtype">Longbow</span><b>Woordloos</b><span class="wwho">Maelis (Thirsa)</span></summary><p class="wlore">Op het hout staan runen die niemand hardop durft te lezen. Zolang Maelis zwijgt, spreekt de boog voor haar.</p><p><b>Advies:</b> Longbow: een rechte, slanke stok is het perfecte doek voor runen over de hele lengte. Geen bevestigde versieringen nodig, en dat past bij haar strakke, etherische stijl.</p></details>
       <details class="weapon" style="--acc:#7a2e1f"><summary><span class="wtype">Strijdhamer</span><b>Vadershand</b><span class="wwho">Roderik (Rick)</span></summary><p class="wlore">Gesmeed door zijn vader, met maar één zin erbij: word beter dan ik.</p><p><b>Advies:</b> Latex strijdhamer van 70 tot 90 cm. In een leren hamerlus links aan de riem, en op de schouder voor de foto.</p></details>
@@ -1052,16 +1077,6 @@
   </div>
 
 
-  <div class="card">
-    <h3>Waarom deze bogen?</h3>
-    <p style="font-size:15px;color:var(--muted)">Prijzen gezien in november 2026. Ze kunnen veranderen, dus check altijd even de webshop.</p>
-    <ol class="steps">
-      <li><b>LARP-bogen, geen speelgoed:</b> ze zijn gemaakt voor kostuumevenementen, hebben een lage spanning (maximaal 25 lbs) en zien er echt uit. Een kinderboog is goedkoper, maar te kort en te plastic voor deze kostuums.</li>
-      <li><b>Samen naar Sliedrecht:</b> Celtic WebMerchant heeft daar een showroom. Ga met Lotte, Chrystel en William samen kijken, dan kun je de recurves eerst vasthouden. Thirsa bestelt haar longbow bij Battlemerchant.</li>
-      <li><b>Versieren doe je zelf:</b> de bogen komen in hout of zwart. De kleur en de bladeren, stralen of runen breng je zelf aan, met de stappen hieronder.</li>
-    </ol>
-    <p><b>Belangrijk:</b> schieten mag alleen op de schietbaan. De pees blijft op de boog, maar je trekt hem nooit aan.</p>
-  </div>
 
   <div class="card">
     <h3>Een goedkope boog opwaarderen met leer</h3>
