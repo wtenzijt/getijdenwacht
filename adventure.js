@@ -1,4 +1,4 @@
-// De eerste tocht: een lang kies-je-pad avontuur met voorwerpen, moed, licht en tien eindes.
+// De eerste tocht: een lang kies-je-pad avontuur met voorwerpen, moed, licht en dertien eindes.
 // Elke scène: t (titel), act, p (tekst of functie van de toestand), c (keuzes).
 // Keuze: l (label), to (volgende scène), req (voorwaarde), need (uitleg bij slot), fx (effect op toestand).
 
@@ -28,6 +28,9 @@ const ENDINGS = {
   verdwaald: 'Verdwaald in de mist',
   zonderzaad: 'Gebonden, maar zonder woud',
   rowan: 'Het stille pad',
+  verzwolgen: 'De Vloedheer wint',
+  riet: 'Een stem in het riet',
+  dauwkust: 'Liora gaat naar huis',
 };
 
 const A = {
@@ -79,6 +82,7 @@ const A = {
     c:[
       { l:'Rowan rukt zich los en loopt terug naar de geur van de soep', to:'moerasSlangen', fx:moed(1) },
       { l:'Rowan laat Aeron hem uit het water trekken, en bedankt hem', to:'moerasSlangen', fx:all(moed(1), flag('ruzie', false)) },
+      { l:'Rowan loopt verder. Thuis is vlakbij', to:'riet' },
     ] },
   moerasSlangen: { act:'II. Het Moeras van Fluisteringen', t:'Een vloer van slangen',
     p:'Het pad houdt op. Tussen de wortels kronkelen slangen, tientallen, zwart als het water. Rowan verstijft: zijn grootste angst. Achter hen sluit de mist zich.',
@@ -171,6 +175,7 @@ const A = {
       { l:'Aeron zwaait met de gloeiende eikentak', to:'rivierDorp', req:s => has(s,'eikentak'), need:'Eikentak', fx:licht(1) },
       { l:'Elowen verbergt de boot in de schemering', to:'rivierDorp', fx:flag('stil') },
       { l:'Valerian rukt zijn ketting los', to:'storm', fx:s => { s.after = 'rivierDorp'; } },
+      { l:'Liora laat de handen haar meenemen: daar roept haar moeder', to:'dauwkust', req:s => s.f.rivierLokt, need:'Liora antwoordde de stem in de put' },
     ] },
   rivierDorp: { act:'II. De Zwarte Rivier', t:'Een lied onder water',
     p:'Ze komen langs een verdronken dorp. Onder het water klinkt een kinderliedje, steeds hetzelfde couplet. Liora huilt zacht. "Hier woonden ze," zegt ze. "Voor de vloed." Roderik legt een hand op haar schouder. Niemand zegt iets tot het lied achter hen wegsterft.',
@@ -286,9 +291,9 @@ const A = {
   naam: { act:'IV. Het Hart van de Vloed', t:'De ware naam',
     p:s => `Maelis opent het boek. Haar handen trillen, haar stem trilt. Diep water om haar heen. Uit de draaikolk klinkt de stem van de Vloedheer: "Zwijg, runenlezer. Wie mijn naam spreekt, verdrinkt erin." ${s.f.samenSpreken ? 'Dan weet ze het weer: de naam is te groot voor één mond.' : 'Ze staat er helemaal alleen voor.'}`,
     c:[
-      { l:'Iedereen spreekt de naam samen uit, als de eed', to:s => s.f.zaadWeg ? 'zonderzaad' : 'overwinning', req:s => s.f.samenSpreken, need:'Weten dat de naam samen moet' },
-      { l:'Rowan pakt Maelis\' hand, en zij spreekt alleen', to:s => (s.moed >= 4 || has(s,'runensteen')) ? (s.f.zaadWeg ? 'zonderzaad' : 'woud') : 'stilte' },
-      { l:'Maelis zwijgt', to:'stilte' },
+      { l:'Iedereen spreekt de naam samen uit, als de eed', to:s => s.oog >= 4 && s.licht < 2 ? 'verzwolgen' : s.f.zaadWeg ? 'zonderzaad' : 'overwinning', req:s => s.f.samenSpreken, need:'Weten dat de naam samen moet' },
+      { l:'Rowan pakt Maelis\' hand, en zij spreekt alleen', to:s => (s.moed >= 4 || has(s,'runensteen')) ? (s.f.zaadWeg ? 'zonderzaad' : 'woud') : s.oog >= 3 ? 'verzwolgen' : 'stilte' },
+      { l:'Maelis zwijgt', to:s => s.oog >= 3 ? 'verzwolgen' : 'stilte' },
     ] },
 
   // EINDES
@@ -310,6 +315,12 @@ const A = {
     p:'Ze roeien en roeien, maar de armen van water zijn te sterk. De boot draait rond tot niemand meer weet waar het hart is en waar de oever. Uiteindelijk spoelen ze aan op een onbekend strand, uitgeput maar levend, dagen van huis. Het hart van de vloed klopt nog steeds. Misschien hadden ze meer moed moeten verzamelen.' },
   zonderzaad: { end:'zonderzaad', t:'Gebonden, maar zonder woud',
     p:'De naam bindt het oerwezen, en het meer wordt stil. Maar er is geen zaadje om te planten. Waar het woud had moeten groeien, ligt alleen kale modder. Elowen knielt neer en huilt om het woud dat ze voor een leugen weggaf. Valerian legt een hand op haar schouder. "Dan planten we het zelf," zegt hij. "Boom voor boom." Het zal honderd jaar duren.' },
+  verzwolgen: { end:'verzwolgen', t:'De Vloedheer wint',
+    p:'Het oog gaat helemaal open. De Vloedheer heeft lang genoeg geluisterd en kent al hun angsten. Het meer staat op als een muur en rolt over het land, sneller dan ze kunnen rennen. Ze halen Eikenhart nog net, en zien vanaf de heuvel hoe het zwarte water de oude eik bereikt. Het licht in de takken dooft. Het laatste woud zwijgt. De Vloedheer heeft gewonnen. Maar in Aerons hand ligt een eikel die nog zacht nagloeit. Zolang er iemand de wacht houdt, is het niet voorbij.' },
+  riet: { end:'riet', t:'Een stem in het riet',
+    p:'Rowan loopt verder. Het water staat tot zijn borst, tot zijn kin. "Welkom thuis," zegt de stem. Dan is het stil. De clan zoekt de hele nacht. Bij dageraad horen ze hem: een nieuwe stem in het riet, die zachtjes hun namen roept. Zonder hun verkenner vinden ze de weg niet meer en keren ze terug naar Eikenhart. De Vloedheer heeft er één. Elke avond kookt Aeron nu de soep, en zet hij een kom extra aan de rand van het moeras.' },
+  dauwkust: { end:'dauwkust', t:'Liora gaat naar huis',
+    p:'Liora laat zich meetrekken, het zwarte water in. Even hoort ze haar moeder lachen, vlak naast haar. Dan sluit het water zich. Aeron en Valerian duiken haar achterna, keer op keer, tot Elowen hen terugsleurt. Zonder Liora ziet niemand nog de weg in de schaduwen. De tocht is voorbij voordat hij echt begon. De Vloedheer wint deze keer. Maar haar broers hebben onder de oude eik gezworen dat ze haar terughalen.' },
   rowan: { end:'rowan', t:'Het stille pad',
     p:'Terwijl het oog nog half gesloten is, glipt Rowan in de schaduw over de stenen. Niemand ziet hem, zelfs het oerwezen niet. Hij drukt het zaadje in de modder van het hart. Wortels schieten omlaag en wikkelen zich om het slapende wezen, zacht als een deken. Het wordt nooit meer wakker. Geen gevecht, geen naam, geen held. Alleen een woudloper die de weg wist. Aeron geeft eindelijk toe: Rowan is de beste verkenner.' },
 };
@@ -333,11 +344,11 @@ function go(key) {
       <span><b>Bij je:</b> ${st.items.length ? st.items.map(i => ITEMS[i]).join(', ') : 'niets'}</span>
       ${st.f.elaraThuis ? '<span>Elara is in Eikenhart gebleven</span>' : ''}${st.f.zaadWeg ? '<span class="bad">Het zaadje is weg</span>' : ''}${st.f.kettingScheur ? '<span class="bad">Valerians ketting is gebarsten</span>' : ''}
     </div>`;
-  let html = `<div class="advhead"><span>${n.end ? 'Einde' : n.act}</span><span>Stap ${step} · Eindes gevonden: ${f.length}/10</span></div>
+  let html = `<div class="advhead"><span>${n.end ? 'Einde' : n.act}</span><span>Stap ${step} · Eindes gevonden: ${f.length}/${Object.keys(ENDINGS).length}</span></div>
     ${n.end ? '' : status}
     <div class="page"><h4>${n.t}</h4><p>${val(n.p)}</p></div>`;
   if (n.end) {
-    html += `<p class="gend">Einde ${Object.keys(ENDINGS).indexOf(n.end) + 1} van 10: ${ENDINGS[n.end]}</p>
+    html += `<p class="gend">Einde ${Object.keys(ENDINGS).indexOf(n.end) + 1} van ${Object.keys(ENDINGS).length}: ${ENDINGS[n.end]}</p>
       <div class="endgrid">${Object.entries(ENDINGS).map(([id, name]) => `<span class="${f.includes(id) ? 'got' : ''}">${f.includes(id) ? name : '???'}</span>`).join('')}</div>
       <div class="cardbtns"><button class="btn" data-adv="new">Opnieuw spelen</button></div>`;
   } else {
