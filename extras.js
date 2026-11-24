@@ -57,20 +57,47 @@ async function makeCard(id) {
 }
 document.addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) makeCard(b.dataset.card); });
 
-// Album: één nummer tegelijk, daarna automatisch het volgende
+// Albumspeler: één speler per album, tracklijst om op te tikken, speelt door naar het volgende nummer
 (() => {
-  const all = [...document.querySelectorAll('.album audio')];
-  all.forEach(a => a.addEventListener('play', () => all.forEach(o => { if (o !== a) o.pause(); o.closest('li').classList.toggle('on', o === a); })));
-  document.querySelectorAll('.album').forEach(ol => {
-    const tracks = [...ol.querySelectorAll('audio')];
-    tracks.forEach((a, k) => a.addEventListener('ended', () => { const n = tracks[k + 1]; if (n) n.play(); }));
+  const fmt = t => isFinite(t) ? Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') : '0:00';
+  const players = [];
+  document.querySelectorAll('.player').forEach(p => {
+    const audio = p.querySelector('audio'), items = [...p.nextElementSibling.querySelectorAll('li')];
+    const bar = p.querySelector('.pbar'), pp = p.querySelector('.pp');
+    let cur = -1, seeking = false;
+    const load = i => {
+      cur = (i + items.length) % items.length;
+      const li = items[cur];
+      audio.src = li.dataset.src;
+      p.querySelector('.ptitle').textContent = li.querySelector('.tt b').textContent;
+      p.querySelector('.psub').textContent = li.querySelector('.tt span').textContent;
+      items.forEach(x => x.classList.toggle('on', x === li));
+    };
+    const play = i => { if (i !== undefined || cur < 0) load(i ?? 0); audio.play(); };
+    pp.addEventListener('click', () => audio.paused ? play() : audio.pause());
+    p.querySelector('.pprev').addEventListener('click', () => play(audio.currentTime > 3 && cur >= 0 ? cur : cur - 1));
+    p.querySelector('.pnext').addEventListener('click', () => play(cur + 1));
+    items.forEach((li, i) => li.querySelector('.tr').addEventListener('click', () => i === cur && !audio.paused ? audio.pause() : i === cur ? audio.play() : play(i)));
+    audio.addEventListener('play', () => { p.classList.add('playing'); pp.setAttribute('aria-label', 'Pauzeren'); players.forEach(o => { if (o !== audio) o.pause(); }); });
+    audio.addEventListener('pause', () => { p.classList.remove('playing'); pp.setAttribute('aria-label', 'Afspelen'); });
+    audio.addEventListener('ended', () => { if (cur < items.length - 1) play(cur + 1); });
+    audio.addEventListener('loadedmetadata', () => { p.querySelector('.pdur').textContent = fmt(audio.duration); });
+    audio.addEventListener('timeupdate', () => {
+      p.querySelector('.pcur').textContent = fmt(audio.currentTime);
+      if (!seeking && audio.duration) bar.value = audio.currentTime / audio.duration * 1000;
+    });
+    bar.addEventListener('input', () => { seeking = true; if (audio.duration) p.querySelector('.pcur').textContent = fmt(bar.value / 1000 * audio.duration); });
+    bar.addEventListener('change', () => { if (audio.duration) audio.currentTime = bar.value / 1000 * audio.duration; seeking = false; });
+    players.push(audio);
+    p.playTrack = play;
   });
   // Knop op de personagekaart: naar het eigen lied en afspelen
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-song]'); if (!b) return;
     const li = document.querySelector(`#album2 li[data-who="${b.dataset.song}"]`); if (!li) return;
-    li.scrollIntoView({ block:'center', behavior:'smooth' });
-    li.querySelector('audio').play();
+    const ol = li.parentElement, p = ol.previousElementSibling;
+    p.scrollIntoView({ block:'center', behavior:'smooth' });
+    p.playTrack([...ol.children].indexOf(li));
   });
 })();
 

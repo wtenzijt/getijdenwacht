@@ -125,11 +125,6 @@
   th { font-family:Cinzel, serif; font-size:14px; color:var(--red); }
   .tablewrap { overflow-x:auto; }
   .ok { color:#2d6a3a; font-weight:600; } .no { color:var(--red); font-weight:600; }
-  .bows svg { width:100%; height:auto; max-height:320px; }
-  .bows .bow { transform-origin:bottom; transform-box:fill-box; animation:grow 1.4s ease-out both; }
-  @keyframes grow { from { transform:scaleY(0); opacity:0; } }
-  .bowlabels { display:grid; grid-template-columns:repeat(5, 1fr); text-align:center; font-size:14px; gap:4px; }
-  .bowlabels b { display:block; font-family:Cinzel, serif; font-size:13px; color:var(--red); }
   .wrapdemo { display:flex; gap:22px; align-items:center; flex-wrap:wrap; }
   .grip { width:34px; height:160px; border-radius:17px; background:#c8a06a; position:relative; overflow:hidden; flex:none; box-shadow:inset -6px 0 0 #a8804a; }
   .grip::after { content:""; position:absolute; left:0; right:0; top:40px; height:0; background:repeating-linear-gradient(160deg, #5a3a1e 0 7px, #3e2612 7px 9px); animation:wrapit 4s ease-in-out infinite; }
@@ -227,15 +222,37 @@
   .players { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:14px; }
   .plabel { font-family:Cinzel, serif; color:var(--red); margin:0 0 4px; font-size:15px; }
   .songplayer { width:100%; height:200px; border:0; border-radius:10px; margin:6px 0 10px; background:#1b1712; }
-  .album { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:10px; }
-  .album li { display:grid; grid-template-columns:34px 1fr auto; gap:4px 12px; align-items:center; padding:10px 12px; border:1px solid var(--line); border-radius:10px; background:#fff8e8; transition:background .3s, border-color .3s; }
+  .player { display:grid; grid-template-columns:auto 1fr auto; gap:10px 14px; align-items:center; margin:14px 0 6px; padding:14px 16px; border-radius:14px; background:linear-gradient(135deg, var(--green), #10170f); color:var(--light); box-shadow:0 8px 24px #0004; }
+  .player button { border:none; cursor:pointer; background:none; color:inherit; padding:0; display:grid; place-items:center; }
+  .player svg { width:22px; height:22px; fill:currentColor; }
+  .pp { width:56px; height:56px; border-radius:50%; background:var(--gold) !important; color:#10170f !important; box-shadow:0 0 0 0 #e8c35a88; transition:transform .2s; }
+  .pp:hover { transform:scale(1.06); }
+  .pp svg { width:28px; height:28px; }
+  .pp .i-pause, .player.playing .pp .i-play { display:none; }
+  .player.playing .pp .i-pause { display:inline; }
+  .player.playing .pp { animation:pulse 2s infinite; }
+  @keyframes pulse { 70% { box-shadow:0 0 0 12px #e8c35a00; } 100% { box-shadow:0 0 0 0 #e8c35a00; } }
+  .pinfo { min-width:0; }
+  .ptitle { display:block; font-family:Cinzel, serif; color:var(--gold2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .psub { display:block; font-size:14px; opacity:.8; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pline { grid-column:1 / -1; display:flex; align-items:center; gap:10px; font-size:13px; font-variant-numeric:tabular-nums; }
+  .pbar { flex:1; accent-color:var(--gold); min-width:0; }
+  .pskip { display:flex; gap:6px; }
+  .pskip button { width:38px; height:38px; border-radius:50%; background:#ffffff14; }
+  .pskip button:hover { background:#ffffff2a; }
+  .album { list-style:none; padding:0; margin:8px 0 0; display:grid; gap:6px; }
+  .album li { display:flex; align-items:center; border:1px solid var(--line); border-radius:10px; background:#fff8e8; transition:background .3s, border-color .3s; }
   .album li.on { background:#e8c35a55; border-color:var(--gold); }
-  .album .nr { font-family:Cinzel, serif; font-size:20px; color:var(--red); text-align:center; }
+  .album .tr { flex:1; display:flex; align-items:center; gap:12px; padding:9px 12px; border:none; background:none; cursor:pointer; text-align:left; font:inherit; color:inherit; min-width:0; }
+  .album .nr { font-family:Cinzel, serif; font-size:19px; color:var(--red); width:24px; text-align:center; flex:none; }
+  .album li.on .nr { color:var(--green); }
+  .album .tt { min-width:0; }
   .album .tt b { font-family:Cinzel, serif; display:block; }
-  .album .tt span { color:var(--muted); font-size:14px; }
-  .album .dl { color:var(--red); font-size:14px; white-space:nowrap; }
-  .album audio { grid-column:2 / 4; width:100%; height:40px; }
-  @media (max-width:520px) { .album li { grid-template-columns:28px 1fr; } .album .dl { grid-column:2; } .album audio { grid-column:1 / -1; } }
+  .album .tt span { color:var(--muted); font-size:14px; line-height:1.35; display:block; }
+  .album .dl { flex:none; width:44px; height:44px; display:grid; place-items:center; color:var(--red); border-radius:8px; }
+  .album .dl:hover { background:#7a2e1f14; }
+  .album .dl svg { width:22px; height:22px; fill:currentColor; }
+  @media (max-width:520px) { .player { gap:10px; padding:12px; } .pp { width:48px; height:48px; } .pskip button { width:34px; height:34px; } .album .tt span { font-size:13px; } }
   .song { columns:2 260px; column-gap:28px; }
   .verse { break-inside:avoid; margin:0 0 14px; padding:8px 10px; border-radius:8px; transition:background .4s, transform .4s; }
   .verse h4 { font-family:Cinzel, serif; font-size:14px; color:var(--red); margin:0 0 4px; }
@@ -812,14 +829,21 @@
   <div class="card" style="margin-top:18px" id="album">
     <h3>Het album: De Getijdenwacht</h3>
     <p>Zes liedjes over een clan van acht die waakt van dageraad tot diepe nacht. Toen het zwarte water hun woud verdronk, riep de oude eik hen bij elkaar. Dit is het verhaal van hun eerste tocht: door het moeras van fluisteringen, over de bergkam der winden, langs de zwarte oever, tot in het hart van de vloed. Keltische folk in het Nederlands, van kampvuur tot epische finale.</p>
-    <p class="hint">Druk op play bij het eerste nummer, dan speelt het hele album achter elkaar.</p>
+    <p class="hint">Druk op de gouden knop voor het hele album, of tik op een nummer.</p>
+    <div class="player">
+      <button class="pp" aria-label="Afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <div class="pinfo"><b class="ptitle">Kies een nummer</b><span class="psub">of druk op play voor het hele album</span></div>
+      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="pline"><span class="pcur">0:00</span><input type="range" class="pbar" min="0" max="1000" value="0" aria-label="Voortgang"><span class="pdur">0:00</span></div>
+      <audio preload="none"></audio>
+    </div>
     <ol class="album">
-      <li><span class="nr">1</span><span class="tt"><b>Het Lied van de Getijden</b><span>Het clanlied. Acht wachters, vier getijden en één belofte: wij houden wacht.</span></span><a class="dl" href="audio/01-het-lied-van-de-getijden.mp3" download>Download</a><audio controls preload="none" src="audio/01-het-lied-van-de-getijden.mp3"></audio></li>
-      <li><span class="nr">2</span><span class="tt"><b>De Eerste Tocht</b><span>Het hele avontuur in één lied, van de eerste stap onder de eik tot het zaadje in het verdronken land.</span></span><a class="dl" href="audio/02-de-eerste-tocht.mp3" download>Download</a><audio controls preload="none" src="audio/02-de-eerste-tocht.mp3"></audio></li>
-      <li><span class="nr">3</span><span class="tt"><b>Het Moeras van Fluisteringen</b><span>Mist, stemmen die je naam roepen en slangen op het pad. Luister niet naar het water.</span></span><a class="dl" href="audio/03-het-moeras-van-fluisteringen.mp3" download>Download</a><audio controls preload="none" src="audio/03-het-moeras-van-fluisteringen.mp3"></audio></li>
-      <li><span class="nr">4</span><span class="tt"><b>De Bergkam der Winden</b><span>Het marslied. Stampen, zingen en Hey! roepen, hoger en hoger, met de wind in je haar.</span></span><a class="dl" href="audio/04-de-bergkam-der-winden.mp3" download>Download</a><audio controls preload="none" src="audio/04-de-bergkam-der-winden.mp3"></audio></li>
-      <li><span class="nr">5</span><span class="tt"><b>Aan de Zwarte Oever</b><span>Een ballade bij het kampvuur. Een valse mentor, een hand die je vasthoudt, en de nacht voor het gevecht.</span></span><a class="dl" href="audio/05-aan-de-zwarte-oever.mp3" download>Download</a><audio controls preload="none" src="audio/05-aan-de-zwarte-oever.mp3"></audio></li>
-      <li><span class="nr">6</span><span class="tt"><b>Het Woud Zingt Weer</b><span>Het eindlied. Acht namen, één ware naam samen uitgesproken, en het woud dat terugkomt.</span></span><a class="dl" href="audio/06-het-woud-zingt-weer.mp3" download>Download</a><audio controls preload="none" src="audio/06-het-woud-zingt-weer.mp3"></audio></li>
+      <li data-src="audio/01-het-lied-van-de-getijden.mp3"><button class="tr"><span class="nr">1</span><span class="tt"><b>Het Lied van de Getijden</b><span>Het clanlied. Acht wachters, vier getijden en één belofte: wij houden wacht.</span></span></button><a class="dl" href="audio/01-het-lied-van-de-getijden.mp3" download aria-label="Download Het Lied van de Getijden" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/02-de-eerste-tocht.mp3"><button class="tr"><span class="nr">2</span><span class="tt"><b>De Eerste Tocht</b><span>Het hele avontuur in één lied, van de eerste stap onder de eik tot het zaadje in het verdronken land.</span></span></button><a class="dl" href="audio/02-de-eerste-tocht.mp3" download aria-label="Download De Eerste Tocht" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/03-het-moeras-van-fluisteringen.mp3"><button class="tr"><span class="nr">3</span><span class="tt"><b>Het Moeras van Fluisteringen</b><span>Mist, stemmen die je naam roepen en slangen op het pad. Luister niet naar het water.</span></span></button><a class="dl" href="audio/03-het-moeras-van-fluisteringen.mp3" download aria-label="Download Het Moeras van Fluisteringen" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/04-de-bergkam-der-winden.mp3"><button class="tr"><span class="nr">4</span><span class="tt"><b>De Bergkam der Winden</b><span>Het marslied. Stampen, zingen en Hey! roepen, hoger en hoger, met de wind in je haar.</span></span></button><a class="dl" href="audio/04-de-bergkam-der-winden.mp3" download aria-label="Download De Bergkam der Winden" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/05-aan-de-zwarte-oever.mp3"><button class="tr"><span class="nr">5</span><span class="tt"><b>Aan de Zwarte Oever</b><span>Een ballade bij het kampvuur. Een valse mentor, een hand die je vasthoudt, en de nacht voor het gevecht.</span></span></button><a class="dl" href="audio/05-aan-de-zwarte-oever.mp3" download aria-label="Download Aan de Zwarte Oever" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/06-het-woud-zingt-weer.mp3"><button class="tr"><span class="nr">6</span><span class="tt"><b>Het Woud Zingt Weer</b><span>Het eindlied. Acht namen, één ware naam samen uitgesproken, en het woud dat terugkomt.</span></span></button><a class="dl" href="audio/06-het-woud-zingt-weer.mp3" download aria-label="Download Het Woud Zingt Weer" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
     </ol>
   </div>
 
@@ -827,16 +851,23 @@
     <h3>Album 2: De Acht Stemmen</h3>
     <p>Acht wachters, acht stemmen. Op dit album zingt ieder lid van de Getijdenwacht zijn eigen verhaal: de magiër in de schemering, de ziener bij dageraad, de schutter die te luid zingt, de smid die waakt in de nacht, de runenlezer die zwijgt, de leider met de blauwe steen, de fee die alles laat bloeien en de woudloper die je nooit hoort aankomen. Als slot botsen middag en schemering in het grote rivalenduet van Aeron en Rowan.</p>
     <p class="hint">Ook dit album speelt achter elkaar door. Op elke personagekaart staat een knop naar het eigen lied.</p>
+    <div class="player">
+      <button class="pp" aria-label="Afspelen"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z"/><path class="i-pause" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+      <div class="pinfo"><b class="ptitle">Kies een nummer</b><span class="psub">of druk op play voor het hele album</span></div>
+      <div class="pskip"><button class="pprev" aria-label="Vorig nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button class="pnext" aria-label="Volgend nummer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button></div>
+      <div class="pline"><span class="pcur">0:00</span><input type="range" class="pbar" min="0" max="1000" value="0" aria-label="Voortgang"><span class="pdur">0:00</span></div>
+      <audio preload="none"></audio>
+    </div>
     <ol class="album">
-      <li data-who="lotte"><span class="nr">1</span><span class="tt"><b>Schemerzang</b><span>Elowen (Lotte). De magiër van de schemering, met de boog die zacht zingt, een ring en een zaadje voor een nieuw woud.</span></span><a class="dl" href="audio/2-01-schemerzang.mp3" download>Download</a><audio controls preload="none" src="audio/2-01-schemerzang.mp3"></audio></li>
-      <li data-who="chrystel"><span class="nr">2</span><span class="tt"><b>Ochtendvonk</b><span>Liora (Chrystel). De ziener van de dageraad, die door het glas van de zee de leugen zag.</span></span><a class="dl" href="audio/2-02-ochtendvonk.mp3" download>Download</a><audio controls preload="none" src="audio/2-02-ochtendvonk.mp3"></audio></li>
-      <li data-who="william"><span class="nr">3</span><span class="tt"><b>Eikenfluister</b><span>Aeron (William). De schutter van de middag: luid, vrolijk en voorop, met een geheime magie in het hout.</span></span><a class="dl" href="audio/2-03-eikenfluister.mp3" download>Download</a><audio controls preload="none" src="audio/2-03-eikenfluister.mp3"></audio></li>
-      <li data-who="rick"><span class="nr">4</span><span class="tt"><b>Vadershand</b><span>Roderik (Rick)</span></span><a class="dl" href="audio/2-04-vadershand.mp3" download>Download</a><audio controls preload="none" src="audio/2-04-vadershand.mp3"></audio></li>
-      <li data-who="thirsa"><span class="nr">5</span><span class="tt"><b>Woordloos</b><span>Maelis (Thirsa). De runenlezer die zwijgt tot het ene woord dat alles verandert.</span></span><a class="dl" href="audio/2-05-woordloos.mp3" download>Download</a><audio controls preload="none" src="audio/2-05-woordloos.mp3"></audio></li>
-      <li data-who="vincent"><span class="nr">6</span><span class="tt"><b>Dauwbreker</b><span>Valerian (Vincent). De leider met de blauwe steen, die de vragen stelt waar de clan op antwoordt.</span></span><a class="dl" href="audio/2-06-dauwbreker.mp3" download>Download</a><audio controls preload="none" src="audio/2-06-dauwbreker.mp3"></audio></li>
-      <li data-who="ilse"><span class="nr">7</span><span class="tt"><b>Lentehart</b><span>Elara (Ilse). De fee die slangen stil zingt, adelaars kalmeert en overal het gras laat bloeien.</span></span><a class="dl" href="audio/2-07-lentehart.mp3" download>Download</a><audio controls preload="none" src="audio/2-07-lentehart.mp3"></audio></li>
-      <li data-who="lennart"><span class="nr">8</span><span class="tt"><b>Wortel en Doorn</b><span>Rowan (Lennart). De woudloper met de houten speld en twee messen, stil in het woud en warm bij het vuur.</span></span><a class="dl" href="audio/2-08-wortel-en-doorn.mp3" download>Download</a><audio controls preload="none" src="audio/2-08-wortel-en-doorn.mp3"></audio></li>
-      <li><span class="nr">9</span><span class="tt"><b>Middag en Schemering</b><span>Het grote rivalenduet. Licht tegen schaduw, boog tegen mes, tot ze merken dat ze samen de hele wacht zijn.</span></span><a class="dl" href="audio/2-09-middag-en-schemering.mp3" download>Download</a><audio controls preload="none" src="audio/2-09-middag-en-schemering.mp3"></audio></li>
+      <li data-who="lotte" data-src="audio/2-01-schemerzang.mp3"><button class="tr"><span class="nr">1</span><span class="tt"><b>Schemerzang</b><span>Elowen (Lotte). De magiër van de schemering, met de boog die zacht zingt, een ring en een zaadje voor een nieuw woud.</span></span></button><a class="dl" href="audio/2-01-schemerzang.mp3" download aria-label="Download Schemerzang" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="chrystel" data-src="audio/2-02-ochtendvonk.mp3"><button class="tr"><span class="nr">2</span><span class="tt"><b>Ochtendvonk</b><span>Liora (Chrystel). De ziener van de dageraad, die door het glas van de zee de leugen zag.</span></span></button><a class="dl" href="audio/2-02-ochtendvonk.mp3" download aria-label="Download Ochtendvonk" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="william" data-src="audio/2-03-eikenfluister.mp3"><button class="tr"><span class="nr">3</span><span class="tt"><b>Eikenfluister</b><span>Aeron (William). De schutter van de middag: luid, vrolijk en voorop, met een geheime magie in het hout.</span></span></button><a class="dl" href="audio/2-03-eikenfluister.mp3" download aria-label="Download Eikenfluister" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="rick" data-src="audio/2-04-vadershand.mp3"><button class="tr"><span class="nr">4</span><span class="tt"><b>Vadershand</b><span>Roderik (Rick)</span></span></button><a class="dl" href="audio/2-04-vadershand.mp3" download aria-label="Download Vadershand" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="thirsa" data-src="audio/2-05-woordloos.mp3"><button class="tr"><span class="nr">5</span><span class="tt"><b>Woordloos</b><span>Maelis (Thirsa). De runenlezer die zwijgt tot het ene woord dat alles verandert.</span></span></button><a class="dl" href="audio/2-05-woordloos.mp3" download aria-label="Download Woordloos" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="vincent" data-src="audio/2-06-dauwbreker.mp3"><button class="tr"><span class="nr">6</span><span class="tt"><b>Dauwbreker</b><span>Valerian (Vincent). De leider met de blauwe steen, die de vragen stelt waar de clan op antwoordt.</span></span></button><a class="dl" href="audio/2-06-dauwbreker.mp3" download aria-label="Download Dauwbreker" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="ilse" data-src="audio/2-07-lentehart.mp3"><button class="tr"><span class="nr">7</span><span class="tt"><b>Lentehart</b><span>Elara (Ilse). De fee die slangen stil zingt, adelaars kalmeert en overal het gras laat bloeien.</span></span></button><a class="dl" href="audio/2-07-lentehart.mp3" download aria-label="Download Lentehart" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-who="lennart" data-src="audio/2-08-wortel-en-doorn.mp3"><button class="tr"><span class="nr">8</span><span class="tt"><b>Wortel en Doorn</b><span>Rowan (Lennart). De woudloper met de houten speld en twee messen, stil in het woud en warm bij het vuur.</span></span></button><a class="dl" href="audio/2-08-wortel-en-doorn.mp3" download aria-label="Download Wortel en Doorn" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
+      <li data-src="audio/2-09-middag-en-schemering.mp3"><button class="tr"><span class="nr">9</span><span class="tt"><b>Middag en Schemering</b><span>Het grote rivalenduet. Licht tegen schaduw, boog tegen mes, tot ze merken dat ze samen de hele wacht zijn.</span></span></button><a class="dl" href="audio/2-09-middag-en-schemering.mp3" download aria-label="Download Middag en Schemering" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9l3.5-3.5 1.4 1.4L12 16.8 6.1 10.9l1.4-1.4L11 13zM5 18h14v2H5z"/></svg></a></li>
     </ol>
   </div>
 
@@ -1070,7 +1101,7 @@
       <tr><td>Bladeren, vlammetjes of ornamenten op de boog vastmaken</td><td><b>Recurve</b></td><td>De gebogen uiteinden en het brede middenstuk geven houvast. Een longbow is te dun en buigt, dan scheurt of valt je versiering eraf.</td></tr>
       <tr><td>Zo simpel en goedkoop mogelijk</td><td><b>Longbow</b></td><td>Eén stuk, weinig te maken. Verf en een leren greep zijn genoeg.</td></tr>
       <tr><td>Het meest elfachtige, sierlijke silhouet</td><td><b>Recurve</b></td><td>De naar voren gebogen uiteinden zijn het klassieke elfenbeeld.</td></tr>
-      <tr><td>Makkelijk de hele dag in de drukte</td><td><b>Korte recurve</b></td><td>1,30 tot 1,50 m blijft minder haken dan een longbow van 1,70 m.</td></tr>
+      <tr><td>Makkelijk de hele dag in de drukte</td><td><b>Korte recurve</b></td><td>Rond de 1,35 m blijft minder haken dan een lange longbow.</td></tr>
     </table></div>
     <div class="twocol">
       <div>
@@ -1094,26 +1125,6 @@
         </ol>
       </div>
     </div>
-  </div>
-
-  <div class="card bows">
-    <h3>Lengte gaat om je lichaam, niet om man of vrouw</h3>
-    <svg viewBox="0 0 500 220" role="img" aria-label="Vergelijking van boogtypes naast een persoon van 1,80 meter">
-      <line x1="0" y1="211" x2="500" y2="211" stroke="#d6c39b" stroke-width="2"/>
-      <g stroke="#6e5b44" stroke-width="5" stroke-linecap="round" fill="none"><circle cx="45" cy="34" r="13" fill="#6e5b44"/><path d="M45 48 V140 M45 140 L30 210 M45 140 L60 210 M45 70 L22 120 M45 70 L68 120"/></g>
-      <g class="bow" style="animation-delay:.1s"><path d="M150 26 Q192 118 150 210" stroke="#5a3a1e" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="150" y1="26" x2="150" y2="210" stroke="#999" stroke-width="1.5"/></g>
-      <g class="bow" style="animation-delay:.4s"><path d="M262 52 Q252 60 258 72 Q298 131 258 190 Q252 202 262 210" stroke="#7a2e1f" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="262" y1="52" x2="262" y2="210" stroke="#999" stroke-width="1.5"/></g>
-      <g class="bow" style="animation-delay:.7s"><path d="M360 84 Q392 147 360 210" stroke="#2e5e3a" stroke-width="6" fill="none" stroke-linecap="round"/><line x1="360" y1="84" x2="360" y2="210" stroke="#999" stroke-width="1.5"/></g>
-      <g class="bow" style="animation-delay:1s"><path d="M430 170 H490 M460 150 V200 M440 160 Q460 145 480 160" stroke="#6e5b44" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M432 140 L488 196 M488 140 L432 196" stroke="#7a2e1f" stroke-width="4" opacity=".8"/></g>
-    </svg>
-    <div class="bowlabels"><span><b>Jij</b>1,80 m</span><span><b>Longbow</b>ca. 1,70 m+</span><span><b>Recurve</b>ca. 1,50 m</span><span><b>Korte boog</b>ca. 1,20 m</span><span><b>Kruisboog</b>niet doen</span></div>
-    <ul style="margin-top:16px">
-      <li><b>Longbow:</b> lang, slank en recht. Simpel, en ideaal om op te schilderen, maar er is geen plek om versieringen vast te maken. In de drukte blijft hij sneller haken.</li>
-      <li><b>Recurve:</b> de uiteinden buigen naar voren. Sierlijk en korter dan een longbow, en op de uiteinden en het middenstuk kun je bladeren en ornamenten vastmaken.</li>
-      <li><b>Korte boog:</b> ongeveer 1,20 tot 1,50 m. Licht, makkelijk op de rug, en de hele dag mee te sjouwen. Het meest praktisch.</li>
-      <li><b>Kruisboog:</b> niet elfachtig, zwaar, en lastig van latex te krijgen. Niet doen.</li>
-    </ul>
-    <p>Bij een echte boog hangt de juiste lengte af van je armspanwijdte, niet van of je man of vrouw bent. Maar jullie schieten niet, de boog is een kostuumonderdeel. Kies dus vooral wat je fijn vindt om te dragen: een boog tot ongeveer je schouder is ideaal.</p>
   </div>
 
 
