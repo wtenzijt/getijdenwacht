@@ -59,10 +59,18 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
 
 // Album: één nummer tegelijk, daarna automatisch het volgende
 (() => {
-  const tracks = [...document.querySelectorAll('.album audio')];
-  tracks.forEach((a, k) => {
-    a.addEventListener('play', () => tracks.forEach((o, j) => { if (j !== k) o.pause(); o.closest('li').classList.toggle('on', j === k); }));
-    a.addEventListener('ended', () => { const n = tracks[k + 1]; if (n) n.play(); });
+  const all = [...document.querySelectorAll('.album audio')];
+  all.forEach(a => a.addEventListener('play', () => all.forEach(o => { if (o !== a) o.pause(); o.closest('li').classList.toggle('on', o === a); })));
+  document.querySelectorAll('.album').forEach(ol => {
+    const tracks = [...ol.querySelectorAll('audio')];
+    tracks.forEach((a, k) => a.addEventListener('ended', () => { const n = tracks[k + 1]; if (n) n.play(); }));
+  });
+  // Knop op de personagekaart: naar het eigen lied en afspelen
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-song]'); if (!b) return;
+    const li = document.querySelector(`#album2 li[data-who="${b.dataset.song}"]`); if (!li) return;
+    li.scrollIntoView({ block:'center', behavior:'smooth' });
+    li.querySelector('audio').play();
   });
 })();
 

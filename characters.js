@@ -293,7 +293,7 @@ document.querySelectorAll('.check').forEach(ul => {
   if (wl && c.wapen) { const li = document.createElement('li'); li.innerHTML = '<b>Wapen:</b> ' + esc(c.wapen); wl.appendChild(li); }
   const btn = document.createElement('div');
   btn.className = 'cardbtns';
-  btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="kostuum">Bekijk het kostuum</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button>`;
+  btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="kostuum">Bekijk het kostuum</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button><button class="btn ghost" data-song="${id}">Luister naar het eigen lied</button>`;
   card.querySelector('.tag').after(btn);
 });
 document.addEventListener('click', e => {
