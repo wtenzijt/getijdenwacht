@@ -1,7 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
-  { id:13, datum:'25 nov', tekst:'Album 3: De Vloedheer. Vier nieuwe nummers, met de Vloedheer zelf, twee duetten en een strijdlied.', link:'#album3' },
+  { id:13, datum:'25 nov', tekst:'Vier nieuwe nummers op album 2 over de Vloedheer: hij zingt zelf, twee duetten en een strijdlied met filmpje.', link:'#album2' },
   { id:12, datum:'24 nov', tekst:'Het avontuur kan nu ook mislukken: in drie nieuwe eindes wint de Vloedheer.', link:'#avontuur' },
   { id:11, datum:'24 nov', tekst:'De Vloedheer fluistert mee in het avontuur. Luister je naar hem, dan ziet zijn oog je beter.', link:'#avontuur' },
   { id:10, datum:'24 nov', tekst:'Nieuw hoofdstuk over de Vloedheer, en in elk verhaalboek een pagina over wat hij jou toefluistert.', link:'#verhaal' },
