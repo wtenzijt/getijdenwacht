@@ -1,0 +1,37 @@
+// Eén onderdeel tegelijk: de homepage toont het wapen en een menu, elk menu-item opent alleen zijn eigen onderdeel.
+(() => {
+  const root = document.documentElement;
+  const hero = document.querySelector('header.hero');
+  const sections = [...document.querySelectorAll('body > section')];
+  const homeIds = ['start', 'wapen'];
+  const navLinks = [...document.querySelectorAll('nav a[href^="#"]')].filter(a => document.getElementById(a.hash.slice(1)));
+  const pages = navLinks.map(a => document.getElementById(a.hash.slice(1)));
+
+  // Onderaan elk onderdeel: door naar het volgende, of terug naar het begin
+  pages.forEach((s, i) => {
+    const next = pages[i + 1], p = document.createElement('p');
+    p.className = 'pagenext';
+    p.innerHTML = (next ? `<a class="btn" href="#${next.id}">Verder: ${navLinks[i + 1].textContent}</a> ` : '') + '<a href="#home">Terug naar het begin</a>';
+    s.querySelector('.wrap').appendChild(p);
+  });
+
+  const show = (target, scroll = true) => {
+    const sec = target && target.closest('body > section');
+    const home = !sec || homeIds.includes(sec.id);
+    hero.classList.toggle('on', home);
+    sections.forEach(s => s.classList.toggle('on', home ? homeIds.includes(s.id) : s === sec));
+    navLinks.forEach(a => a.classList.toggle('cur', !home && a.hash === '#' + sec.id));
+    if (!scroll) return;
+    requestAnimationFrame(() => {
+      if (!target || target === sec) window.scrollTo({ top: 0, behavior: 'instant' });
+      else target.scrollIntoView({ block: 'start', behavior: 'instant' });
+    });
+  };
+  const fromHash = () => show(location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
+
+  root.classList.add('paged');
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
+  // Voor scripts die zelf naar een element springen (zoals de liedknop op een personagekaart)
+  window.showSection = el => show(el, false);
+})();

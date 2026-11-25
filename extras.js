@@ -136,6 +136,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
     const b = e.target.closest('[data-song]'); if (!b) return;
     const li = document.querySelector(`#album2 li[data-who="${b.dataset.song}"]`); if (!li) return;
     const ol = li.parentElement, p = ol.parentElement.querySelector('.player');
+    if (window.showSection) showSection(p);
     p.scrollIntoView({ block:'center', behavior:'smooth' });
     p.playTrack([...ol.children].indexOf(li));
   });

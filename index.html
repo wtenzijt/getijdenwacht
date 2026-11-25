@@ -276,6 +276,16 @@
   .album .dl:hover { background:#7a2e1f14; }
   .album .dl svg { width:22px; height:22px; fill:currentColor; }
   .clip { margin:16px auto 0; max-width:300px; } .clip video { width:100%; aspect-ratio:480/840; border-radius:12px; background:#1a1a1a; display:block; } .clip figcaption { color:var(--muted); font-size:14px; margin-top:6px; text-align:center; }
+  html.paged body > section, html.paged header.hero { display:none; }
+  html.paged body > section.on, html.paged header.hero.on { display:block; }
+  @media print { html.paged body > section, html.paged header.hero { display:block !important; } .pagenext, #start { display:none !important; } }
+  nav a.cur { color:var(--gold2); text-decoration:underline; text-underline-offset:4px; }
+  .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+  .tile { display:block; background:var(--card); color:var(--ink); border-radius:10px; padding:16px 18px; text-decoration:none; box-shadow:0 10px 30px #0007; border:1px solid transparent; transition:border-color .2s, transform .2s; }
+  .tile:hover { border-color:var(--gold); transform:translateY(-2px); }
+  .tile b { font-family:Cinzel, serif; color:var(--red); display:block; font-size:18px; margin-bottom:4px; }
+  .tile span { color:var(--muted); font-size:15px; line-height:1.4; }
+  .pagenext { margin-top:26px; text-align:center; display:flex; gap:10px 20px; justify-content:center; align-items:center; flex-wrap:wrap; }
   @media (max-width:520px) { .player { gap:10px; padding:12px; } .pp { width:48px; height:48px; } .pskip button { width:34px; height:34px; } .album .tt span { font-size:13px; } }
   .song { columns:2 260px; column-gap:28px; }
   .verse { break-inside:avoid; margin:0 0 14px; padding:8px 10px; border-radius:8px; transition:background .4s, transform .4s; }
@@ -331,7 +341,7 @@
 <body>
 
 <nav><div class="wrap">
-  <a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem, lied &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Wapens</a><a href="#wapens">Wapenregels</a>
+  <a href="#home" class="navhome">Home</a><a href="#kaart">Kaart</a><a href="#verhaal">Verhaal</a><a href="#avontuur">Avontuur</a><a href="#personages">Personages</a><a href="#vlag">Embleem, lied &amp; eed</a><a href="#gids">Cosplaygids</a><a href="#bogen">Wapens</a><a href="#wapens">Wapenregels</a>
 </div></nav>
 
 <header class="hero">
@@ -343,6 +353,20 @@
   <p class="note omen" id="omen"></p>
   <p style="opacity:0;animation:fadeUp 1s 4.2s forwards;margin-top:14px"><a class="btn" href="#album">Luister naar ons album</a></p>
 </header>
+
+<section id="start"><div class="wrap">
+  <h2>Waar wil je heen?</h2>
+  <div class="tiles">
+    <a class="tile" href="#kaart"><b>De kaart</b><span>Het meer, de routes en hoe ieder clanlid naar Eikenhart reisde.</span></a>
+    <a class="tile" href="#verhaal"><b>Het verhaal</b><span>Alle hoofdstukken, van de eerste eik tot de Vloedheer.</span></a>
+    <a class="tile" href="#avontuur"><b>Kies je pad</b><span>Het avontuur met dertien eindes. Soms wint de Vloedheer.</span></a>
+    <a class="tile" href="#personages"><b>De personages</b><span>Acht wachters, elk met een eigen verhaalboek.</span></a>
+    <a class="tile" href="#vlag"><b>Embleem, lied en eed</b><span>De vlag, beide albums, het clanlied en de eed.</span></a>
+    <a class="tile" href="#gids"><b>Cosplaygids</b><span>Kostuums, mantels, foam en waar je het koopt.</span></a>
+    <a class="tile" href="#bogen"><b>Wapens</b><span>Namen, maten per lengte en een keuzehulp.</span></a>
+    <a class="tile" href="#wapens"><b>Wapenregels</b><span>Wat je mag meenemen naar de evenementen.</span></a>
+  </div>
+</div></section>
 
 <section id="wapen"><div class="wrap">
   <h2>Het familiewapen</h2>
@@ -1385,11 +1409,12 @@ document.querySelectorAll('.check').forEach(ul => {
 });
 </script>
 <dialog id="book" aria-label="Verhaalboek"><div class="bookin"></div></dialog>
-<script src="characters.js?v=13"></script>
-<script src="lyrics.js?v=13"></script>
-<script src="extras.js?v=13"></script>
-<script src="adventure.js?v=13"></script>
-<script src="map.js?v=13"></script>
-<script src="news.js?v=13"></script>
+<script src="characters.js?v=14"></script>
+<script src="lyrics.js?v=14"></script>
+<script src="extras.js?v=14"></script>
+<script src="adventure.js?v=14"></script>
+<script src="map.js?v=14"></script>
+<script src="news.js?v=14"></script>
+<script src="pages.js?v=14"></script>
 </body>
 </html>
