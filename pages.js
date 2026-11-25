@@ -22,10 +22,8 @@
     sections.forEach(s => s.classList.toggle('on', home ? homeIds.includes(s.id) : s === sec));
     navLinks.forEach(a => a.classList.toggle('cur', !home && a.hash === '#' + sec.id));
     if (!scroll) return;
-    requestAnimationFrame(() => {
-      if (!target || target === sec) window.scrollTo({ top: 0, behavior: 'instant' });
-      else target.scrollIntoView({ block: 'start', behavior: 'instant' });
-    });
+    if (!target || target === sec) window.scrollTo({ top: 0, behavior: 'instant' });
+    else target.scrollIntoView({ block: 'start', behavior: 'instant' });
   };
   const fromHash = () => show(location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
 
