@@ -27,6 +27,13 @@
   };
   const fromHash = () => show(location.hash.length > 1 ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null);
 
+  // Laatste updates op de homepage, uit news.js
+  const wn = document.getElementById('whatsnew');
+  if (wn && typeof NEWS !== 'undefined') {
+    wn.innerHTML = '<h3>Wat is er nieuw</h3><ul>' + NEWS.slice(0, 3).map(n => `<li><span>${n.datum}</span> <a href="${n.link}">${n.tekst}</a></li>`).join('') + '</ul><p><button class="btn" type="button" id="allnews" style="border:none;cursor:pointer">Alle updates</button></p>';
+    document.getElementById('allnews').addEventListener('click', () => document.getElementById('newsbtn').click());
+  }
+
   root.classList.add('paged');
   window.addEventListener('hashchange', fromHash);
   fromHash();

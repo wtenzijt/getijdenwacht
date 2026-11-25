@@ -281,6 +281,12 @@
   @media print { html.paged body > section, html.paged header.hero { display:block !important; } .pagenext, #start { display:none !important; } }
   nav a.cur { color:var(--gold2); text-decoration:underline; text-underline-offset:4px; }
   .tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(220px, 1fr)); gap:12px; }
+  .homecard p { margin:0 0 12px; }
+  .homecard ul { list-style:none; padding:0; margin:0 0 10px; }
+  .homecard li { padding:6px 0; border-top:1px solid var(--line); font-size:16px; }
+  .homecard li span { color:var(--muted); font-size:13px; font-family:Cinzel, serif; margin-right:6px; }
+  .homecard li a { color:var(--red); }
+  .homecard .btn { margin-right:6px; }
   .tile { display:block; background:var(--card); color:var(--ink); border-radius:10px; padding:16px 18px; text-decoration:none; box-shadow:0 10px 30px #0007; border:1px solid transparent; transition:border-color .2s, transform .2s; }
   .tile:hover { border-color:var(--gold); transform:translateY(-2px); }
   .tile b { font-family:Cinzel, serif; color:var(--red); display:block; font-size:18px; margin-bottom:4px; }
@@ -393,6 +399,12 @@
     <div><b>Schemering</b><span>Elowen (Lotte)<br>Rowan (Lennart)</span></div>
     <div><b>Diepe nacht</b><span>Roderik (Rick)</span></div>
   </div>
+  <div class="card homecard" style="margin-top:22px">
+    <h3>Over de Getijdenwacht</h3>
+    <p>Acht leden, één clan. Ze houden wacht van dageraad tot diepe nacht, en het verhaal gaat over wat er gebeurt als het zwarte water stijgt. Lees het verhaal, kies je eigen pad door het avontuur, of luister naar het album.</p>
+    <p><a class="btn" href="#vlag">Luister naar ons album</a> <a class="btn" href="#personages">Maak kennis met de clan</a></p>
+  </div>
+  <div class="card homecard" id="whatsnew" style="margin-top:18px"></div>
 </div></section>
 
 <section id="kaart"><div class="wrap">
@@ -1413,7 +1425,7 @@ document.querySelectorAll('.check').forEach(ul => {
 <script src="extras.js?v=15"></script>
 <script src="adventure.js?v=15"></script>
 <script src="map.js?v=15"></script>
-<script src="news.js?v=16"></script>
-<script src="pages.js?v=15"></script>
+<script src="news.js?v=17"></script>
+<script src="pages.js?v=17"></script>
 </body>
 </html>
