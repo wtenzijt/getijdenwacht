@@ -37,8 +37,9 @@ const NEWS = [
   document.body.appendChild(box);
   box.hidden = true;
 
-  const fresh = NEWS.filter(n => n.id > since).slice(0, 5);
-  if (fresh.length) setTimeout(() => show(fresh, 'Nieuw sinds je vorige bezoek'), 3500);
+  // Altijd de drie laatste updates, zodat een nieuw nummer niet verdwijnt na één bezoek
+  const fresh = NEWS.filter(n => n.id > since);
+  if (fresh.length) setTimeout(() => show(NEWS.slice(0, Math.max(3, Math.min(fresh.length, 5))), fresh.length ? 'Nieuw sinds je vorige bezoek' : 'Laatste updates'), 3500);
   else save();
 
   const btn = document.getElementById('newsbtn');
