@@ -10,7 +10,7 @@ const NEWS = [
   { id:7, datum:'24 nov', tekst:'Album 2: een eigen lied voor elk personage, met de liedtekst in de speler.', link:'#album2' },
   { id:6, datum:'24 nov', tekst:'Album 1: zes liedjes over de eerste tocht.', link:'#album' },
   { id:5, datum:'24 nov', tekst:'Het tabblad wapens: namen, keuzehulp en tips per wapen.', link:'#wapens' },
-  { id:4, datum:'23 nov', tekst:'Het clanlied, met meezingknop en Engelse versie.', link:'#lied' },
+  { id:4, datum:'23 nov', tekst:'Het clanlied, met meezingknop.', link:'#lied' },
   { id:3, datum:'23 nov', tekst:'Het grote kies-je-pad avontuur en de kaart met reizen.', link:'#avontuur' },
 ];
 
