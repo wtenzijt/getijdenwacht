@@ -267,7 +267,9 @@ function renderBook() {
   let body;
   if (tab === 'verhaal') {
     const [t, p] = c.pages[page];
-    body = `<div class="page" key="${page}"><div class="pnum">${page + 1} / ${c.pages.length}</div><h4>${esc(t)}</h4><p>${esc(p)}</p></div>
+    const z = ZIEL[cur] || {};
+    const prof = [['Edelsteen', z.steen], ['Element', z.element], ['Teken', z.teken]].filter(([, v]) => v);
+    body = (prof.length ? `<dl class="profiel">${prof.map(([k, [n, u]]) => `<div><dt>${k}</dt><dd><b>${esc(n)}</b>: ${esc(u)}</dd></div>`).join('')}</dl>` : '') + `<div class="page" key="${page}"><div class="pnum">${page + 1} / ${c.pages.length}</div><h4>${esc(t)}</h4><p>${esc(p)}</p></div>
       <div class="bnav"><button class="btn ghost" data-act="prev" ${page ? '' : 'disabled'}>Vorige</button><button class="btn" data-act="next">${page < c.pages.length - 1 ? 'Volgende' : 'Naar het stappenplan'}</button></div>`;
   } else if (tab === 'kostuum') {
     const h = HOT[cur] || [];
