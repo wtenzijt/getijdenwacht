@@ -130,6 +130,26 @@ const CH = {
     ]},
 };
 
+// Persoonlijkheid per personage: edelsteen, element, teken uit de clankalender en eigen gewoonten
+const ZIEL = {
+  lotte: { steen:['Smaragd','Groen als het woud dat zij verloor. Het zaadje in haar ring is van dezelfde kleur.'], element:['Hout','Sterk tussen de bomen, zwak tussen stenen muren.'], teken:['De Hinde','Geboren onder de eerste herfstmaan. Een hinde ziet gevaar eerder dan de jager, maar vlucht liever dan dat zij vecht.'],
+    eigen:[['Gewoonte','Ze kauwt op een blaadje als ze nadenkt.'],['Lievelingsding','Kruidenthee met honing, en stilte voor het ochtendlicht.'],['Bang voor','Gesloten kamers zonder raam.'],['Droom','Een woud waar het water nooit meer stijgt.'],['Spreuk','"Wie stil is, hoort de bomen."']]},
+  chrystel: { steen:['Aquamarijn','Blauw als de zee bij de Dauwkust, de kust die zij nog altijd mist.'], element:['Water','Kalm aan de oppervlakte, en zij weet wat er diep onder ligt.'], teken:['De Meeuw','Geboren bij zonsopgang. De meeuw roept als eerste op het strand, en blijft het langst hangen.'],
+    eigen:[['Gewoonte','Telt de golven voor ze gaat slapen.'],['Lievelingsding','Zeeglas verzamelen op het strand en het ordenen op kleur.'],['Bang voor','Het donker in een spiegel.'],['Droom','Haar moeder terugzien, levend, aan de kust.'],['Spreuk','"Elke golf gaat terug, maar nooit dezelfde."']]},
+  william: { steen:['Barnsteen','Oude boomharst, warm en helder. Hij draagt het voor zijn eik, en niemand weet waarom het zo goed bij hem past.'], element:['Aarde','Stevig, traag om boos te worden, maar als hij valt, valt hij zwaar.'], teken:['De Beer','Sterk en luid, en pas stil als het ernstig wordt. Vergeet nooit wie hem ooit heeft geholpen.'],
+    eigen:[['Gewoonte','Legt zijn hand op elke boom die hij passeert.'],['Lievelingsding','Wedstrijden schieten, en verliezen zonder te zeuren. Bijna altijd.'],['Bang voor','Dat hij iemand laat vallen die voor hem vecht.'],['Droom','Een eigen huis, net onder de oude eik.'],['Spreuk','"Ik sta vooraan, dat is mijn werk."']]},
+  rick: { steen:['Granaat','Donkerrood als gloeiend ijzer. Zijn vader zei dat het de kleur van een goed gesmeed zwaard is.'], element:['Vuur','Snel warm, snel in actie, maar hij brandt niemand af die hij vertrouwt.'], teken:['De Ram','Koppig, eerlijk, en klaar voor de strijd zodra iemand hem uitdaagt.'],
+    eigen:[['Gewoonte','Wrijft met zijn duim over de rand van zijn hamerkop.'],['Lievelingsding','Na elke dag zijn gereedschap slijpen, ook als het niet nodig is.'],['Bang voor','Dat zijn vader nooit meer trots op hem is.'],['Droom','Een smidse waar het vuur weer brandt.'],['Spreuk','"Een goed werk is een werk dat je zelf hebt gemaakt."']]},
+  thirsa: { steen:['Amethist','Paars als de inkt van de oude rollen. Hij helpt haar het boek te onthouden, maar ook de dingen die beter vergeten zijn.'], element:['Lucht','Helder en ver, en zij denkt liever twee keer na dan dat ze haast maakt.'], teken:['De Raaf','Geboren met een boek in de hand. De raaf weet veel en zegt weinig.'],
+    eigen:[['Gewoonte','Schrijft elke avond een nieuwe rune op een kaartje.'],['Lievelingsding','Oude verhalen die niemand meer kent, in de kelders van het gilde.'],['Bang voor','Hardop haar eigen ware naam zeggen.'],['Droom','Het boek helemaal lezen, tot de laatste regel.'],['Spreuk','"Woorden zijn een deur. Sluit hem niet te snel."']]},
+  vincent: { steen:['Saffier','Diep blauw, de steen van zijn ketting. Het is zijn kracht, maar ook zijn grootste zorg.'], element:['IJs','Koud en beheerst, tot er iets breekt. Dan is het ijs ineens overal.'], teken:['De Wolf','Trouw aan zijn roedel, maar hij vertrouwt zijn eigen kracht niet altijd.'],
+    eigen:[['Gewoonte','Draait de blauwe steen om zijn ketting als hij nadenkt.'],['Lievelingsding','Zijn fluwelen jas dragen, alsof hij een koning is.'],['Bang voor','Dat hij de ketting verliest.'],['Droom','Ooit zelf kiezen, zonder dat iemand het voor hem beslist.'],['Spreuk','"Macht is pas echt als je hem kunt laten liggen."']]},
+  ilse: { steen:['Bergkristal','Helder, en het vangt het licht van elke dag. Het staat op haar staf, en ook in haar hart.'], element:['Licht','Warm en zacht. Ze maakt dieren rustig en mensen moedig.'], teken:['De Vos','Nieuwsgierig en lief, en graag tussen de dieren in de middag. Een vos komt altijd terug naar zijn hol.'],
+    eigen:[['Gewoonte','Praat met dieren, en wacht dan op hun antwoord.'],['Lievelingsding','Bloemen drogen tussen oud papier.'],['Bang voor','Dat ze iemand niet kan helpen.'],['Droom','Vogels die weer over het water vliegen.'],['Spreuk','"Elk mens is de moeite van een heling waard."']]},
+  lennart: { steen:['Onyx','Zwart en glad, met strepen als een pad door het bos. Het past bij iemand die altijd een nieuwe weg zoekt.'], element:['Schaduw','Hij blijft buiten beeld, en komt pas tevoorschijn als het nodig is.'], teken:['De Marter','Wendbaar en slim. Hij sluipt liever dan dat hij vecht.'],
+    eigen:[['Gewoonte','Telt zijn stappen als hij in het donker loopt.'],['Lievelingsding','Soep koken op een open vuur, ook als niemand er om vraagt.'],['Bang voor','Ergens niet meer bij horen.'],['Droom','Een huis dat hij zelf bouwt, steen voor steen.'],['Spreuk','"Een pad dat niemand kent, is nog van niemand."']]},
+};
+
 // Kaartlocaties: wie komt waar vandaan
 const PLACES = {
   eikenhart: { t:'Eikenhart', p:'Het laatste woud dat nog zingt, met in het hart de oude eik. Hier staat het gilde van de woudwachters, en hier woont de clan nu.', who:['william'] },
@@ -303,6 +323,14 @@ document.querySelectorAll('.check').forEach(ul => {
   btn.className = 'cardbtns';
   btn.innerHTML = `<button class="btn" data-open="${id}">Lees het verhaal</button><button class="btn ghost" data-open="${id}" data-t="kostuum">Bekijk het kostuum</button><button class="btn ghost" data-open="${id}" data-t="stappen">Zo maak je het</button><button class="btn ghost" data-song="${id}">Luister naar het eigen lied</button>`;
   card.querySelector('.tag').after(btn);
+  // Eigen persoonlijkheid: boven de kostuumlijst, zodat het niet onder de vouw verdwijnt
+  const z = ZIEL[id];
+  if (z) {
+    const det = document.createElement('details');
+    det.className = 'persoon';
+    det.innerHTML = '<summary>Persoonlijkheid</summary><dl class="profiel">' + [['Edelsteen', z.steen], ['Element', z.element], ['Teken', z.teken]].map(([k, [n, u]]) => `<div><dt>${k}</dt><dd><b>${esc(n)}</b>: ${esc(u)}</dd></div>`).join('') + '</dl><ul>' + z.eigen.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('') + '</ul>';
+    card.querySelector('details').before(det);
+  }
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-open]');

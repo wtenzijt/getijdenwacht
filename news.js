@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:15, datum:'26 nov', tekst:'Elk personage heeft nu een edelsteen, een element, een teken uit de clankalender en een eigen persoonlijkheid.', link:'#personages' },
   { id:14, datum:'25 nov', tekst:'De site is opgedeeld: kies op de homepage waar je heen wilt, dan zie je alleen dat onderdeel.', link:'#home' },
   { id:13, datum:'25 nov', tekst:'Vier nieuwe Vloedheer-nummers op album 2: Het Oog Gaat Open, Diep Water, Niet Haar Stem en Getijdenwacht tegen de Vloed (met filmpje).', link:'#album2' },
   { id:12, datum:'24 nov', tekst:'Het avontuur kan nu ook mislukken: in drie nieuwe eindes wint de Vloedheer.', link:'#avontuur' },
