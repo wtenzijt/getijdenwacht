@@ -120,7 +120,15 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-card
     items.forEach((li, i) => li.querySelector('.tr').addEventListener('click', () => i === cur && !audio.paused ? audio.pause() : i === cur ? audio.play() : play(i)));
     audio.addEventListener('play', () => { p.classList.add('playing'); pp.setAttribute('aria-label', 'Pauzeren'); players.forEach(o => { if (o !== audio) o.pause(); }); });
     audio.addEventListener('pause', () => { p.classList.remove('playing'); pp.setAttribute('aria-label', 'Afspelen'); });
-    audio.addEventListener('ended', () => { if (cur < items.length - 1) play(cur + 1); });
+    // Na het laatste nummer van een album gaat de speler door met het eerste nummer van het volgende album
+    const advance = () => {
+      if (cur < items.length - 1) return play(cur + 1);
+      const all = [...document.querySelectorAll('.player')], nextP = all[all.indexOf(p) + 1];
+      if (nextP && nextP.playTrack) nextP.playTrack(0);
+    };
+    audio.addEventListener('ended', advance);
+    // Een nummer dat niet laadt, slaan we over in plaats van de hele speler te laten stilvallen
+    audio.addEventListener('error', () => { if (audio.getAttribute('src')) advance(); });
     audio.addEventListener('loadedmetadata', () => { p.querySelector('.pdur').textContent = fmt(audio.duration); });
     audio.addEventListener('timeupdate', () => {
       p.querySelector('.pcur').textContent = fmt(audio.currentTime);
