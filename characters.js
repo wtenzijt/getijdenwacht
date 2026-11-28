@@ -3,8 +3,8 @@ const CH = {
   lotte: { wapen:'Schemerzang (recurveboog)', naam:'Elowen Schemerblad', wie:'Lotte', acc:'#5b3a6e', img:'img/lotte.jpg',
     pages:[
       ['Het verzonken woud', 'Elowen groeide op in een woud dat zo oud was dat de bomen namen hadden. In één nacht steeg het zwarte water. Ze herinnert zich alleen de kou, en een hand die haar eruit trok.'],
-      ['De vreemde mentor', 'De man in de grijze mantel leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora.'],
-      ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het moment dat het water moet wijken." Ze draagt hem elke dag.'],
+      ['De vreemde mentor', 'De man in de grijze mantel, Oranthir, leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora. Hij is een oerling, verbonden met Eikenhart.'],
+      ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het moment dat het water moet wijken." Ze draagt hem elke dag. De ring draagt een tekening van een eik met een zon en een maan.'],
       ['De woudwachter', 'Aan de rand van Eikenhart zag een luide woudwachter haar elke avond verdwijnen. Hij bleef zoeken, tot zij zich liet vinden. Haar zwakte: ze vertrouwt mensen te snel. Dat kan haar nog duur komen te staan.'],
       ['Wat de Vloedheer fluistert', 'Hij wil het zaadje. Hij roept haar met de stem van haar oude woud: de bomen die haar naam kenden. "Geef het me, en alles wordt weer zoals het was." Ze weet dat het een leugen is. Toch luistert ze elke keer net iets te lang.'],
     ],
@@ -51,7 +51,7 @@ const CH = {
   rick: { wapen:'Vadershand (strijdhamer) en Eikenteken (dolk)', naam:'Roderik Nachthamer', wie:'Rick', acc:'#7a2e1f', img:'img/rick.jpg',
     pages:[
       ['De smidse', 'Roderik groeide op in de heuvels als zoon van een smid. "Word beter dan ik," zei zijn vader. De hamer smeedde hij zelf voor zijn zoon.'],
-      ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het zijn vader ooit, als dank voor een zwaard.'],
+      ['Het mes uit verre landen', 'Het kleine mes aan zijn riem is het enige wat zijn vader niet zelf maakte. Een vreemdeling in een grijze mantel gaf het zijn vader ooit, als dank voor een zwaard. Het heft heeft een tekening van een eik met een zon en een maan.'],
       ['Het zwarte water', 'Toen de vloed de heuvels bereikte, volgde Roderik het zwarte water ongezien door de nacht, tot aan Eikenhart. In zijn dorp woonde ooit een jongen die Valerian heette. Hij wist nog niet dat hij hem terug zou zien.'],
       ['De nachtwacht', 'De elfen vertrouwden geen mens, dus hield hij nacht na nacht alleen de wacht, tot Aeron naast hem kwam staan. Hij laat minder zien dan hij kan.'],
       ['Wat de Vloedheer fluistert', 'In het zwarte water zag Roderik zijn dorp verdwijnen, en de smidse van zijn vader. Soms hoort hij in de nacht het geluid van een hamer op een aambeeld, diep onder het water. "Word beter dan ik," klinkt het. Maar het is niet zijn vader die praat.'],
@@ -83,7 +83,7 @@ const CH = {
   vincent: { wapen:'Dauwbreker (zwaard)', naam:'Valerian Morgenster', wie:'Vincent', acc:'#1d3a6e', img:'img/vincent.jpg',
     pages:[
       ['Een warm huis', 'Valerian groeide op bij een liefdevol gezin in de heuvels. Hij wist niet dat ze niet zijn echte ouders waren.'],
-      ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom.'],
+      ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom. De ketting komt van de vreemdeling in de grijze mantel, en op de sluiting staat een eik met een zon en een maan.'],
       ['De dag dat het brak', 'Op een dag brak zijn kracht door de ketting heen. Iedereen vluchtte, behalve één fee: Elara. Haar licht kalmeerde de storm.'],
       ['Thuis', 'In Eikenhart herkende Liora zijn gezicht uit haar visioen. Hij vond een broer, een zus en een thuis, en werd de leider van de clan. Maar hij wil altijd meer.'],
       ['Wat de Vloedheer fluistert', 'Hij biedt Valerian wat hij het meest wil: macht. "Breek je ketting, en het water gehoorzaamt jou." Valerian voelt de blauwe steen warm worden als hij eraan denkt. Zijn ouders verborgen hem ooit voor de Vloedheer. Nu heeft die hem gevonden.'],
@@ -117,6 +117,7 @@ const CH = {
       ['Gevonden', 'Rowan werd als baby gevonden in het bos aan de rand van de heuvels, met alleen een houten speld met een eik, een zon en een maan.'],
       ['De houthakkers', 'Een arm maar warm houthakkersgezin voedde hem op, tot de vloed hun huis nam. Sindsdien zwerft hij, op zoek naar een thuis.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte hij soep voor een vreemde elf met een boek: Maelis. Ze reisden samen verder, naar Eikenhart.'],
+      ['Het geheim','Maelis ontdekt een geheim over Rowans afkomst, en dat is verbonden met de Vloedheer. Ze vertelt het hem niet meteen.'],
       ['De speld', 'Het wapen van de clan bleek precies gelijk aan zijn speld, die veel ouder is. Hij sluipt nog steeds weg om nieuwe paden te ontdekken, en daagt Aeron uit wie de beste verkenner is.'],
       ['Wat de Vloedheer fluistert', 'De vloed nam het huis van zijn houthakkersgezin. In het riet hoort hij soms hun stemmen: "Kom thuis, Rowan." Een eenling is makkelijk te roepen. Daarom sluipt hij nooit meer zo ver weg dat hij de soeppan van de clan niet meer ruikt.'],
     ],

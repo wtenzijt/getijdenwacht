@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:18, datum:'28 nov', tekst:'Nieuw in de personages: het eik-zon-maan-teken op de ring, het mes, de speld en de ketting, Oranthir, en een geheim over Rowans afkomst.', link:'#personages' },
   { id:17, datum:'27 nov', tekst:'Het zwarte water in hoofdstuk II kruipt nu stiller over het land. Kijk goed of er nog sterren in spiegelen.', link:'#verhaal' },
   { id:16, datum:'26 nov', tekst:'Nieuw op album 2: Zaadje en Licht, een duet van Elara en Elowen over een zaadje dat naar het licht groeit.', link:'#album2' },
   { id:15, datum:'26 nov', tekst:'Elk personage heeft nu een edelsteen, een element, een teken uit de clankalender en een eigen persoonlijkheid.', link:'#personages' },
