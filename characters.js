@@ -41,7 +41,7 @@ const CH = {
       ['Wat de Vloedheer fluistert', 'Bij Aeron hoeft de Vloedheer niet te fluisteren. Hij wacht. Wie altijd vooraan staat, loopt als eerste het water in. De bomen waarschuwen hem al, als hij zijn hand op de bast legt: het water komt voor jou het eerst.'],
     ],
     steps:[
-      ['Basis', 'Een bosgroene tuniek tot halverwege de dij, donkere broek en bruine laarzen.'],
+      ['Basis', 'Een bosgroene tuniek tot halverwege de dij, donkere broek en bruine laarzen. De tuniek is binnen en past.'],
       ['Maliën', 'Een gebreide maliënkraag met schouderstukken: stug grijs garen, daarna zilververf erop deppen.'],
       ['Foam-pantser', 'Maak schouderstukken en onderarmbeschermers van EVA-foam: patroon, snijden, verwarmen, sealen, zilver verven en een zwarte wash in de naden.'],
       ['Mantel', 'Een mosgroene wollen mantel met kap. Verweer de rand met sterke zwarte thee en wat schuurpapier. Vastzetten met een eikenbladspeld.'],
