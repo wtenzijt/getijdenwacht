@@ -70,7 +70,7 @@ const CH = {
       ['Het boek', 'Diep in het archief vond ze een boek dat niemand kon lezen. Zij wel. Ze heeft het sindsdien nooit meer weggelegd.'],
       ['De ware naam', 'In het boek staat wie de Vloedheer echt is: een verdronken oerwezen. En zijn ware naam. Uitspreken kan het binden, of juist helemaal wekken.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte een stille woudloper soep voor haar: Rowan. Samen volgden ze het boek naar Eikenhart. Maar als het moment komt, durft ze dan?'],
-      ['Wat de Vloedheer fluistert', 'De Vloedheer weet dat zij zijn naam kent. Daarom is ze de enige die hij echt vreest. Elke nacht droomt ze van diep water dat tot haar keel stijgt. Hij wil dat ze zwijgt, en angst is zijn sterkste wapen.'],
+      ['Wat de Vloedheer fluistert', 'De Vloedheer weet dat zij zijn naam kent. Daarom is ze de enige die hij echt vreest. Elke nacht droomt ze van diep water dat tot haar keel stijgt. Hij wil dat ze zwijgt, en angst is zijn sterkste wapen. Maar de laatste tijd is het water in haar droom soms even warm, en klinkt er een stem die haar naam zegt zoals Rowan dat doet. Ze weet niet wie van de twee haar dat laat horen.'],
     ],
     steps:[
       ['Jurk', 'Een lange mosgroene chiffon jurk met wijde mouwen. Zoek tweedehands op "chiffon maxi jurk".'],
