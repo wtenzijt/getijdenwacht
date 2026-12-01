@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:22, datum:'1 dec', tekst:'Bij het vuur in Eikenhart zitten drie vreemden met dezelfde ogen. Een stuk brood zegt meer dan een heel verhaal.', link:'#verhaal' },
   { id:21, datum:'29 nov', tekst:'William zijn tuniek is binnen en past. Zijn kostuum van Aeron is weer een stap verder.', link:'#personages' },
   { id:20, datum:'29 nov', tekst:'In Maelis\' dromen wordt het diepe water soms warm. Wie er dan fluistert, weet ze nog niet.', link:'#personages' },
   { id:19, datum:'28 nov', tekst:'Album 1 speelt nu door naar album 2, en elk album speelt alle nummers achter elkaar af.', link:'#album' },
