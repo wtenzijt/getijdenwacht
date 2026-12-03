@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:24, datum:'3 dec', tekst:'Bij de kookplek van de clan staat soms een kom die niemand heeft neergezet. Rowan vraagt er niet naar.', link:'#verhaal' },
   { id:23, datum:'1 dec', tekst:'William zijn mantel, broek en riem zijn binnen. Zijn kostuum van Aeron groeit verder.', link:'#personages' },
   { id:22, datum:'1 dec', tekst:'Bij het vuur in Eikenhart zitten drie vreemden met dezelfde ogen. Een stuk brood zegt meer dan een heel verhaal.', link:'#verhaal' },
   { id:21, datum:'29 nov', tekst:'William zijn tuniek is binnen en past. Zijn kostuum van Aeron is weer een stap verder.', link:'#personages' },
