@@ -85,7 +85,7 @@ const CH = {
       ['Een warm huis', 'Valerian groeide op bij een liefdevol gezin in de heuvels. Hij wist niet dat ze niet zijn echte ouders waren.'],
       ['De ketting', 'Om zijn hals hangt een ketting die de mentor aan zijn echte moeder gaf, toen ze hem liet gaan. Als hij boos wordt, gloeit de blauwe steen. De ketting houdt zijn kracht in toom. De ketting komt van de vreemdeling in de grijze mantel, en op de sluiting staat een eik met een zon en een maan.'],
       ['De dag dat het brak', 'Op een dag brak zijn kracht door de ketting heen. Iedereen vluchtte, behalve één fee: Elara. Haar licht kalmeerde de storm.'],
-      ['Thuis', 'In Eikenhart herkende Liora zijn gezicht uit haar visioen. Hij vond een broer, een zus en een thuis, en werd de leider van de clan. Maar hij wil altijd meer.'],
+      ['Thuis', 'In Eikenhart herkende Liora zijn gezicht uit haar visioen. Hij vond een broer, een zus en een thuis, en werd de leider van de clan. Maar hij wil altijd meer. \'s Nachts zit hij vaak als laatste bij het vuur. Elara schuift dan zonder iets te vragen een beker warme thee naast hem, en voor het eerst laat hij hem niet koud worden.'],
       ['Wat de Vloedheer fluistert', 'Hij biedt Valerian wat hij het meest wil: macht. "Breek je ketting, en het water gehoorzaamt jou." Valerian voelt de blauwe steen warm worden als hij eraan denkt. Zijn ouders verborgen hem ooit voor de Vloedheer. Nu heeft die hem gevonden.'],
     ],
     steps:[
