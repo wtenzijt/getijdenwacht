@@ -22,7 +22,7 @@ const CH = {
       ['De vloed', 'Het zwarte tij nam de kust. Haar moeder werd meegesleurd en is nooit gevonden. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
       ['Schaduwen', 'Ze ontdekte dat ze de toekomst kon zien in schaduwen. Sindsdien is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.'],
       ['De stem', 'In een visioen hoorde ze een luide stem lachen. In Eikenhart hoorde ze diezelfde stem: Aeron, haar broer. En in de schaduw stond nog een derde gezicht.'],
-      ['Wat de Vloedheer fluistert', 'In de schaduwen hoort ze soms haar moeder roepen, vanuit het zwarte water. De Vloedheer weet dat ze haar nog altijd zoekt. Is het een leugen, of leeft haar moeder ergens in de diepte? Dat is de vraag die haar wakker houdt.'],
+      ['Wat de Vloedheer fluistert', 'In de schaduwen hoort ze soms haar moeder roepen, vanuit het zwarte water. De Vloedheer weet dat ze haar nog altijd zoekt. Is het een leugen, of leeft haar moeder ergens in de diepte? Dat is de vraag die haar wakker houdt. Laatst riep de stem haar bij een naam die alleen haar moeder gebruikte, een koosnaam van vroeger. Aeron zat naast haar en vroeg niets. Hij legde alleen zijn hand even naast de hare op de steen, tot het water weer zweeg.'],
     ],
     steps:[
       ['Basis', 'Een mosgroene linnen jurk. Zoek tweedehands op "linnen maxi jurk groen".'],
