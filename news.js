@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:28, datum:'9 dec', tekst:'De bomen waarschuwen Aeron voor het water. Eentje houdt zijn hand net iets langer vast dan nodig is.', link:'#personages' },
   { id:27, datum:'7 dec', tekst:'Chrystel heeft haar amulet, oren en armsieraad binnen. Haar kostuum van Liora groeit verder.', link:'#personages' },
   { id:26, datum:'7 dec', tekst:'Het water roept Liora bij een koosnaam die alleen haar moeder kende. Er is iemand die niet wegloopt als ze stil wordt.', link:'#personages' },
   { id:25, datum:'5 dec', tekst:'Valerian blijft \'s nachts als laatste bij het vuur zitten. Iemand zet zwijgend iets warms naast hem neer.', link:'#personages' },

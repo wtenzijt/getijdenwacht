@@ -38,7 +38,7 @@ const CH = {
       ['De verboden magie', 'Als hij zijn hand op een boom legt, fluistert die terug. Het gilde verbiedt magie aan krijgers, dus houdt hij het geheim. Alleen Elowen weet het.'],
       ['De schim in de schemering', 'Elke avond zag hij een elf aan de rand van het woud verdwijnen. Zijn nieuwsgierigheid won het: hij zocht net zo lang tot hij haar vond.'],
       ['Broeders en rivalen', 'Roderik is zijn wapenbroeder, met Rowan wedt hij wie de beste verkenner is. Hij vond een zus terug en een broer die hij nooit had gekend. Wat er met hun moeder gebeurde, weet niemand. Verloren heeft hij nog niets... denkt hij.'],
-      ['Wat de Vloedheer fluistert', 'Bij Aeron hoeft de Vloedheer niet te fluisteren. Hij wacht. Wie altijd vooraan staat, loopt als eerste het water in. De bomen waarschuwen hem al, als hij zijn hand op de bast legt: het water komt voor jou het eerst.'],
+      ['Wat de Vloedheer fluistert', 'Bij Aeron hoeft de Vloedheer niet te fluisteren. Hij wacht. Wie altijd vooraan staat, loopt als eerste het water in. De bomen waarschuwen hem al, als hij zijn hand op de bast legt: het water komt voor jou het eerst. Maar de bast blijft hem een tel langer onder de hand, alsof iemand met een zaadje in een ring al weet waar hij staat, en op de oever blijft wachten.'],
     ],
     steps:[
       ['Basis', 'Een bosgroene tuniek tot halverwege de dij, donkere broek en bruine laarzen. De tuniek is binnen en past.'],
