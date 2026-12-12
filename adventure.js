@@ -43,7 +43,7 @@ const A = {
       { l:'Neem de runensteen: Maelis spreekt met vastere stem', to:'afscheid', fx:add('runensteen') },
     ] },
   afscheid: { act:'I. Eikenhart', t:'Soep en twijfel',
-    p:'Rowan kookt een laatste pan soep. Aeron maakt grappen om de spanning te breken, Roderik slijpt zwijgend het handvat van zijn hamer. Dan zegt Elara zacht: "Iemand moet het woud helen terwijl wij weg zijn. Anders is er straks niets meer om voor terug te komen."',
+    p:'Rowan kookt een laatste pan soep. Aeron maakt grappen om de spanning te breken, Roderik poetst zwijgend het handvat van zijn hamer. Dan zegt Elara zacht: "Iemand moet het woud helen terwijl wij weg zijn. Anders is er straks niets meer om voor terug te komen."',
     c:[
       { l:'"We gaan met z\'n achten. Samen of niet." (Valerian)', to:'put', fx:moed(1) },
       { l:'Elara blijft achter om Eikenhart te helen', to:'put', fx:all(flag('elaraThuis'), licht(1)) },
