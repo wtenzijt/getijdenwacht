@@ -85,6 +85,19 @@ th { font-family: var(--display); font-size: .72rem; letter-spacing: .1em; text-
 @media print { nav.toc { display: none; } body { font-size: 12pt; } h2 { break-after: avoid; } .card, .box, .scene { break-inside: avoid; } }
 html{-webkit-text-size-adjust:100%}body{margin:0}
   audio.voice { display:block; width:100%; margin:0 0 10px; }
+
+.card summary { cursor:pointer; list-style:none; display:block; }
+.card summary::-webkit-details-marker { display:none; }
+.card summary .who { display:block; font-family: var(--display); font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+.card summary .nm { display:block; font-size:1.05rem; color:var(--gold); font-weight:700; }
+.card summary .hint { display:block; font-size:.8rem; color:var(--muted); margin-top:.2rem; }
+.card details[open] summary .hint { display:none; }
+.todo { background: var(--surface); border:1px solid var(--gold); border-radius:8px; padding:.8rem 1.1rem; margin:1rem 0; max-width:65ch; }
+.todo h4 { margin:0 0 .4rem; font-family:var(--display); font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; color:var(--gold); }
+.todo ol { margin:.3rem 0; padding-left:1.3rem; }
+.todo li { margin:.45rem 0; }
+.todo li ul { margin:.3rem 0; }
+.todo .why { display:block; color:var(--muted); font-size:.9rem; }
 </style></head><body>
 <p style="margin:0;padding:.6rem 1rem;font-family:Georgia,serif;font-size:.9rem"><a href="./">&larr; Terug naar De Getijdenwacht</a></p>
 
@@ -163,6 +176,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
   <li><b>De Twist.</b> Speel wat er bij de plek staat.</li>
   <li><b>Bij het vuur.</b> Zie hieronder. Daarna loopt de pion door.</li>
 </ol>
+<div class="box key"><h3>Voorbeeld van een Proef</h3>
+  <p>Zes spelers gooien: 2, 5, 6, 3, 4, 1. Dat zijn 3 successen (de 5, de 6 en de 4). Het doel is 4. Tekort: 1. Maar iemand betaalt 1 Moed voor de 3 en gooit opnieuw: een 6. Nu zijn het 4 successen. Doel gehaald, het Tij zakt met 1.</p>
+</div>
 <div class="box">
   <h3>Moed en Krachten, tijdens de Proef</h3>
   <ul>
@@ -183,11 +199,11 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
 <p>Elke speler beantwoordt de vraag van het vuur in één of twee zinnen. Kies zelf: in je rol, of als jezelf. Heeft iedereen geantwoord, dan komt er <b>1 Moed</b> bij (maximaal 8). Een antwoord hoeft niet slim te zijn, wel echt.</p>
 
 <h2 id="wacht">De Wacht</h2>
+<p class="small">Tik op jouw kaart om hem open te klappen. Houd de andere dicht: dan zie je niet alles.</p>
 <p>Elk personage heeft een Kracht (één keer per spel), een stap in het Ritueel, een fluistering van de Vloedheer, en een regel in het Verbond. Wat je personage <i>bang voor</i> is en waar het <i>van droomt</i>, gebruik je als iets mislukt in het Ritueel.</p>
 <div class="cards">
 
-<article class="card">
-  <p class="who">Lotte</p><h3>Elowen Schemerblad</h3>
+<article class="card"><details><summary><span class="who">Lotte</span><span class="nm">Elowen Schemerblad</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Schemermagie</dt><dd>Na het omdraaien van de Tijkaart: leg die onderaan het deck. De stijging van die kaart vervalt.</dd>
     <dt>Ritueel</dt><dd>Plant het laatste zaadje in het hart van de oude boom.</dd>
@@ -196,10 +212,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Spreuk</dt><dd>"Wie stil is, hoort de bomen."</dd>
     <dt>Bang voor / Droom</dt><dd>Gesloten kamers zonder raam. / Een woud waar het water nooit meer stijgt.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">Chrystel</p><h3>Liora Dauwkust</h3>
+<article class="card"><details><summary><span class="who">Chrystel</span><span class="nm">Liora Dauwkust</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Schaduwzicht</dt><dd>Kijk naar de bovenste twee Tijkaarten en leg ze in de volgorde die je wilt. Je mag zeggen wat je ziet of zwijgen.</dd>
     <dt>Ritueel</dt><dd>Zie de ene toekomst waarin alle acht blijven staan.</dd>
@@ -208,10 +223,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Spreuk</dt><dd>"Elke golf gaat terug, maar nooit dezelfde."</dd>
     <dt>Bang voor / Droom</dt><dd>Het donker in een spiegel. / Haar moeder levend terugzien aan de kust.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">William</p><h3>Aeron Eikenschild</h3>
+<article class="card"><details><summary><span class="who">William</span><span class="nm">Aeron Eikenschild</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Wortelwal</dt><dd>Je verboden natuurmagie. Leg je hand op de grond: mislukt een Proef, dan stijgt het Tij niet. Het Krijgersgilde mag het niet weten: Moed −1.</dd>
     <dt>Ritueel</dt><dd>Leg je hand op de grond en laat de wortels van Eikenhart weer groeien.</dd>
@@ -220,10 +234,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Spreuk</dt><dd>"Ik sta vooraan, dat is mijn werk."</dd>
     <dt>Bang voor / Droom</dt><dd>Dat hij iemand laat vallen die voor hem vecht. / Een eigen huis, net onder de oude eik.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">Rick</p><h3>Roderik Nachthamer</h3>
+<article class="card"><details><summary><span class="who">Rick</span><span class="nm">Roderik Nachthamer</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Eikenteken</dt><dd>Tel bij één Proef 2 successen extra. Het heft van je mes wordt ijskoud: Moed −1.</dd>
     <dt>Ritueel</dt><dd>Verbreek met je mes de oude binding.</dd>
@@ -232,10 +245,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Spreuk</dt><dd>"Een goed werk is een werk dat je zelf hebt gemaakt."</dd>
     <dt>Bang voor / Droom</dt><dd>Dat zijn vader nooit meer trots op hem is. / Een smidse waar het vuur weer brandt.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">Thirsa</p><h3>Maelis Zilverwilg</h3>
+<article class="card"><details><summary><span class="who">Thirsa</span><span class="nm">Maelis Zilverwilg</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Runen lezen</dt><dd>Gooi tot twee mislukte dobbelstenen van een Proef gratis opnieuw (geen Moed).</dd>
     <dt>Ritueel</dt><dd>Spreek de ware naam van de Vloedheer uit. Verzin die zelf en zeg hem hardop.</dd>
@@ -245,10 +257,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Bang voor / Droom</dt><dd>Haar eigen ware naam hardop zeggen. / Het boek helemaal lezen, tot de laatste regel.</dd>
     <dt>Geheim, alleen voor jou</dt><dd>Je weet dat Rowans houten speld hetzelfde teken draagt als Roderiks mes en dat zijn afkomst met de Vloedheer verbonden is. Zwijg tot het Ritueel. Vlak voor stap 3 (Rowan) vertel je het. Dat raakt Rowan: zijn stap is dan 1 hoger, tenzij jij 1 Moed betaalt om het zachter te brengen.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">Lennart</p><h3>Rowan Schaduwpad</h3>
+<article class="card"><details><summary><span class="who">Lennart</span><span class="nm">Rowan Schaduwpad</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Schaduwpad</dt><dd>Je schaduwmagie. Verlaag het doel van één Proef met 2: je vindt de weg tussen licht en schaduw. Jij gooit in die Proef niet mee.</dd>
     <dt>Ritueel</dt><dd>Open de doorgang naar de wereld van de herinneringen.</dd>
@@ -257,10 +268,9 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Spreuk</dt><dd>"Een pad dat niemand kent, is nog van niemand."</dd>
     <dt>Bang voor / Droom</dt><dd>Ergens niet meer bij horen. / Een huis dat hij zelf bouwt, steen voor steen.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card">
-  <p class="who">Vincent, vanavond niet</p><h3>Valerian Morgenster</h3>
+<article class="card"><details><summary><span class="who">Vincent, vanavond niet</span><span class="nm">Valerian Morgenster</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Kracht: Ketting af</dt><dd>Tel bij één Proef 3 successen extra. Het Tij stijgt 2: de Vloed voelt zijn kracht.</dd>
     <dt>Ritueel</dt><dd>Houd de energie van de Vloed in je hand.</dd>
@@ -270,17 +280,16 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <dt>Bang voor / Droom</dt><dd>Dat hij de ketting verliest. / Ooit zelf kiezen, zonder dat iemand het voor hem beslist.</dd>
     <dt>Lege stoel</dt><dd>Vincent is er niet, dus de ketting van Valerian hangt stil aan de haak bij de deur. De stap Beheersen kost 2 Moed. Komt hij toch nog, dan schuift hij gewoon aan: zijn Kracht is meteen beschikbaar en hij doet zijn eigen stap.</dd>
   </dl>
-</article>
+</details></article>
 
-<article class="card empty">
-  <p class="who">Ilse, vanavond niet</p><h3>Elara Bloesemlicht</h3>
+<article class="card empty"><details><summary><span class="who">Ilse, vanavond niet</span><span class="nm">Elara Bloesemlicht</span><span class="hint">Tik om de kaart te openen</span></summary>
   <dl>
     <dt>Lege stoel</dt><dd>Elara is er niet. Haar genezende licht houdt elders iemand overeind die het water heeft geraakt, dus ze wordt daar nog nodig gehouden. Haar licht ontbreekt hier.</dd>
     <dt>Ritueel</dt><dd>De stap Zuiveren kost 2 Moed, of het wordt een Gebrek (Tij +1).</dd>
     <dt>Verbondsregel</dt><dd>"Ik kan leven herstellen en magische corruptie zuiveren." Niemand leest die voor.</dd>
     <dt>Als ze later meespeelt</dt><dd>Kracht: Lentehart. Leg een Gebrek of een Wond weg. Spreuk: "Elk mens is de moeite van een heling waard."</dd>
   </dl>
-</article>
+</details></article>
 
 </div>
 
@@ -298,7 +307,12 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <p>In de deuropening staat een man in een grijze mantel. "Vannacht is de nacht die alles verandert," zegt hij. "De Zwarte Vloed keert terug. Alleen jullie samen kunnen voorkomen dat het koninkrijk verdwijnt. Ga naar het hart van de Vloed. Ontdek de ware naam van de Vloedheer. Plant het laatste zaadje."</p>
     <p>Niemand weet waarom juist zij zijn uitgekozen. En niet iedereen heeft zin om samen te werken.</p>
   </div>
-  <p>Geef Maelis' speler het Geheim (de kaart hierboven). Daarna loopt de pion naar het Verdronken Dorp.</p>
+  <div class="todo"><h4>Wat doen we nu? Stap voor stap</h4><ol>
+    <li><b>Lees de tekst voor</b> (of druk op afspelen). Hier is nog <b>geen Proef</b> en het Tij stijgt nog niet.</li>
+    <li><b>Lege stoelen.</b> Ontbreekt een speler, dan leest de voorlezer de regel tussen haakjes voor.</li>
+    <li><b>Het Geheim.</b> Geef Thirsa (Maelis) in stilte het Geheim: ze leest dat op haar eigen kaart. De rest hoort het pas later.</li>
+    <li><b>Verder.</b> Zet de pion op het Verdronken Dorp en begin met scène 1.</li>
+  </ol></div>
 </section>
 
 <section class="scene" aria-labelledby="s1">
@@ -309,8 +323,18 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <p>De huizen staan nog overeind, maar het zwarte water staat tot de vensterbanken. Er is geen mens te zien. Uit de huizen klinken stemmen van mensen die jullie hebben verloren, of nooit hebben gekend.</p>
     <p>Dan klinkt er één stem die alles overstemt, kalm en diep. Hij noemt jullie bij naam. Hij dreigt niet. Hij waarschuwt: <b>"Vraag niet wie mij heeft gebonden. Vraag waarom jullie beschermer bang is voor mijn vrijheid."</b></p>
   </div>
-  <p><b>De Proef:</b> jullie moeten bij elkaar blijven en de stemmen negeren.</p>
-  <p><b>De Twist:</b> zegt elke speler in één zin hoe zijn of haar personage hierop reageert: wantrouwen, nieuwsgierigheid of angst? De groep merkt meteen wie wie is.</p>
+  <div class="todo"><h4>Wat doen we nu? Stap voor stap</h4><ol>
+    <li><b>Het Tij stijgt.</b> De voorlezer draait de bovenste kaart van het Tijdeck om en schuift de Tijmarker op volgens de tabel bij Het Tij. <span class="why">Zo wordt het spel steeds spannender: het water komt elke plek hoger.</span></li>
+    <li><b>Lees de tekst hierboven voor</b> (of druk op de afspeelknop). Luister goed: het zegt waar de Proef over gaat.</li>
+    <li><b>De Proef.</b> Jullie moeten bij elkaar blijven en de stemmen in de huizen negeren. <span class="why">Doel van deze plek: 4 successen. Met 5 spelers is het doel 1 lager. Gehaald? Dan zakt het Tij met 1. Niet gehaald? Dan stijgt het Tij met het tekort (doel 4, jullie hebben 2: Tij +2).</span>
+      <ul><li>Iedereen gooit <b>tegelijk één dobbelsteen</b>. Een 4, 5 of 6 is een succes.</li>
+      <li>Zet de successen bij elkaar. Samen tellen.</li>
+      <li>Mislukte dobbelsteen? Betaal 1 Moed uit het midden om hem opnieuw te gooien (één keer per dobbelsteen).</li>
+      <li>Wil je een Kracht gebruiken? Dat mag nu, één keer per spel.</li></ul></li>
+    <li><b>De Twist.</b> Ga de kring rond. Iedereen zegt in <b>één zin</b> hoe zijn of haar personage hierop reageert: wantrouwend, nieuwsgierig of bang? Zo leren jullie elkaars personages kennen. Er is geen goed of fout.</li>
+    <li><b>Bij het vuur.</b> Iedereen beantwoordt één vraag hieronder, in één of twee zinnen. Daarna komt er 1 Moed bij in het midden (maximaal 8).</li>
+    <li><b>Verder.</b> Zet de pion op de volgende plek. De speler links van de voorlezer leest nu voor.</li>
+  </ol></div>
   <div class="fire"><h4>Vuur 1</h4>
     <p><b>Rol:</b> Welke stem in het water zou jouw personage het langst laten luisteren?</p>
     <p><b>Jezelf:</b> Wat doe jij als je gespannen bent: stil worden, praten, of iets te doen zoeken?</p></div>
@@ -324,8 +348,18 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <p>Onder het dorp ligt een bibliotheek die het water is vergeten. Maelis loopt langs de planken alsof ze er woont. Roderik trekt de zware deur open met één hand.</p>
     <p>Op een lezenaar ligt een oud verbond. Acht krachten, ooit bewust verdeeld, zodat ze elkaar nodig hebben. Maar er staat meer: de ware naam alleen is niet genoeg. De acht moeten de oude verbinding tussen Eikenhart en de Vloedheer verbreken. Dat kan de bescherming van het laatste woud kosten.</p>
   </div>
-  <p><b>De Proef:</b> jullie ontcijferen het verbond voordat het water de trap bereikt.</p>
-  <p><b>De Twist:</b> iedere speler leest zijn eigen <i>Verbondsregel</i> hardop voor. Maelis' speler zegt daarbij niets over Rowan: dat blijft nog even geheim.</p>
+  <div class="todo"><h4>Wat doen we nu? Stap voor stap</h4><ol>
+    <li><b>Het Tij stijgt.</b> De voorlezer draait de bovenste kaart van het Tijdeck om en schuift de Tijmarker op volgens de tabel bij Het Tij. <span class="why">Zo wordt het spel steeds spannender: het water komt elke plek hoger.</span></li>
+    <li><b>Lees de tekst hierboven voor</b> (of druk op de afspeelknop). Luister goed: het zegt waar de Proef over gaat.</li>
+    <li><b>De Proef.</b> Jullie ontcijferen het verbond voordat het water de trap bereikt. <span class="why">Doel van deze plek: 4 successen. Met 5 spelers is het doel 1 lager. Gehaald? Dan zakt het Tij met 1. Niet gehaald? Dan stijgt het Tij met het tekort (doel 4, jullie hebben 2: Tij +2).</span>
+      <ul><li>Iedereen gooit <b>tegelijk één dobbelsteen</b>. Een 4, 5 of 6 is een succes.</li>
+      <li>Zet de successen bij elkaar. Samen tellen.</li>
+      <li>Mislukte dobbelsteen? Betaal 1 Moed uit het midden om hem opnieuw te gooien (één keer per dobbelsteen).</li>
+      <li>Wil je een Kracht gebruiken? Dat mag nu, één keer per spel.</li></ul></li>
+    <li><b>De Twist.</b> Ga de kring rond. Iedereen leest zijn eigen <b>Verbondsregel</b> hardop voor (staat op jouw kaart onder Verbondsregel). Thirsa zegt over haar Geheim nog niets: dat komt later.</li>
+    <li><b>Bij het vuur.</b> Iedereen beantwoordt één vraag hieronder, in één of twee zinnen. Daarna komt er 1 Moed bij in het midden (maximaal 8).</li>
+    <li><b>Verder.</b> Zet de pion op de volgende plek. De speler links van de voorlezer leest nu voor.</li>
+  </ol></div>
   <div class="fire"><h4>Vuur 2</h4>
     <p><b>Rol:</b> Wat in het Verbond verbaast jouw personage het meest?</p>
     <p><b>Jezelf:</b> Wie in deze kring maakt jou het snelst aan het lachen?</p></div>
@@ -340,14 +374,22 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <p>Het water stijgt tot aan jullie knieën. In het water verschijnt de Vloedheer. Hij vertelt dezelfde geschiedenis anders. "Eikenhart heeft de overgang tussen leven en dood verstoord om het woud eeuwig te laten leven. Mijn vloed is het gevolg. Laat me vrij."</p>
     <p>Beiden vragen jullie om hulp. Beiden vertellen een deel van de waarheid.</p>
   </div>
-  <p><b>De Proef:</b> jullie houden de zaal overeind terwijl jullie beslissen.</p>
-  <p><b>De Twist, een eigen keuze.</b> Jullie hebben <b>één minuut</b> om samen te kiezen wat het Ritueel in het Hart gaat doen:</p>
-  <ul>
-    <li><b>A. Opnieuw binden.</b> Eikenhart blijft staan. De Vloedheer wordt voorgoed gevangen.</li>
-    <li><b>B. Bevrijden.</b> De Vloedheer krijgt zijn vrijheid terug. Eikenhart geeft zijn macht op.</li>
-    <li><b>C. Balans herstellen.</b> De oude verbinding verbreken en een nieuwe maken.</li>
-  </ul>
-  <p>Iedereen noemt één letter en één reden in één zin. Zijn jullie na een minuut niet eensgezind, dan gebruikt de Vloed de twijfel: Tij +1, Moed −1. Kies dan met meerderheid. Bij gelijkspel beslist de voorlezer. De keuze verandert de laatste tekst, niet de regels.</p>
+  <div class="todo"><h4>Wat doen we nu? Stap voor stap</h4><ol>
+    <li><b>Het Tij stijgt.</b> De voorlezer draait de bovenste kaart van het Tijdeck om en schuift de Tijmarker op volgens de tabel bij Het Tij. <span class="why">Zo wordt het spel steeds spannender: het water komt elke plek hoger.</span></li>
+    <li><b>Lees de tekst hierboven voor</b> (of druk op de afspeelknop). Luister goed: het zegt waar de Proef over gaat.</li>
+    <li><b>De Proef.</b> Jullie houden de zaal overeind terwijl jullie beslissen. <span class="why">Doel van deze plek: 5 successen. Met 5 spelers is het doel 1 lager. Gehaald? Dan zakt het Tij met 1. Niet gehaald? Dan stijgt het Tij met het tekort (doel 4, jullie hebben 2: Tij +2).</span>
+      <ul><li>Iedereen gooit <b>tegelijk één dobbelsteen</b>. Een 4, 5 of 6 is een succes.</li>
+      <li>Zet de successen bij elkaar. Samen tellen.</li>
+      <li>Mislukte dobbelsteen? Betaal 1 Moed uit het midden om hem opnieuw te gooien (één keer per dobbelsteen).</li>
+      <li>Wil je een Kracht gebruiken? Dat mag nu, één keer per spel.</li></ul></li>
+    <li><b>De Twist.</b> Jullie hebben <b>één minuut</b> om samen te kiezen wat het Ritueel straks gaat doen. Dit is een echte keuze en hij verandert het einde:
+      <ul><li><b>A. Opnieuw binden.</b> Eikenhart blijft staan. De Vloedheer wordt voorgoed gevangen.</li>
+      <li><b>B. Bevrijden.</b> De Vloedheer krijgt zijn vrijheid terug. Eikenhart geeft zijn macht op.</li>
+      <li><b>C. Balans herstellen.</b> De oude verbinding verbreken en een nieuwe maken.</li></ul>
+      Iedereen noemt één letter en één reden in één zin. Zijn jullie na een minuut niet eensgezind? Dan gebruikt de Vloed de twijfel: Tij +1 en Moed −1. Kies dan met meerderheid. Bij gelijkspel beslist de voorlezer. De keuze verandert alleen de tekst aan het einde, niet de regels.</li>
+    <li><b>Bij het vuur.</b> Iedereen beantwoordt één vraag hieronder, in één of twee zinnen. Daarna komt er 1 Moed bij in het midden (maximaal 8).</li>
+    <li><b>Verder.</b> Zet de pion op de volgende plek. De speler links van de voorlezer leest nu voor.</li>
+  </ol></div>
   <div class="fire"><h4>Vuur 3</h4>
     <p><b>Rol:</b> Wie van de Wacht vertrouwt jouw personage het meest, en hoe laat hij of zij dat merken?</p>
     <p><b>Jezelf:</b> Waar word jij op je best als het ingewikkeld wordt?</p></div>
@@ -361,9 +403,21 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
     <p>Om het hart te bereiken moeten jullie het meer over, met een boot door riet dat fluistert. Wie vooraan staat, loopt als eerste het water in. Eén voor één klinkt er een stem die jouw naam zegt, zoals alleen iemand die je mist dat doet.</p>
     <p>Het kost niets om even te luisteren. Zo lijkt het.</p>
   </div>
-  <p><b>De Proef:</b> jullie houden de boot op koers terwijl iedereen iets hoort.</p>
-  <p><b>De Twist:</b> pak allemaal een munt en stop je handen achter je rug. Een munt in je vuist is <b>luisteren</b>, een lege vuist is <b>weigeren</b>. Tegelijk openen. Elke luisteraar krijgt <b>Moed +1</b> en legt een <b>Oog</b>-muntje neer, en vertelt in één zin wat de stem zei. Weigeraars krijgen niets.</p>
-  <p class="small">Twee Ogen of meer maken het Ritueel moeilijker. Dat is de prijs van de Moed.</p>
+  <div class="todo"><h4>Wat doen we nu? Stap voor stap</h4><ol>
+    <li><b>Het Tij stijgt.</b> De voorlezer draait de bovenste kaart van het Tijdeck om en schuift de Tijmarker op volgens de tabel bij Het Tij. <span class="why">Zo wordt het spel steeds spannender: het water komt elke plek hoger.</span></li>
+    <li><b>Lees de tekst hierboven voor</b> (of druk op de afspeelknop). Luister goed: het zegt waar de Proef over gaat.</li>
+    <li><b>De Proef.</b> Jullie houden de boot op koers terwijl iedereen een stem in het riet hoort. <span class="why">Doel van deze plek: 5 successen. Met 5 spelers is het doel 1 lager. Gehaald? Dan zakt het Tij met 1. Niet gehaald? Dan stijgt het Tij met het tekort (doel 4, jullie hebben 2: Tij +2).</span>
+      <ul><li>Iedereen gooit <b>tegelijk één dobbelsteen</b>. Een 4, 5 of 6 is een succes.</li>
+      <li>Zet de successen bij elkaar. Samen tellen.</li>
+      <li>Mislukte dobbelsteen? Betaal 1 Moed uit het midden om hem opnieuw te gooien (één keer per dobbelsteen).</li>
+      <li>Wil je een Kracht gebruiken? Dat mag nu, één keer per spel.</li></ul></li>
+    <li><b>De Twist.</b> Pak allemaal een munt en stop je handen achter je rug. <b>Munt in je vuist = luisteren. Lege vuist = weigeren.</b> Tegelijk openen.
+      <ul><li><b>Luisteraars:</b> Moed +1 voor iedereen die luistert, en je legt een <b>Oog</b>-muntje neer. Vertel in één zin wat de stem zei.</li>
+      <li><b>Weigeraars:</b> krijgen niets, maar blijven veilig.</li></ul>
+      <span class="why">Twee Ogen of meer maken het Ritueel later moeilijker. Dat is de prijs van de extra Moed.</span></li>
+    <li><b>Bij het vuur.</b> Iedereen beantwoordt één vraag hieronder, in één of twee zinnen. Daarna komt er 1 Moed bij in het midden (maximaal 8).</li>
+    <li><b>Verder.</b> Zet de pion op de volgende plek. De speler links van de voorlezer leest nu voor.</li>
+  </ol></div>
   <div class="fire"><h4>Vuur 4</h4>
     <p><b>Rol:</b> Wat zou jouw personage tegen de Vloedheer zeggen als hij hem of haar recht aankijkt?</p>
     <p><b>Jezelf:</b> Wat wil je van vanavond onthouden?</p></div>
@@ -380,26 +434,33 @@ html{-webkit-text-size-adjust:100%}body{margin:0}
 </section>
 
 <h2 id="ritueel">Het Ritueel van de Acht</h2>
-<p>Dit is de laatste proef. Acht stappen, in deze volgorde. Bij elke stap gooit het personage van die stap één dobbelsteen.</p>
+<p>Dit is de laatste proef. Er zijn acht stappen, elk van een ander personage. Jullie doen ze één voor één, in de volgorde van de tabel.</p>
+<div class="todo"><h4>Wat doen we nu? Zo gaat elke stap</h4><ol>
+  <li><b>De speler van de stap leest zijn Ritueel voor</b> (staat op de kaart onder Ritueel) en beschrijft wat het personage doet.</li>
+  <li><b>Hij of zij gooit één dobbelsteen.</b> Alleen die persoon gooit. Slaagt de stap? Dan is die gelukt. Zie het vakje hieronder voor welk getal nodig is.</li>
+  <li><b>Mislukt?</b> Iedereen mag Moed betalen om opnieuw te gooien, ook voor een ander. Elke Moed is één nieuwe worp.</li>
+  <li><b>Blijft het mislukken?</b> Dan is dat een <b>Gebrek</b>: Tij +1. De speler kiest op de kaart bij Bang voor of Droom en vertelt kort wat het personage verliest.</li>
+  <li><b>Verder naar de volgende stap.</b> Na stap 8 is het spel afgelopen. Lees dan het einde voor dat past.</li>
+</ol></div>
 <div class="box key">
   <ul>
     <li>Een 4, 5 of 6 slaagt. Staat het Tij op 8 of hoger, dan heeft de stap een 5 of 6 nodig. Liggen er 2 of meer Ogen, dan nog 1 hoger (maximaal 6).</li>
     <li>Iedereen mag Moed besteden om de dobbelsteen opnieuw te gooien, ook voor een ander. Vlak voor stap 3 vertelt Maelis' speler het Geheim over Rowan (zie haar kaart).</li>
     <li>Mislukt de stap na het opnieuw gooien, dan is dat een <b>Gebrek</b>: Tij +1. De speler vertelt kort wat het personage verliest. Kies uit <i>Bang voor</i> of <i>Droom</i> op de kaart.</li>
     <li>Bij het <b>derde Gebrek</b>, of als het Tij 12 bereikt, wint de Vloedheer.</li>
-    <li><b>Lege stoel:</b> de stap van een afwezig personage kost <b>2 Moed</b>. Heb je die niet, dan is het een Gebrek.</li>
+    <li><b>Lege stoel:</b> de stap van een afwezig personage (nu Valerian en Elara) kost <b>2 Moed</b>. Betaal die uit het midden: dan is de stap gelukt. Heb je die niet, dan is het een Gebrek.</li>
   </ul>
 </div>
 <div class="scroll"><table>
   <tr><th>#</th><th>Wie</th><th>Wat doet het personage</th></tr>
-  <tr><td>1</td><td>Liora</td><td>Ziet de ene toekomst waarin alle acht blijven staan.</td></tr>
-  <tr><td>2</td><td>Maelis</td><td>Spreekt de ware naam uit. De speler bedenkt die naam zelf.</td></tr>
-  <tr><td>3</td><td>Rowan</td><td>Opent de doorgang naar de wereld van de herinneringen.</td></tr>
-  <tr><td>4</td><td>Roderik</td><td>Verbreekt met zijn mes de oude binding.</td></tr>
-  <tr><td>5</td><td>Valerian</td><td>Houdt de energie van de Vloed in zijn hand.</td></tr>
-  <tr><td>6</td><td>Elara</td><td>Zuivert de magie die door de eeuwen is vervormd.</td></tr>
-  <tr><td>7</td><td>Aeron</td><td>Laat de wortels van Eikenhart opnieuw groeien.</td></tr>
-  <tr><td>8</td><td>Elowen</td><td>Plant het laatste zaadje in het hart van de oude boom.</td></tr>
+  <tr><td>1</td><td>Liora (Chrystel)</td><td>Ziet de ene toekomst waarin alle acht blijven staan.</td></tr>
+  <tr><td>2</td><td>Maelis (Thirsa)</td><td>Spreekt de ware naam uit. De speler bedenkt die naam zelf.</td></tr>
+  <tr><td>3</td><td>Rowan (Lennart)</td><td>Opent de doorgang naar de wereld van de herinneringen.</td></tr>
+  <tr><td>4</td><td>Roderik (Rick)</td><td>Verbreekt met zijn mes de oude binding.</td></tr>
+  <tr><td>5</td><td>Valerian (lege stoel)</td><td>Houdt de energie van de Vloed in zijn hand.</td></tr>
+  <tr><td>6</td><td>Elara (lege stoel)</td><td>Zuivert de magie die door de eeuwen is vervormd.</td></tr>
+  <tr><td>7</td><td>Aeron (William)</td><td>Laat de wortels van Eikenhart opnieuw groeien.</td></tr>
+  <tr><td>8</td><td>Elowen (Lotte)</td><td>Plant het laatste zaadje in het hart van de oude boom.</td></tr>
 </table></div>
 
 <h3>Hoe het afloopt</h3>
