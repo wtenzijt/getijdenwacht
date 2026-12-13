@@ -6,6 +6,7 @@ const CH = {
       ['De vreemde mentor', 'De man in de grijze mantel, Oranthir, leerde haar kruiden mengen, drankjes brouwen en zo stil worden dat de schemering haar opslokte. Het kleine meisje van de kust dat hij ook had gered, werd haar zus: Liora. Hij is een oerling, verbonden met Eikenhart.'],
       ['De ring', 'Voor hij verdween, gaf hij haar een ring met een zaadje van haar verloren woud. "Bewaar het tot het moment dat het water moet wijken." Ze draagt hem elke dag. De ring draagt een tekening van een eik met een zon en een maan.'],
       ['De woudwachter', 'Aan de rand van Eikenhart zag een luide woudwachter haar elke avond verdwijnen. Hij bleef zoeken, tot zij zich liet vinden. Haar zwakte: ze vertrouwt mensen te snel. Dat kan haar nog duur komen te staan.'],
+      ['Het zaadje is warm', 'Soms wordt de ring om haar vinger warm, vooral als Aeron naast haar loopt en doet alsof hij niets doorheeft. Ze zegt tegen zichzelf dat het van het vuur komt. Het zaadje lijkt het daar niet mee eens.'],
       ['Wat de Vloedheer fluistert', 'Hij wil het zaadje. Hij roept haar met de stem van haar oude woud: de bomen die haar naam kenden. "Geef het me, en alles wordt weer zoals het was." Ze weet dat het een leugen is. Toch luistert ze elke keer net iets te lang.'],
     ],
     steps:[
