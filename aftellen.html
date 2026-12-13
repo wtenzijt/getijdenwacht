@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>De Nacht aan de Oever, aftellen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=EB+Garamond:ital,wght@0,400;0,500&display=swap">
+<style>
+:root{--bg:#eef1ec;--fg:#17221d;--muted:#4f5f57;--gold:#7d5f10;--line:#c6d1c7;--surface:#fff;--display:'Cinzel',Georgia,serif;--body:'EB Garamond',Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1714;--fg:#e8eee9;--muted:#a2b5ab;--gold:#dcb85c;--line:#28433c;--surface:#142420;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:1.15rem;padding:24px 16px}
+main{max-width:34rem;width:100%;text-align:center}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(1.6rem,6vw,2.4rem);margin:0 0 .3rem;color:var(--gold)}
+p{margin:.4rem 0;color:var(--muted)}
+.t{display:flex;gap:10px;justify-content:center;margin:1.6rem 0}
+.t div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:.7rem .4rem;min-width:4.4rem}
+.t b{display:block;font-family:var(--display);font-size:clamp(1.6rem,8vw,2.4rem);font-variant-numeric:tabular-nums;color:var(--fg)}
+.t span{font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+a.go{display:none;font-family:var(--display);background:var(--gold);color:var(--bg);padding:.7rem 1.4rem;border-radius:999px;text-decoration:none;margin-top:1rem}
+</style></head><body><main>
+<h1>De Nacht aan de Oever</h1>
+<p>Het spel opent om 13:45.</p>
+<div class="t" aria-live="off"><div><b id="u">--</b><span>uur</span></div><div><b id="m">--</b><span>min</span></div><div><b id="s">--</b><span>sec</span></div></div>
+<p id="msg">De pagina opent vanzelf zodra het spel klaar is.</p>
+<a class="go" id="go" href="spel.html">Naar het spel</a>
+</main>
+<script>
+var T=new Date('2026-12-13T13:45:00+01:00').getTime(),$=function(i){return document.getElementById(i)},pad=function(n){return String(n).padStart(2,'0')},done=false;
+function open(){fetch('spel.html',{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok){location.replace('spel.html')}else{$('msg').textContent='Nog heel even, het spel wordt klaargezet.';$('go').style.display='inline-block'}}).catch(function(){})}
+function tick(){var d=T-Date.now();if(d<=0){$('u').textContent=$('m').textContent=$('s').textContent='00';if(!done){done=true}open();return}
+var s=Math.floor(d/1000);$('u').textContent=pad(Math.floor(s/3600));$('m').textContent=pad(Math.floor(s%3600/60));$('s').textContent=pad(s%60)}
+tick();setInterval(tick,1000);setInterval(function(){if(T-Date.now()<=0)open()},5000);
+</script></body></html>
