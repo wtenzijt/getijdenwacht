@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:32, datum:'15 dec', tekst:'Het boek van Maelis is soms vochtig als ze wakker wordt. Ze weet zeker dat ze het droog heeft dichtgedaan.', link:'#personages' },
   { id:31, datum:'13 dec', tekst:'Elowens ring wordt soms warm, vooral in de buurt van een bepaalde woudwachter. Het zaadje lijkt het zelf al te weten.', link:'#personages' },
   { id:30, datum:'11 dec', tekst:'Roderik slijpt zijn mes nooit en toch blijft het scherp. Alleen bij water wordt het heft ijskoud.', link:'#verhaal' },
   { id:29, datum:'9 dec', tekst:'Chrystel heeft haar pruik, jurk, riem, diadeem en schoenen binnen. Haar kostuum van Liora groeit verder.', link:'#personages' },

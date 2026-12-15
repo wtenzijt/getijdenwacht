@@ -68,7 +68,7 @@ const CH = {
   thirsa: { wapen:'Woordloos (longbow)', naam:'Maelis Zilverwilg', wie:'Thirsa', acc:'#6f7f86', img:'img/thirsa.jpg',
     pages:[
       ['Het Runengilde', 'Maelis groeide op tussen rollen perkament. Ze kon runen lezen voordat ze kon praten.'],
-      ['Het boek', 'Diep in het archief vond ze een boek dat niemand kon lezen. Zij wel. Ze heeft het sindsdien nooit meer weggelegd.'],
+      ['Het boek', 'Diep in het archief vond ze een boek dat niemand kon lezen. Zij wel. Ze heeft het sindsdien nooit meer weggelegd. Soms zijn de bladzijden \'s ochtends vochtig, alsof iemand er in de nacht met natte vingers doorheen heeft gebladerd.'],
       ['De ware naam', 'In het boek staat wie de Vloedheer echt is: een verdronken oerwezen. En zijn ware naam. Uitspreken kan het binden, of juist helemaal wekken.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte een stille woudloper soep voor haar: Rowan. Samen volgden ze het boek naar Eikenhart. Maar als het moment komt, durft ze dan?'],
       ['Wat de Vloedheer fluistert', 'De Vloedheer weet dat zij zijn naam kent. Daarom is ze de enige die hij echt vreest. Elke nacht droomt ze van diep water dat tot haar keel stijgt. Hij wil dat ze zwijgt, en angst is zijn sterkste wapen. Maar de laatste tijd is het water in haar droom soms even warm, en klinkt er een stem die haar naam zegt zoals Rowan dat doet. Ze weet niet wie van de twee haar dat laat horen.'],
