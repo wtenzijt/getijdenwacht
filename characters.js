@@ -119,7 +119,7 @@ const CH = {
       ['De houthakkers', 'Een arm maar warm houthakkersgezin voedde hem op, tot de vloed hun huis nam. Sindsdien zwerft hij, op zoek naar een thuis.'],
       ['Soep op het kruispunt', 'Op een kruispunt kookte hij soep voor een vreemde elf met een boek: Maelis. Ze reisden samen verder, naar Eikenhart.'],
       ['Het geheim','Maelis ontdekt een geheim over Rowans afkomst, en dat is verbonden met de Vloedheer. Ze vertelt het hem niet meteen.'],
-      ['De speld', 'Het wapen van de clan bleek precies gelijk aan zijn speld, die veel ouder is. Hij sluipt nog steeds weg om nieuwe paden te ontdekken, en daagt Aeron uit wie de beste verkenner is.'],
+      ['De speld', 'Het wapen van de clan bleek precies gelijk aan zijn speld, die veel ouder is. Hij sluipt nog steeds weg om nieuwe paden te ontdekken, en daagt Aeron uit wie de beste verkenner is. Op regenachtige avonden draait hij de speld om in zijn vingers, en Maelis doet alsof ze het niet ziet.'],
       ['Wat de Vloedheer fluistert', 'De vloed nam het huis van zijn houthakkersgezin. In het riet hoort hij soms hun stemmen: "Kom thuis, Rowan." Een eenling is makkelijk te roepen. Daarom sluipt hij nooit meer zo ver weg dat hij de soeppan van de clan niet meer ruikt.'],
     ],
     steps:[
