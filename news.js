@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:35, datum:'21 dec', tekst:'Bij het vuur blijft altijd één stoel vrij naast Valerian. Niemand vraagt wie hem daar neerzet.', link:'#personages' },
   { id:34, datum:'19 dec', tekst:'Eikenhart zwijgt als Aeron langskomt. Pas als hij weg is, ritselen de bladeren weer, alsof iemand opgelucht is. Of juist niet.', link:'#verhaal' },
   { id:33, datum:'17 dec', tekst:'Rowan draait zijn houten speld om in zijn vingers als het regent. Iemand kijkt net niet te lang.', link:'#personages' },
   { id:32, datum:'15 dec', tekst:'Het boek van Maelis is soms vochtig als ze wakker wordt. Ze weet zeker dat ze het droog heeft dichtgedaan.', link:'#personages' },
