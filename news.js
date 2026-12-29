@@ -1,6 +1,7 @@
 // Wat is er nieuw: wie terugkomt, ziet de updates sinds zijn vorige bezoek.
 // Nieuwe update? Zet hem bovenaan, met een hoger id.
 const NEWS = [
+  { id:39, datum:'29 dec', tekst:'Valerians ketting klopt \'s nachts als een tweede hartslag. Elara hoort het, en hij trekt zijn arm niet weg.', link:'#verhaal' },
   { id:38, datum:'27 dec', tekst:'In het boek van Maelis duikt \'s ochtends soms een nieuwe rune op, steeds naast de naam. Rowan legt er zwijgend een steen op.', link:'#verhaal' },
   { id:37, datum:'25 dec', tekst:'Elara\'s vogels keren om voor het zwarte water. Eén grijs musje niet, en het kijkt naar Valerian alsof het iets weet.', link:'#verhaal' },
   { id:36, datum:'23 dec', tekst:'Na de eed onder de eik viel het water in de verte even stil. Liora zweert dat het meefluisterde, een tel te laat.', link:'#verhaal' },
