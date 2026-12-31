@@ -21,7 +21,7 @@ const CH = {
     pages:[
       ['De Dauwkust', 'Liora werd geboren waar het woud de zee raakt. Elke ochtend werd ze wakker voor de zonsopgang, en haar moeder leerde haar de sterren.'],
       ['De vloed', 'Het zwarte tij nam de kust. Haar moeder werd meegesleurd en is nooit gevonden. De mentor vond haar op een rots, met een scherf zeeglas in haar hand. Die scherf werd haar amulet.'],
-      ['Schaduwen', 'Ze ontdekte dat ze de toekomst kon zien in schaduwen. Sindsdien is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi.'],
+      ['Schaduwen', 'Ze ontdekte dat ze de toekomst kon zien in schaduwen. Sindsdien is ze bang voor het donker, want wat ze daar ziet is niet altijd mooi. Elowen zet daarom elke avond een kaars op de rand van haar bed, net als vroeger in het huis van de mentor. Ze zegt er niets over, en Liora bedankt haar nooit hardop.'],
       ['De stem', 'In een visioen hoorde ze een luide stem lachen. In Eikenhart hoorde ze diezelfde stem: Aeron, haar broer. En in de schaduw stond nog een derde gezicht.'],
       ['Wat de Vloedheer fluistert', 'In de schaduwen hoort ze soms haar moeder roepen, vanuit het zwarte water. De Vloedheer weet dat ze haar nog altijd zoekt. Is het een leugen, of leeft haar moeder ergens in de diepte? Dat is de vraag die haar wakker houdt. Laatst riep de stem haar bij een naam die alleen haar moeder gebruikte, een koosnaam van vroeger. Aeron zat naast haar en vroeg niets. Hij legde alleen zijn hand even naast de hare op de steen, tot het water weer zweeg.'],
     ],
